@@ -288,6 +288,36 @@
       white-space: pre;
     }
 
+    /* Inline Generated Media (Image, Music, Video) */
+    .media-box {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .media-box img, .media-box video {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--neon-dim);
+      background: #06010d;
+    }
+    .media-box audio {
+      width: 100%;
+      height: 40px;
+    }
+    .media-dl {
+      align-self: flex-start;
+      font-size: 12px;
+      color: var(--neon);
+      background: var(--neon-soft);
+      border: 1px solid var(--neon-dim);
+      padding: 5px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .media-dl:hover { background: rgba(57, 255, 20, 0.22); border-color: var(--neon); }
+
     .typing-cursor {
       display: inline-block;
       width: 8px;
@@ -361,10 +391,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .input-bar button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    .input-bar button:disabled { opacity: 0.5; cursor: not-allowed; }
 
     /* Tasks Panel */
     .tasks-panel {
@@ -424,7 +451,7 @@
 
     .modal {
       width: 100%;
-      max-width: 580px;
+      max-width: 600px;
       background: #140626;
       border: 1px solid var(--neon);
       box-shadow: 0 0 28px var(--neon-dim);
@@ -441,10 +468,13 @@
 
     .tab-bar {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 5px;
       border-bottom: 1px solid var(--neon-dim);
       padding-bottom: 10px;
+    }
+    @media (max-width: 520px) {
+      .tab-bar { grid-template-columns: repeat(3, 1fr); }
     }
 
     .tab-btn {
@@ -551,7 +581,7 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      max-height: 220px;
+      max-height: 210px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -635,6 +665,7 @@
       <button id="webSearchBtn" class="icon-btn active-glow" title="Live Web Search: ON">🌐</button>
       <button id="muteBtn" class="icon-btn" title="Toggle Voice">🔊</button>
       <button id="tasksToggleBtn" class="icon-btn" title="Tasks">📋</button>
+      <button id="modelsBtn" class="icon-btn" title="Models (Nano Banana, Lyria, Seedance)">🤖</button>
       <button id="memoryBtn" class="icon-btn" title="Memory Bank">🧠</button>
       <button id="zapBtn" class="icon-btn" title="Zapier">⚡</button>
       <button id="vaultBtn" class="icon-btn" title="API Vault">🔑</button>
@@ -676,6 +707,7 @@
 
       <div class="tab-bar">
         <button type="button" class="tab-btn active" data-tab="core">Core</button>
+        <button type="button" class="tab-btn" data-tab="models">Models</button>
         <button type="button" class="tab-btn" data-tab="memory">Memory</button>
         <button type="button" class="tab-btn" data-tab="zapier">Zapier</button>
         <button type="button" class="tab-btn" data-tab="github">GitHub</button>
@@ -690,13 +722,20 @@
             <input id="geminiKeyInput" type="password" placeholder="AIzaSy..." />
           </div>
           <div>
-            <label>Gemini Model</label>
+            <label>Active Chat Model</label>
             <select id="modelSelect">
-              <option value="gemini-2.5-flash">Gemini 2.5 Flash (Fast + Smart)</option>
-              <option value="gemini-2.5-pro">Gemini 2.5 Pro (Deep Reasoning)</option>
-              <option value="gemini-2.0-flash">Gemini 2.0 Flash (Classic)</option>
+              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Default)</option>
+              <option value="gemini-3.8-flash">Gemini 3.8 Flash (Workhorse)</option>
+              <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Fast)</option>
+              <option value="gemini-4-neon">Gemini 4 Neon (Balanced)</option>
+              <option value="gemini-4-carbon">Gemini 4 Carbon (Flagship)</option>
             </select>
           </div>
+        </div>
+
+        <div>
+          <label>Custom Chat Model ID Override (Optional — leave blank to use dropdown)</label>
+          <input id="customModelIdInput" type="text" placeholder="e.g. gemini-4-hydrogen or any future model ID" />
         </div>
 
         <div class="toggle-row">
@@ -748,7 +787,74 @@
         </div>
       </div>
 
-      <!-- TAB 2: Auto-Learning Memory Bank -->
+      <!-- TAB 2: Universal Model Manager (Nano Banana, Lyria 3.5, Seedance, Custom) -->
+      <div id="tab-models" class="tab-pane">
+        <div class="status-badge ok" style="font-size:11px;">
+          Ask V.A.L.K.Y.R.I.E. to <strong>"Generate an image of..."</strong> (Nano Banana), <strong>"Make a song about..."</strong> (Lyria 3.5), or <strong>"Create a video of..."</strong> (Seedance).
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label>🎨 Image Model (uses Gemini Key)</label>
+            <input id="imageModelInput" type="text" placeholder="gemini-nano-banana-2.1" />
+          </div>
+          <div>
+            <label>🎵 Music Model (uses Gemini Key)</label>
+            <input id="musicModelInput" type="text" placeholder="lyria-3.5" />
+          </div>
+        </div>
+
+        <div class="section-title">🎬 Video Model (Seedance 2.0 / 2.5 or Custom Async API)</div>
+        <div class="two-col">
+          <div>
+            <label>Video API Endpoint (e.g. fal.ai / seedanceapi)</label>
+            <input id="videoEndpointInput" type="text" placeholder="https://queue.fal.run/fal-ai/bytedance/seedance/v1/pro/text-to-video" />
+          </div>
+          <div>
+            <label>Video API Key</label>
+            <input id="videoKeyInput" type="password" placeholder="Paste Seedance / Fal key" />
+          </div>
+        </div>
+
+        <div class="section-title">Custom Models (OpenRouter, Groq, Kling, etc.)</div>
+        <div id="customModelList" class="api-list"></div>
+
+        <div class="add-api-box">
+          <div style="color:var(--neon); font-size:12px; font-weight:700; letter-spacing:1px;">+ ADD CUSTOM MODEL</div>
+          <div class="two-col">
+            <div>
+              <label>Display Name</label>
+              <input id="cmName" type="text" placeholder="e.g. Seedance 2.5, Groq Llama" />
+            </div>
+            <div>
+              <label>Type</label>
+              <select id="cmType">
+                <option value="chat">Chat (OpenAI-Compatible)</option>
+                <option value="image">Image</option>
+                <option value="video">Video</option>
+                <option value="music">Music</option>
+              </select>
+            </div>
+          </div>
+          <div class="two-col">
+            <div>
+              <label>Model ID</label>
+              <input id="cmModelId" type="text" placeholder="e.g. llama-3.3-70b-versatile" />
+            </div>
+            <div>
+              <label>API Key (optional if Gemini)</label>
+              <input id="cmApiKey" type="password" placeholder="Paste key" />
+            </div>
+          </div>
+          <div>
+            <label>Endpoint URL</label>
+            <input id="cmEndpoint" type="text" placeholder="https://api.groq.com/openai/v1/chat/completions" />
+          </div>
+          <button id="addCustomModelBtn" type="button" class="btn-outline">+ Save Custom Model</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: Auto-Learning Memory Bank -->
       <div id="tab-memory" class="tab-pane">
         <div class="toggle-row">
           <span><strong>Auto-Learn</strong> from every conversation</span>
@@ -779,7 +885,7 @@
         </div>
       </div>
 
-      <!-- TAB 3: Zapier Connect -->
+      <!-- TAB 4: Zapier Connect -->
       <div id="tab-zapier" class="tab-pane">
         <div id="zapStatusBadge" class="status-badge">Add Zapier Catch Hook URLs below (Paid Zapier) or set a Free Zapier Bridge Repo.</div>
 
@@ -814,7 +920,7 @@
         </div>
       </div>
 
-      <!-- TAB 4: GitHub Connect -->
+      <!-- TAB 5: GitHub Connect -->
       <div id="tab-github" class="tab-pane">
         <div id="ghStatusBadge" class="status-badge">Not connected to GitHub</div>
 
@@ -838,7 +944,7 @@
         </div>
       </div>
 
-      <!-- TAB 5: Custom API Keys Vault -->
+      <!-- TAB 6: Custom API Keys Vault -->
       <div id="tab-apis" class="tab-pane">
         <div id="apiList" class="api-list"></div>
 
@@ -899,6 +1005,7 @@
     const settingsModal = document.getElementById("settingsModal");
 
     const modelSelect = document.getElementById("modelSelect");
+    const customModelIdInput = document.getElementById("customModelIdInput");
     const voiceSelect = document.getElementById("voiceSelect");
     const pitchInput = document.getElementById("pitchInput");
     const rateInput = document.getElementById("rateInput");
@@ -907,10 +1014,18 @@
     const apiListEl = document.getElementById("apiList");
     const zapListEl = document.getElementById("zapList");
     const memoryListEl = document.getElementById("memoryList");
+    const customModelListEl = document.getElementById("customModelList");
     const memoryStatusBadge = document.getElementById("memoryStatusBadge");
     const autoLearnToggle = document.getElementById("autoLearnToggle");
     const ghStatusBadge = document.getElementById("ghStatusBadge");
     const zapStatusBadge = document.getElementById("zapStatusBadge");
+
+    // Auto-migrate retired 2.5 / 2.0 models to 3.5 Flash-Lite
+    const RETIRED_MODELS = ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash", "gemini-1.5-flash"];
+    const savedModelInit = localStorage.getItem("valkyrie_model");
+    if (!savedModelInit || RETIRED_MODELS.includes(savedModelInit)) {
+      localStorage.setItem("valkyrie_model", "gemini-3.5-flash-lite");
+    }
 
     // State
     let db = null;
@@ -923,10 +1038,17 @@
     let voiceEnabled = true;
     let currentAudio = null;
     let isBusy = false;
+    // Session-only media map so large base64 images/audio never break Firestore's 1MB limit
+    const sessionMedia = new Map();
 
-    // Config Getters (Keys stay local on device)
+    // Config Getters
     const getGeminiKey = () => localStorage.getItem("valkyrie_gemini_key") || "";
-    const getModel = () => localStorage.getItem("valkyrie_model") || "gemini-2.5-flash";
+    const getCustomModelOverride = () => localStorage.getItem("valkyrie_custom_model_id") || "";
+    const getModel = () => getCustomModelOverride().trim() || localStorage.getItem("valkyrie_model") || "gemini-3.5-flash-lite";
+    const getImageModel = () => localStorage.getItem("valkyrie_image_model") || "gemini-nano-banana-2.1";
+    const getMusicModel = () => localStorage.getItem("valkyrie_music_model") || "lyria-3.5";
+    const getVideoEndpoint = () => localStorage.getItem("valkyrie_video_endpoint") || "";
+    const getVideoKey = () => localStorage.getItem("valkyrie_video_key") || "";
     const getRoomId = () => localStorage.getItem("valkyrie_room_id") || "valkyrie-main";
     const getFirebaseRaw = () => localStorage.getItem("valkyrie_firebase_cfg") || "";
     const getSavedVoiceName = () => localStorage.getItem("valkyrie_voice_name") || "";
@@ -966,6 +1088,15 @@
     function setZaps(list) {
       localStorage.setItem("valkyrie_zaps", JSON.stringify(list));
       renderZapList();
+    }
+
+    function getCustomModels() {
+      try { return JSON.parse(localStorage.getItem("valkyrie_custom_models") || "[]"); }
+      catch { return []; }
+    }
+    function setCustomModels(list) {
+      localStorage.setItem("valkyrie_custom_models", JSON.stringify(list));
+      renderCustomModels();
     }
 
     // --- UI & Markdown Helpers ---
@@ -1019,8 +1150,25 @@
 
     function stripActionTags(text) {
       return String(text || "")
-        .replace(/\[(REMEMBER|FORGET|ADD_TASK|OPEN_VAULT|ZAPIER_HOOK|ZAPIER_FREE_POST|GH_LIST_REPOS|GH_CREATE_ISSUE|GH_SAVE_FILE|CALL_API)[\s\S]*?\]/gi, "")
+        .replace(/\[(REMEMBER|FORGET|ADD_TASK|OPEN_VAULT|ZAPIER_HOOK|ZAPIER_FREE_POST|GH_LIST_REPOS|GH_CREATE_ISSUE|GH_SAVE_FILE|CALL_API|GEN_IMAGE|GEN_MUSIC|GEN_VIDEO)[\s\S]*?\]/gi, "")
         .trim();
+    }
+
+    function renderMediaHtml(mediaList) {
+      if (!Array.isArray(mediaList) || !mediaList.length) return "";
+      const items = mediaList.map(m => {
+        if (m.type === "image") {
+          return `<div class="media-box"><img src="${m.src}" alt="Generated image" /><a class="media-dl" href="${m.src}" download="valkyrie-image.png">⬇️ Download Image</a></div>`;
+        }
+        if (m.type === "audio") {
+          return `<div class="media-box"><audio controls src="${m.src}"></audio><a class="media-dl" href="${m.src}" download="valkyrie-track.mp3">⬇️ Download Track</a></div>`;
+        }
+        if (m.type === "video") {
+          return `<div class="media-box"><video controls playsinline src="${m.src}"></video><a class="media-dl" href="${m.src}" target="_blank" download="valkyrie-video.mp4">⬇️ Download Video</a></div>`;
+        }
+        return "";
+      }).join("");
+      return items;
     }
 
     function renderMessages() {
@@ -1039,11 +1187,14 @@
           if (chips) sourcesHtml = `<div class="msg-sources">${chips}</div>`;
         }
 
+        const mediaList = sessionMedia.get(m.ts) || m.media || [];
+        const mediaHtml = renderMediaHtml(mediaList);
+
         const bodyHtml = isUser
           ? escapeHtml(m.text)
           : `<div class="msg-body">${formatMarkdown(m.text)}</div>`;
 
-        div.innerHTML = `<div class="msg-label">${isUser ? "You" : "V.A.L.K.Y.R.I.E."}</div>${bodyHtml}${sourcesHtml}`;
+        div.innerHTML = `<div class="msg-label">${isUser ? "You" : "V.A.L.K.Y.R.I.E."}</div>${bodyHtml}${mediaHtml}${sourcesHtml}`;
         messagesEl.appendChild(div);
       });
       messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -1087,6 +1238,65 @@
         memoryListEl.appendChild(card);
       });
     }
+
+    function renderCustomModels() {
+      const list = getCustomModels();
+      if (!list.length) {
+        customModelListEl.innerHTML = `<div class="status-badge">No custom models added yet.</div>`;
+        return;
+      }
+      customModelListEl.innerHTML = "";
+      list.forEach(cm => {
+        const card = document.createElement("div");
+        card.className = "api-card";
+        card.innerHTML = `
+          <div>
+            <strong>${escapeHtml(cm.name)}</strong> <small>[${escapeHtml(cm.type.toUpperCase())}] ${escapeHtml(cm.modelId)}</small>
+          </div>
+          <div class="card-btns">
+            <button type="button" data-use-cm="${cm.id}">Use</button>
+            <button type="button" class="danger" data-del-cm="${cm.id}">✕</button>
+          </div>`;
+        customModelListEl.appendChild(card);
+      });
+    }
+
+    customModelListEl.addEventListener("click", (e) => {
+      const delId = e.target.dataset.delCm;
+      const useId = e.target.dataset.useCm;
+      if (delId) setCustomModels(getCustomModels().filter(m => m.id !== delId));
+      if (useId) {
+        const cm = getCustomModels().find(m => m.id === useId);
+        if (!cm) return;
+        if (cm.type === "chat") {
+          customModelIdInput.value = cm.modelId;
+          alert(`Selected "${cm.name}" (${cm.modelId}) as your Chat Model override. Click Save & Connect.`);
+        } else if (cm.type === "image") {
+          document.getElementById("imageModelInput").value = cm.modelId;
+        } else if (cm.type === "music") {
+          document.getElementById("musicModelInput").value = cm.modelId;
+        } else if (cm.type === "video") {
+          document.getElementById("videoEndpointInput").value = cm.endpoint;
+          if (cm.apiKey) document.getElementById("videoKeyInput").value = cm.apiKey;
+        }
+      }
+    });
+
+    document.getElementById("addCustomModelBtn").addEventListener("click", () => {
+      const name = document.getElementById("cmName").value.trim();
+      const type = document.getElementById("cmType").value;
+      const modelId = document.getElementById("cmModelId").value.trim();
+      const apiKey = document.getElementById("cmApiKey").value.trim();
+      const endpoint = document.getElementById("cmEndpoint").value.trim();
+      if (!name || !modelId) { alert("Enter a Display Name and Model ID."); return; }
+      const list = getCustomModels();
+      list.push({ id: "cm_" + Date.now(), name, type, modelId, apiKey, endpoint });
+      setCustomModels(list);
+      document.getElementById("cmName").value = "";
+      document.getElementById("cmModelId").value = "";
+      document.getElementById("cmApiKey").value = "";
+      document.getElementById("cmEndpoint").value = "";
+    });
 
     function renderApiList() {
       const apis = getCustomApis();
@@ -1133,7 +1343,99 @@
       });
     }
 
-    // --- Safe Storage Fallback (Prevents Silent Freezes) ---
+    // --- Media Generators (Nano Banana, Lyria 3.5, Seedance) ---
+    async function generateImageNanoBanana(prompt) {
+      const key = getGeminiKey();
+      const model = getImageModel();
+      setStatus("🎨 Generating image...", "thinking");
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
+          })
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || `Image API HTTP ${res.status}`);
+      const parts = data.candidates?.[0]?.content?.parts || [];
+      const imgPart = parts.find(p => p.inlineData?.data);
+      if (!imgPart) throw new Error("No image returned by " + model);
+      const mime = imgPart.inlineData.mimeType || "image/png";
+      return { type: "image", src: `data:${mime};base64,${imgPart.inlineData.data}` };
+    }
+
+    async function generateMusicLyria(prompt) {
+      const key = getGeminiKey();
+      const model = getMusicModel();
+      setStatus("🎵 Composing track...", "thinking");
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            generationConfig: { responseModalities: ["AUDIO"] }
+          })
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || `Music API HTTP ${res.status}`);
+      const parts = data.candidates?.[0]?.content?.parts || [];
+      const audPart = parts.find(p => p.inlineData?.data);
+      if (!audPart) throw new Error("No audio returned by " + model);
+      const mime = audPart.inlineData.mimeType || "audio/mpeg";
+      return { type: "audio", src: `data:${mime};base64,${audPart.inlineData.data}` };
+    }
+
+    async function generateVideoSeedance(prompt) {
+      const endpoint = getVideoEndpoint();
+      const key = getVideoKey();
+      if (!endpoint || !key) {
+        throw new Error("Video model not configured. Open 🤖 Models tab to add your Seedance endpoint and API key.");
+      }
+      setStatus("🎬 Submitting video job...", "thinking");
+      const isFal = endpoint.includes("fal.run");
+      const authVal = isFal ? `Key ${key}` : `Bearer ${key}`;
+
+      const submitRes = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Authorization": authVal, "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt })
+      });
+      const job = await submitRes.json().catch(() => ({}));
+      if (!submitRes.ok) throw new Error(job.detail || job.message || `Video HTTP ${submitRes.status}`);
+
+      // Immediate video URL
+      const directUrl = job.video?.url || job.output?.video_url || job.url;
+      if (directUrl) return { type: "video", src: directUrl };
+
+      // Async queue polling (fal.ai / Seedance style)
+      const statusUrl = job.status_url || job.response_url;
+      if (!statusUrl) throw new Error("Video job submitted, but no status URL returned.");
+
+      for (let i = 0; i < 45; i++) {
+        setStatus(`🎬 Rendering video (${i * 4}s)...`, "thinking");
+        await new Promise(r => setTimeout(r, 4000));
+        const pollRes = await fetch(statusUrl, { headers: { "Authorization": authVal } });
+        const poll = await pollRes.json().catch(() => ({}));
+        if (poll.status === "COMPLETED" || poll.video?.url) {
+          const finalData = poll.response_url
+            ? await (await fetch(poll.response_url, { headers: { "Authorization": authVal } })).json()
+            : poll;
+          const vUrl = finalData.video?.url || finalData.output?.video_url || finalData.url;
+          if (vUrl) return { type: "video", src: vUrl };
+        }
+        if (poll.status === "FAILED") throw new Error(poll.error || "Video generation failed.");
+      }
+      throw new Error("Video generation timed out.");
+    }
+
+    // --- Safe Storage Fallback ---
     function fallbackToLocal(reason) {
       console.warn("Switching to local mode:", reason);
       if (unsubMsgs) unsubMsgs();
@@ -1144,8 +1446,11 @@
       syncDot.title = "Local mode (" + reason + ")";
     }
 
-    async function saveMessage(role, text, sources = []) {
-      const entry = { role, text, ts: Date.now(), ...(sources.length ? { sources } : {}) };
+    async function saveMessage(role, text, sources = [], media = []) {
+      const ts = Date.now();
+      if (media.length) sessionMedia.set(ts, media);
+
+      const entry = { role, text, ts, ...(sources.length ? { sources } : {}) };
       if (db) {
         try {
           await addDoc(collection(db, "rooms", getRoomId(), "messages"), entry);
@@ -1154,7 +1459,7 @@
           fallbackToLocal("Firestore write blocked: " + err.message);
         }
       }
-      messages.push({ id: String(entry.ts) + "_" + Math.random().toString(36).slice(2, 5), ...entry });
+      messages.push({ id: String(ts) + "_" + Math.random().toString(36).slice(2, 5), ...entry });
       localStorage.setItem("valkyrie_local_msgs", JSON.stringify(messages));
       renderMessages();
     }
@@ -1162,12 +1467,8 @@
     async function saveTask(text) {
       const entry = { text, done: false, ts: Date.now() };
       if (db) {
-        try {
-          await addDoc(collection(db, "rooms", getRoomId(), "tasks"), entry);
-          return;
-        } catch (err) {
-          fallbackToLocal(err.message);
-        }
+        try { await addDoc(collection(db, "rooms", getRoomId(), "tasks"), entry); return; }
+        catch (err) { fallbackToLocal(err.message); }
       }
       tasks.push({ id: String(entry.ts), ...entry });
       localStorage.setItem("valkyrie_local_tasks", JSON.stringify(tasks));
@@ -1181,12 +1482,8 @@
 
       const entry = { text: clean, ts: Date.now() };
       if (db) {
-        try {
-          await addDoc(collection(db, "rooms", getRoomId(), "memories"), entry);
-          return true;
-        } catch (err) {
-          fallbackToLocal(err.message);
-        }
+        try { await addDoc(collection(db, "rooms", getRoomId(), "memories"), entry); return true; }
+        catch (err) { fallbackToLocal(err.message); }
       }
       memories.push({ id: "mem_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), ...entry });
       localStorage.setItem("valkyrie_local_memories", JSON.stringify(memories));
@@ -1527,16 +1824,8 @@
           const url = URL.createObjectURL(await res.blob());
           currentAudio = new Audio(url);
           currentAudio.onplay = () => setStatus("Speaking...", "speaking");
-          currentAudio.onended = () => {
-            URL.revokeObjectURL(url);
-            currentAudio = null;
-            setStatus("Standing by");
-          };
-          currentAudio.onerror = () => {
-            URL.revokeObjectURL(url);
-            currentAudio = null;
-            setStatus("Standing by");
-          };
+          currentAudio.onended = () => { URL.revokeObjectURL(url); currentAudio = null; setStatus("Standing by"); };
+          currentAudio.onerror = () => { URL.revokeObjectURL(url); currentAudio = null; setStatus("Standing by"); };
           await currentAudio.play();
           return;
         } catch (err) {
@@ -1580,7 +1869,6 @@
           const app = initializeApp(cfg, "valkyrie-" + Date.now());
           db = getFirestore(app);
           const room = getRoomId();
-
           const onErr = (err) => fallbackToLocal(err.message);
 
           const msgQ = query(collection(db, "rooms", room, "messages"), orderBy("ts", "asc"));
@@ -1725,7 +2013,6 @@
       const searchOn = isWebSearchOn();
       setStatus(searchOn ? "Scanning web & thinking..." : "Thinking...", "thinking");
 
-      // Create live streaming bubble
       const streamDiv = document.createElement("div");
       streamDiv.className = "msg valkyrie";
       streamDiv.innerHTML = `<div class="msg-label">V.A.L.K.Y.R.I.E.</div><div class="msg-body"><span class="typing-cursor"></span></div>`;
@@ -1751,6 +2038,7 @@
         (searchOn ? `You have live Google Search enabled—use it whenever you need up-to-date information, news, prices, weather, or fact-checking.\n\n` : `\n\n`) +
         `KNOWN FACTS ABOUT THE USER (Memory Bank — use naturally without saying "according to my memory bank"):\n${memoryBank}\n\n` +
         `Current open tasks:\n${activeTasks}\n` +
+        `Active Media Models: Image=${getImageModel()}, Music=${getMusicModel()}, Video=${getVideoEndpoint() ? "Connected" : "Not configured"}\n` +
         `Saved Zapier Webhooks: ${savedZaps}\n` +
         `Free Zapier Bridge Repo: ${bridgeRepo}\n` +
         `GitHub status: ${ghConnected}\n` +
@@ -1759,7 +2047,10 @@
         `${autoLearnRule}\n` +
         `- Forget a memory if asked: [FORGET: keyword]\n` +
         `- Add task: [ADD_TASK: short task description]\n` +
-        `- Open Vault tab: [OPEN_VAULT: core] or [OPEN_VAULT: memory] or [OPEN_VAULT: zapier] or [OPEN_VAULT: github] or [OPEN_VAULT: apis]\n` +
+        `- Generate an image (Nano Banana): [GEN_IMAGE: detailed visual prompt]\n` +
+        `- Generate music/song (Lyria 3.5): [GEN_MUSIC: genre, mood, tempo, instruments, vocals/lyrics prompt]\n` +
+        `- Generate a video (Seedance): [GEN_VIDEO: detailed cinematic video prompt]\n` +
+        `- Open Vault tab: [OPEN_VAULT: core] or [OPEN_VAULT: models] or [OPEN_VAULT: memory] or [OPEN_VAULT: zapier] or [OPEN_VAULT: github] or [OPEN_VAULT: apis]\n` +
         `- Trigger a saved Zapier Webhook: [ZAPIER_HOOK: ZapName | message or post text | optional tag]\n` +
         `- Trigger Free Zapier Bridge (via GitHub Issue): [ZAPIER_FREE_POST: Platform | post text]\n` +
         `- List user's GitHub repos: [GH_LIST_REPOS]\n` +
@@ -1783,6 +2074,7 @@
 
         let reply = fullText || "Signal received, but the response came back empty.";
         const actionOutputs = [];
+        const generatedMedia = [];
         let vaultToOpen = null;
 
         for (const m of reply.matchAll(/\[REMEMBER:\s*(.+?)\]/gi)) {
@@ -1794,8 +2086,22 @@
         }
         for (const m of reply.matchAll(/\[ADD_TASK:\s*(.+?)\]/gi)) await saveTask(m[1].trim());
 
-        const vaultMatch = reply.match(/\[OPEN_VAULT:\s*(core|memory|zapier|github|apis)\]/i);
+        const vaultMatch = reply.match(/\[OPEN_VAULT:\s*(core|models|memory|zapier|github|apis)\]/i);
         if (vaultMatch) vaultToOpen = vaultMatch[1].toLowerCase();
+
+        // Media Generation Actions
+        for (const m of reply.matchAll(/\[GEN_IMAGE:\s*([\s\S]+?)\]/gi)) {
+          try { generatedMedia.push(await generateImageNanoBanana(m[1].trim())); }
+          catch (e) { actionOutputs.push("🎨 Image error: " + e.message); }
+        }
+        for (const m of reply.matchAll(/\[GEN_MUSIC:\s*([\s\S]+?)\]/gi)) {
+          try { generatedMedia.push(await generateMusicLyria(m[1].trim())); }
+          catch (e) { actionOutputs.push("🎵 Music error: " + e.message); }
+        }
+        for (const m of reply.matchAll(/\[GEN_VIDEO:\s*([\s\S]+?)\]/gi)) {
+          try { generatedMedia.push(await generateVideoSeedance(m[1].trim())); }
+          catch (e) { actionOutputs.push("🎬 Video error: " + e.message); }
+        }
 
         for (const m of reply.matchAll(/\[ZAPIER_HOOK:\s*(.+?)\s*\|\s*([\s\S]+?)(?:\s*\|\s*(.+?))?\]/gi)) {
           try { actionOutputs.push(await fireZapierWebhook(m[1].trim(), m[2].trim(), (m[3] || "").trim())); }
@@ -1832,7 +2138,7 @@
         const fullReply = actionOutputs.length ? `${cleanReply}\n\n${actionOutputs.join("\n")}`.trim() : cleanReply;
 
         streamDiv.remove();
-        await saveMessage("model", fullReply, sources);
+        await saveMessage("model", fullReply, sources, generatedMedia);
         setStatus(sources.length ? "Web verified — Standing by" : "Standing by");
         speak(cleanReply || "");
         if (vaultToOpen) openSettings(vaultToOpen);
@@ -1864,10 +2170,7 @@
     }
 
     arcCore.addEventListener("click", () => {
-      if (arcCore.classList.contains("speaking")) {
-        stopSpeaking();
-        return;
-      }
+      if (arcCore.classList.contains("speaking")) { stopSpeaking(); return; }
       stopSpeaking();
       if (!recognition) { alert("Voice input requires Chrome."); return; }
       if (arcCore.classList.contains("listening")) recognition.stop();
@@ -1932,12 +2235,18 @@
     function openSettings(tab = "core") {
       populateVoices();
       renderMemories();
+      renderCustomModels();
       renderApiList();
       renderZapList();
       autoLearnToggle.checked = isAutoLearnOn();
       webSearchToggle.checked = isWebSearchOn();
       document.getElementById("geminiKeyInput").value = getGeminiKey();
-      modelSelect.value = getModel();
+      modelSelect.value = localStorage.getItem("valkyrie_model") || "gemini-3.5-flash-lite";
+      customModelIdInput.value = getCustomModelOverride();
+      document.getElementById("imageModelInput").value = getImageModel();
+      document.getElementById("musicModelInput").value = getMusicModel();
+      document.getElementById("videoEndpointInput").value = getVideoEndpoint();
+      document.getElementById("videoKeyInput").value = getVideoKey();
       document.getElementById("roomIdInput").value = getRoomId();
       document.getElementById("firebaseConfigInput").value = getFirebaseRaw();
       document.getElementById("elevenKeyInput").value = getElevenKey();
@@ -1972,6 +2281,7 @@
     });
 
     document.getElementById("settingsBtn").addEventListener("click", () => openSettings("core"));
+    document.getElementById("modelsBtn").addEventListener("click", () => openSettings("models"));
     document.getElementById("memoryBtn").addEventListener("click", () => openSettings("memory"));
     document.getElementById("zapBtn").addEventListener("click", () => openSettings("zapier"));
     document.getElementById("vaultBtn").addEventListener("click", () => openSettings("apis"));
@@ -1980,6 +2290,11 @@
     document.getElementById("saveSettings").addEventListener("click", () => {
       localStorage.setItem("valkyrie_gemini_key", document.getElementById("geminiKeyInput").value.trim());
       localStorage.setItem("valkyrie_model", modelSelect.value);
+      localStorage.setItem("valkyrie_custom_model_id", customModelIdInput.value.trim());
+      localStorage.setItem("valkyrie_image_model", document.getElementById("imageModelInput").value.trim() || "gemini-nano-banana-2.1");
+      localStorage.setItem("valkyrie_music_model", document.getElementById("musicModelInput").value.trim() || "lyria-3.5");
+      localStorage.setItem("valkyrie_video_endpoint", document.getElementById("videoEndpointInput").value.trim());
+      localStorage.setItem("valkyrie_video_key", document.getElementById("videoKeyInput").value.trim());
       localStorage.setItem("valkyrie_room_id", document.getElementById("roomIdInput").value.trim() || "valkyrie-main");
       localStorage.setItem("valkyrie_firebase_cfg", document.getElementById("firebaseConfigInput").value.trim());
       localStorage.setItem("valkyrie_voice_name", voiceSelect.value);
