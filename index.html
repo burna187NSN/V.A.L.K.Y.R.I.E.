@@ -32,6 +32,109 @@
       overflow: hidden;
     }
 
+    /* --- 3-Stage Startup Splash Screen --- */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #1a0633 0%, #07010f 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    .splash-screen.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-stage {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease, transform 0.5s ease;
+    }
+
+    .splash-title {
+      font-size: clamp(28px, 7vw, 54px);
+      font-weight: 800;
+      letter-spacing: 10px;
+      color: var(--neon);
+      text-shadow: 0 0 18px var(--neon), 0 0 42px rgba(57, 255, 20, 0.45);
+      opacity: 0;
+      transform: scale(0.92);
+      animation: splashTitleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .splash-title.hide {
+      opacity: 0 !important;
+      transform: scale(1.08);
+      animation: none;
+    }
+
+    @keyframes splashTitleIn {
+      0% { opacity: 0; transform: scale(0.88); letter-spacing: 16px; }
+      100% { opacity: 1; transform: scale(1); letter-spacing: 10px; }
+    }
+
+    .splash-core-wrap {
+      opacity: 0;
+      transform: scale(0.6);
+      pointer-events: none;
+    }
+    .splash-core-wrap.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .splash-orb {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .splash-circle {
+      position: relative;
+      z-index: 2;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 3px solid var(--neon);
+      background: radial-gradient(circle, rgba(57, 255, 20, 0.45), rgba(28, 8, 54, 0.6) 72%);
+      box-shadow: 0 0 42px rgba(57, 255, 20, 0.85), inset 0 0 28px rgba(57, 255, 20, 0.5);
+    }
+
+    .splash-orb .sound-wave {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid var(--neon);
+      box-shadow: 0 0 16px rgba(57, 255, 20, 0.65);
+      opacity: 0;
+    }
+    .splash-core-wrap.active .sound-wave {
+      animation: voiceWave 1.4s cubic-bezier(0.15, 0.6, 0.35, 1) infinite;
+    }
+    .splash-core-wrap.active .sound-wave:nth-child(2) { animation-delay: 0.42s; }
+    .splash-core-wrap.active .sound-wave:nth-child(3) { animation-delay: 0.84s; }
+
+    .splash-skip {
+      position: absolute;
+      bottom: 24px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      opacity: 0.65;
+    }
+
     /* Header */
     header {
       display: flex;
@@ -134,7 +237,7 @@
       justify-content: center;
     }
 
-    .sound-wave {
+    .core-ring-box .sound-wave {
       position: absolute;
       inset: 0;
       border-radius: 50%;
@@ -215,6 +318,7 @@
       color: var(--muted);
       letter-spacing: 1px;
       text-transform: uppercase;
+      text-align: center;
     }
 
     /* Messages & Markdown Formatting */
@@ -288,7 +392,7 @@
       white-space: pre;
     }
 
-    /* Inline Generated Media (Image, Music, Video) */
+    /* Inline Generated Media */
     .media-box {
       margin-top: 10px;
       display: flex;
@@ -301,10 +405,7 @@
       border: 1px solid var(--neon-dim);
       background: #06010d;
     }
-    .media-box audio {
-      width: 100%;
-      height: 40px;
-    }
+    .media-box audio { width: 100%; height: 40px; }
     .media-dl {
       align-self: flex-start;
       font-size: 12px;
@@ -352,10 +453,7 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    .source-chip:hover {
-      background: rgba(57, 255, 20, 0.2);
-      border-color: var(--neon);
-    }
+    .source-chip:hover { background: rgba(57, 255, 20, 0.2); border-color: var(--neon); }
 
     /* Input Bar */
     .input-bar {
@@ -581,7 +679,7 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      max-height: 210px;
+      max-height: 190px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -607,9 +705,23 @@
       cursor: pointer;
       font-size: 11px;
     }
-    .card-btns button.danger {
-      border-color: var(--red);
-      color: var(--red);
+    .card-btns button.danger { border-color: var(--red); color: var(--red); }
+
+    .tool-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+    .tool-chip {
+      font-size: 11px;
+      color: var(--neon);
+      background: rgba(57, 255, 20, 0.1);
+      border: 1px solid var(--neon-dim);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: monospace;
     }
 
     .add-api-box {
@@ -656,6 +768,22 @@
 </head>
 <body>
 
+  <!-- 3-Stage Startup Splash Screen -->
+  <div id="splashScreen" class="splash-screen" title="Tap to skip">
+    <div id="splashTitleStage" class="splash-stage">
+      <div id="splashTitle" class="splash-title">V.A.L.K.Y.R.I.E.</div>
+    </div>
+    <div id="splashCoreStage" class="splash-stage splash-core-wrap">
+      <div class="splash-orb">
+        <span class="sound-wave"></span>
+        <span class="sound-wave"></span>
+        <span class="sound-wave"></span>
+        <div class="splash-circle"></div>
+      </div>
+    </div>
+    <div class="splash-skip">Tap anywhere to skip</div>
+  </div>
+
   <header>
     <div class="brand">
       <div id="syncDot" class="sync-dot" title="Local mode (add Firebase in Settings for cloud sync)"></div>
@@ -667,7 +795,7 @@
       <button id="tasksToggleBtn" class="icon-btn" title="Tasks">📋</button>
       <button id="modelsBtn" class="icon-btn" title="Models (Nano Banana, Lyria, Seedance)">🤖</button>
       <button id="memoryBtn" class="icon-btn" title="Memory Bank">🧠</button>
-      <button id="zapBtn" class="icon-btn" title="Zapier">⚡</button>
+      <button id="zapBtn" class="icon-btn" title="Zapier & MCP">⚡</button>
       <button id="vaultBtn" class="icon-btn" title="API Vault">🔑</button>
       <button id="clearBtn" class="icon-btn" title="Clear Chat">🗑️</button>
       <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
@@ -724,22 +852,22 @@
           <div>
             <label>Active Chat Model</label>
             <select id="modelSelect">
-              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Default)</option>
+              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Free Tier Default)</option>
               <option value="gemini-3.8-flash">Gemini 3.8 Flash (Workhorse)</option>
               <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Fast)</option>
-              <option value="gemini-4-neon">Gemini 4 Neon (Balanced)</option>
-              <option value="gemini-4-carbon">Gemini 4 Carbon (Flagship)</option>
+              <option value="gemini-4-neon">Gemini 4 Neon (Paid / Balanced)</option>
+              <option value="gemini-4-carbon">Gemini 4 Carbon (Paid / Flagship)</option>
             </select>
           </div>
         </div>
 
         <div>
           <label>Custom Chat Model ID Override (Optional — leave blank to use dropdown)</label>
-          <input id="customModelIdInput" type="text" placeholder="e.g. gemini-4-hydrogen or any future model ID" />
+          <input id="customModelIdInput" type="text" placeholder="e.g. gemini-3.5-flash-lite" />
         </div>
 
         <div class="toggle-row">
-          <span><strong>🌐 Live Google Search</strong> (searches web when needed)</span>
+          <span><strong>🌐 Live Google Search</strong> (auto-fallback if quota hit)</span>
           <input id="webSearchToggle" type="checkbox" checked />
         </div>
 
@@ -787,7 +915,7 @@
         </div>
       </div>
 
-      <!-- TAB 2: Universal Model Manager (Nano Banana, Lyria 3.5, Seedance, Custom) -->
+      <!-- TAB 2: Universal Model Manager -->
       <div id="tab-models" class="tab-pane">
         <div class="status-badge ok" style="font-size:11px;">
           Ask V.A.L.K.Y.R.I.E. to <strong>"Generate an image of..."</strong> (Nano Banana), <strong>"Make a song about..."</strong> (Lyria 3.5), or <strong>"Create a video of..."</strong> (Seedance).
@@ -829,7 +957,7 @@
             <div>
               <label>Type</label>
               <select id="cmType">
-                <option value="chat">Chat (OpenAI-Compatible)</option>
+                <option value="chat">Chat</option>
                 <option value="image">Image</option>
                 <option value="video">Video</option>
                 <option value="music">Music</option>
@@ -885,10 +1013,28 @@
         </div>
       </div>
 
-      <!-- TAB 4: Zapier Connect -->
+      <!-- TAB 4: Zapier MCP + Webhooks -->
       <div id="tab-zapier" class="tab-pane">
-        <div id="zapStatusBadge" class="status-badge">Add Zapier Catch Hook URLs below (Paid Zapier) or set a Free Zapier Bridge Repo.</div>
+        <div class="add-api-box">
+          <div style="color:var(--neon); font-size:12px; font-weight:700; letter-spacing:1px;">⚡ ZAPIER MCP (GOOGLE DRIVE, GMAIL, CALENDAR & APPS)</div>
+          <div>
+            <label>Zapier MCP Server URL (from mcp.zapier.com)</label>
+            <input id="mcpUrlInput" type="password" placeholder="https://mcp.zapier.com/api/mcp/s/.../mcp" />
+          </div>
+          <div>
+            <label>Optional CORS Proxy Prefix (leave blank unless browser blocks request)</label>
+            <input id="mcpProxyInput" type="text" placeholder="e.g. https://your-worker.workers.dev/?" />
+          </div>
+          <div class="btn-row">
+            <button id="syncMcpBtn" type="button" class="btn-outline">🔄 Sync MCP Tools</button>
+            <button id="clearMcpToolsBtn" type="button" class="btn-outline" style="border-color:var(--red);color:var(--red);">Clear Tools</button>
+          </div>
+          <div id="mcpStatusBadge" class="status-badge">Paste your Zapier MCP URL and click Sync MCP Tools.</div>
+          <div id="mcpToolChips" class="tool-chips"></div>
+        </div>
 
+        <div class="section-title">Zapier Catch Hook Webhooks</div>
+        <div id="zapStatusBadge" class="status-badge">Add Zapier Catch Hook URLs below or use the Free Zapier Bridge Repo.</div>
         <div id="zapList" class="api-list"></div>
 
         <div class="add-api-box">
@@ -914,9 +1060,6 @@
         <div>
           <label>GitHub Repo for Free Zapier Trigger (username/repo)</label>
           <input id="zapBridgeRepoInput" type="text" placeholder="your-username/valkyrie-social" />
-        </div>
-        <div class="status-badge" style="font-size:11px;">
-          Free Zapier tip: Connect GitHub in the GitHub tab, make a 2-step Zap (<strong>GitHub: New Issue → Social App</strong>), and enter that repo above.
         </div>
       </div>
 
@@ -988,6 +1131,30 @@
       onSnapshot, query, orderBy, getDocs
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    // --- 3-Stage Startup Splash Sequence ---
+    const splashScreen = document.getElementById("splashScreen");
+    const splashTitle = document.getElementById("splashTitle");
+    const splashCoreStage = document.getElementById("splashCoreStage");
+    let splashFinished = false;
+
+    function finishSplash() {
+      if (splashFinished) return;
+      splashFinished = true;
+      splashScreen.classList.add("done");
+      setTimeout(() => {
+        splashScreen.remove();
+        if (!getGeminiKey()) openSettings("core");
+      }, 550);
+    }
+
+    splashScreen.addEventListener("click", finishSplash);
+    setTimeout(() => {
+      if (splashFinished) return;
+      splashTitle.classList.add("hide");
+      splashCoreStage.classList.add("active");
+    }, 1250);
+    setTimeout(() => finishSplash(), 2850);
+
     // DOM Elements
     const coreRingBox = document.getElementById("coreRingBox");
     const arcCore = document.getElementById("arcCore");
@@ -1019,8 +1186,10 @@
     const autoLearnToggle = document.getElementById("autoLearnToggle");
     const ghStatusBadge = document.getElementById("ghStatusBadge");
     const zapStatusBadge = document.getElementById("zapStatusBadge");
+    const mcpStatusBadge = document.getElementById("mcpStatusBadge");
+    const mcpToolChips = document.getElementById("mcpToolChips");
 
-    // Auto-migrate retired 2.5 / 2.0 models to 3.5 Flash-Lite
+    // Auto-migrate retired models to Free-Tier 3.5 Flash-Lite
     const RETIRED_MODELS = ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash", "gemini-1.5-flash"];
     const savedModelInit = localStorage.getItem("valkyrie_model");
     if (!savedModelInit || RETIRED_MODELS.includes(savedModelInit)) {
@@ -1038,7 +1207,7 @@
     let voiceEnabled = true;
     let currentAudio = null;
     let isBusy = false;
-    // Session-only media map so large base64 images/audio never break Firestore's 1MB limit
+    let mcpSessionId = null;
     const sessionMedia = new Map();
 
     // Config Getters
@@ -1059,6 +1228,8 @@
     const getGhToken = () => localStorage.getItem("valkyrie_gh_token") || "";
     const getGhRepo = () => localStorage.getItem("valkyrie_gh_repo") || "";
     const getZapBridgeRepo = () => localStorage.getItem("valkyrie_zap_bridge_repo") || "";
+    const getMcpUrl = () => localStorage.getItem("valkyrie_mcp_url") || "";
+    const getMcpProxy = () => localStorage.getItem("valkyrie_mcp_proxy") || "";
     const isAutoLearnOn = () => localStorage.getItem("valkyrie_auto_learn") !== "false";
     const isWebSearchOn = () => localStorage.getItem("valkyrie_web_search") !== "false";
 
@@ -1073,31 +1244,24 @@
     }
 
     function getCustomApis() {
-      try { return JSON.parse(localStorage.getItem("valkyrie_custom_apis") || "[]"); }
-      catch { return []; }
+      try { return JSON.parse(localStorage.getItem("valkyrie_custom_apis") || "[]"); } catch { return []; }
     }
-    function setCustomApis(list) {
-      localStorage.setItem("valkyrie_custom_apis", JSON.stringify(list));
-      renderApiList();
-    }
+    function setCustomApis(list) { localStorage.setItem("valkyrie_custom_apis", JSON.stringify(list)); renderApiList(); }
 
     function getZaps() {
-      try { return JSON.parse(localStorage.getItem("valkyrie_zaps") || "[]"); }
-      catch { return []; }
+      try { return JSON.parse(localStorage.getItem("valkyrie_zaps") || "[]"); } catch { return []; }
     }
-    function setZaps(list) {
-      localStorage.setItem("valkyrie_zaps", JSON.stringify(list));
-      renderZapList();
-    }
+    function setZaps(list) { localStorage.setItem("valkyrie_zaps", JSON.stringify(list)); renderZapList(); }
 
     function getCustomModels() {
-      try { return JSON.parse(localStorage.getItem("valkyrie_custom_models") || "[]"); }
-      catch { return []; }
+      try { return JSON.parse(localStorage.getItem("valkyrie_custom_models") || "[]"); } catch { return []; }
     }
-    function setCustomModels(list) {
-      localStorage.setItem("valkyrie_custom_models", JSON.stringify(list));
-      renderCustomModels();
+    function setCustomModels(list) { localStorage.setItem("valkyrie_custom_models", JSON.stringify(list)); renderCustomModels(); }
+
+    function getMcpTools() {
+      try { return JSON.parse(localStorage.getItem("valkyrie_mcp_tools") || "[]"); } catch { return []; }
     }
+    function setMcpTools(list) { localStorage.setItem("valkyrie_mcp_tools", JSON.stringify(list)); renderMcpTools(); }
 
     // --- UI & Markdown Helpers ---
     function setStatus(text, mode = "") {
@@ -1150,25 +1314,18 @@
 
     function stripActionTags(text) {
       return String(text || "")
-        .replace(/\[(REMEMBER|FORGET|ADD_TASK|OPEN_VAULT|ZAPIER_HOOK|ZAPIER_FREE_POST|GH_LIST_REPOS|GH_CREATE_ISSUE|GH_SAVE_FILE|CALL_API|GEN_IMAGE|GEN_MUSIC|GEN_VIDEO)[\s\S]*?\]/gi, "")
+        .replace(/\[(REMEMBER|FORGET|ADD_TASK|OPEN_VAULT|ZAPIER_MCP|ZAPIER_HOOK|ZAPIER_FREE_POST|GH_LIST_REPOS|GH_CREATE_ISSUE|GH_SAVE_FILE|CALL_API|GEN_IMAGE|GEN_MUSIC|GEN_VIDEO)[\s\S]*?\]/gi, "")
         .trim();
     }
 
     function renderMediaHtml(mediaList) {
       if (!Array.isArray(mediaList) || !mediaList.length) return "";
-      const items = mediaList.map(m => {
-        if (m.type === "image") {
-          return `<div class="media-box"><img src="${m.src}" alt="Generated image" /><a class="media-dl" href="${m.src}" download="valkyrie-image.png">⬇️ Download Image</a></div>`;
-        }
-        if (m.type === "audio") {
-          return `<div class="media-box"><audio controls src="${m.src}"></audio><a class="media-dl" href="${m.src}" download="valkyrie-track.mp3">⬇️ Download Track</a></div>`;
-        }
-        if (m.type === "video") {
-          return `<div class="media-box"><video controls playsinline src="${m.src}"></video><a class="media-dl" href="${m.src}" target="_blank" download="valkyrie-video.mp4">⬇️ Download Video</a></div>`;
-        }
+      return mediaList.map(m => {
+        if (m.type === "image") return `<div class="media-box"><img src="${m.src}" alt="Generated image" /><a class="media-dl" href="${m.src}" download="valkyrie-image.png">⬇️ Download Image</a></div>`;
+        if (m.type === "audio") return `<div class="media-box"><audio controls src="${m.src}"></audio><a class="media-dl" href="${m.src}" download="valkyrie-track.mp3">⬇️ Download Track</a></div>`;
+        if (m.type === "video") return `<div class="media-box"><video controls playsinline src="${m.src}"></video><a class="media-dl" href="${m.src}" target="_blank" download="valkyrie-video.mp4">⬇️ Download Video</a></div>`;
         return "";
       }).join("");
-      return items;
     }
 
     function renderMessages() {
@@ -1187,13 +1344,8 @@
           if (chips) sourcesHtml = `<div class="msg-sources">${chips}</div>`;
         }
 
-        const mediaList = sessionMedia.get(m.ts) || m.media || [];
-        const mediaHtml = renderMediaHtml(mediaList);
-
-        const bodyHtml = isUser
-          ? escapeHtml(m.text)
-          : `<div class="msg-body">${formatMarkdown(m.text)}</div>`;
-
+        const mediaHtml = renderMediaHtml(sessionMedia.get(m.ts) || m.media || []);
+        const bodyHtml = isUser ? escapeHtml(m.text) : `<div class="msg-body">${formatMarkdown(m.text)}</div>`;
         div.innerHTML = `<div class="msg-label">${isUser ? "You" : "V.A.L.K.Y.R.I.E."}</div>${bodyHtml}${mediaHtml}${sourcesHtml}`;
         messagesEl.appendChild(div);
       });
@@ -1220,7 +1372,6 @@
     function renderMemories() {
       memoryStatusBadge.textContent = `${memories.length} fact${memories.length === 1 ? "" : "s"} in Memory Bank (${db ? "Cloud Synced" : "Local Mode"}).`;
       memoryStatusBadge.className = memories.length ? "status-badge ok" : "status-badge";
-
       if (!memories.length) {
         memoryListEl.innerHTML = `<div class="status-badge">No memories yet. Talk to V.A.L.K.Y.R.I.E. or import notes below.</div>`;
         return;
@@ -1239,6 +1390,136 @@
       });
     }
 
+    function renderMcpTools() {
+      const tools = getMcpTools();
+      if (!tools.length) {
+        mcpToolChips.innerHTML = "";
+        mcpStatusBadge.textContent = getMcpUrl()
+          ? "Zapier MCP URL saved — click 🔄 Sync MCP Tools to discover actions."
+          : "Paste your Zapier MCP URL and click Sync MCP Tools.";
+        mcpStatusBadge.className = "status-badge";
+        return;
+      }
+      mcpStatusBadge.textContent = `⚡ ${tools.length} Zapier MCP tool${tools.length === 1 ? "" : "s"} active and ready.`;
+      mcpStatusBadge.className = "status-badge ok";
+      mcpToolChips.innerHTML = tools
+        .map(t => `<span class="tool-chip" title="${escapeHtml(t.description || "")}">${escapeHtml(t.name)}</span>`)
+        .join("");
+    }
+
+    // --- Zapier MCP Client (Streamable HTTP / JSON-RPC 2.0) ---
+    async function mcpRpc(method, params = {}, urlOverride = null, proxyOverride = null) {
+      const rawUrl = (urlOverride !== null ? urlOverride : getMcpUrl()).trim();
+      const proxy = (proxyOverride !== null ? proxyOverride : getMcpProxy()).trim();
+      if (!rawUrl) throw new Error("Zapier MCP URL is not set. Open ⚡ Zapier tab to add it.");
+
+      const targetUrl = proxy
+        ? (proxy.endsWith("=") ? proxy + encodeURIComponent(rawUrl) : proxy + rawUrl)
+        : rawUrl;
+
+      const headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json, text/event-stream"
+      };
+      if (mcpSessionId) headers["Mcp-Session-Id"] = mcpSessionId;
+
+      const res = await fetch(targetUrl, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ jsonrpc: "2.0", id: Date.now(), method, params })
+      });
+
+      const sid = res.headers.get("mcp-session-id") || res.headers.get("Mcp-Session-Id");
+      if (sid) mcpSessionId = sid;
+
+      if (!res.ok) {
+        const errTxt = await res.text().catch(() => "");
+        throw new Error(`MCP HTTP ${res.status}: ${errTxt.slice(0, 140)}`);
+      }
+
+      const contentType = res.headers.get("content-type") || "";
+      if (contentType.includes("text/event-stream")) {
+        const text = await res.text();
+        let lastJson = null;
+        for (const line of text.split("\n")) {
+          if (line.startsWith("data:")) {
+            const payload = line.slice(5).trim();
+            if (payload && payload !== "[DONE]") {
+              try { lastJson = JSON.parse(payload); } catch {}
+            }
+          }
+        }
+        if (!lastJson) throw new Error("Empty SSE response from MCP server.");
+        if (lastJson.error) throw new Error(lastJson.error.message || "MCP RPC Error");
+        return lastJson.result;
+      }
+
+      const data = await res.json();
+      if (data.error) throw new Error(data.error.message || "MCP RPC Error");
+      return data.result;
+    }
+
+    async function ensureMcpInit(urlOverride = null, proxyOverride = null) {
+      if (mcpSessionId) return;
+      try {
+        await mcpRpc("initialize", {
+          protocolVersion: "2024-11-05",
+          capabilities: {},
+          clientInfo: { name: "VALKYRIE", version: "1.0.0" }
+        }, urlOverride, proxyOverride);
+      } catch { /* Some stateless MCP servers skip initialize */ }
+    }
+
+    async function syncMcpTools(urlOverride = null, proxyOverride = null) {
+      mcpSessionId = null;
+      await ensureMcpInit(urlOverride, proxyOverride);
+      const result = await mcpRpc("tools/list", {}, urlOverride, proxyOverride);
+      const rawTools = result?.tools || [];
+      const compact = rawTools.map(t => ({
+        name: t.name,
+        description: (t.description || "").slice(0, 140),
+        params: Object.keys(t.inputSchema?.properties || {})
+      }));
+      setMcpTools(compact);
+      return compact;
+    }
+
+    async function callMcpTool(toolName, rawArgsJson) {
+      let args = {};
+      if (rawArgsJson && rawArgsJson.trim()) {
+        try { args = JSON.parse(rawArgsJson.trim()); }
+        catch { args = { instructions: rawArgsJson.trim() }; }
+      }
+      await ensureMcpInit();
+      const result = await mcpRpc("tools/call", { name: toolName, arguments: args });
+      const parts = result?.content || [];
+      const textOut = parts.map(p => p.text || JSON.stringify(p)).join("\n").trim();
+      return `⚡ [Zapier MCP: ${toolName}]\n${textOut || "Action completed."}`;
+    }
+
+    document.getElementById("syncMcpBtn").addEventListener("click", async () => {
+      const url = document.getElementById("mcpUrlInput").value.trim();
+      const proxy = document.getElementById("mcpProxyInput").value.trim();
+      if (!url) { mcpStatusBadge.textContent = "Paste your Zapier MCP URL first."; mcpStatusBadge.className = "status-badge"; return; }
+      localStorage.setItem("valkyrie_mcp_url", url);
+      localStorage.setItem("valkyrie_mcp_proxy", proxy);
+      mcpStatusBadge.textContent = "🔄 Connecting to Zapier MCP & discovering tools...";
+      mcpStatusBadge.className = "status-badge";
+      try {
+        const tools = await syncMcpTools(url, proxy);
+        if (!tools.length) {
+          mcpStatusBadge.textContent = "Connected, but 0 tools enabled. Add actions at mcp.zapier.com first.";
+        }
+      } catch (err) {
+        mcpStatusBadge.textContent = `MCP Sync failed: ${err.message} (If this says Failed to fetch, add a CORS Proxy URL.)`;
+      }
+    });
+
+    document.getElementById("clearMcpToolsBtn").addEventListener("click", () => {
+      setMcpTools([]);
+      mcpSessionId = null;
+    });
+
     function renderCustomModels() {
       const list = getCustomModels();
       if (!list.length) {
@@ -1250,9 +1531,7 @@
         const card = document.createElement("div");
         card.className = "api-card";
         card.innerHTML = `
-          <div>
-            <strong>${escapeHtml(cm.name)}</strong> <small>[${escapeHtml(cm.type.toUpperCase())}] ${escapeHtml(cm.modelId)}</small>
-          </div>
+          <div><strong>${escapeHtml(cm.name)}</strong> <small>[${escapeHtml(cm.type.toUpperCase())}] ${escapeHtml(cm.modelId)}</small></div>
           <div class="card-btns">
             <button type="button" data-use-cm="${cm.id}">Use</button>
             <button type="button" class="danger" data-del-cm="${cm.id}">✕</button>
@@ -1271,11 +1550,9 @@
         if (cm.type === "chat") {
           customModelIdInput.value = cm.modelId;
           alert(`Selected "${cm.name}" (${cm.modelId}) as your Chat Model override. Click Save & Connect.`);
-        } else if (cm.type === "image") {
-          document.getElementById("imageModelInput").value = cm.modelId;
-        } else if (cm.type === "music") {
-          document.getElementById("musicModelInput").value = cm.modelId;
-        } else if (cm.type === "video") {
+        } else if (cm.type === "image") document.getElementById("imageModelInput").value = cm.modelId;
+        else if (cm.type === "music") document.getElementById("musicModelInput").value = cm.modelId;
+        else if (cm.type === "video") {
           document.getElementById("videoEndpointInput").value = cm.endpoint;
           if (cm.apiKey) document.getElementById("videoKeyInput").value = cm.apiKey;
         }
@@ -1300,41 +1577,27 @@
 
     function renderApiList() {
       const apis = getCustomApis();
-      if (!apis.length) {
-        apiListEl.innerHTML = `<div class="status-badge">No custom API keys saved yet.</div>`;
-        return;
-      }
+      if (!apis.length) { apiListEl.innerHTML = `<div class="status-badge">No custom API keys saved yet.</div>`; return; }
       apiListEl.innerHTML = "";
       apis.forEach(api => {
         const card = document.createElement("div");
         card.className = "api-card";
         card.innerHTML = `
-          <div>
-            <strong>${escapeHtml(api.name)}</strong>
-            <small>${escapeHtml(api.baseUrl || "Key-only entry")} • Header: ${escapeHtml(api.headerName || "Authorization")}</small>
-          </div>
-          <div class="card-btns">
-            <button type="button" class="danger" data-remove-api="${api.id}">Remove</button>
-          </div>`;
+          <div><strong>${escapeHtml(api.name)}</strong><small>${escapeHtml(api.baseUrl || "Key-only entry")} • Header: ${escapeHtml(api.headerName || "Authorization")}</small></div>
+          <div class="card-btns"><button type="button" class="danger" data-remove-api="${api.id}">Remove</button></div>`;
         apiListEl.appendChild(card);
       });
     }
 
     function renderZapList() {
       const zaps = getZaps();
-      if (!zaps.length) {
-        zapListEl.innerHTML = `<div class="status-badge">No Zapier webhooks saved yet.</div>`;
-        return;
-      }
+      if (!zaps.length) { zapListEl.innerHTML = `<div class="status-badge">No Zapier webhooks saved yet.</div>`; return; }
       zapListEl.innerHTML = "";
       zaps.forEach(z => {
         const card = document.createElement("div");
         card.className = "api-card";
         card.innerHTML = `
-          <div>
-            <strong>⚡ ${escapeHtml(z.name)}</strong>
-            <small>${escapeHtml(z.desc || z.url)}</small>
-          </div>
+          <div><strong>⚡ ${escapeHtml(z.name)}</strong><small>${escapeHtml(z.desc || z.url)}</small></div>
           <div class="card-btns">
             <button type="button" data-test-zap="${z.id}">Test</button>
             <button type="button" class="danger" data-remove-zap="${z.id}">Remove</button>
@@ -1364,8 +1627,7 @@
       const parts = data.candidates?.[0]?.content?.parts || [];
       const imgPart = parts.find(p => p.inlineData?.data);
       if (!imgPart) throw new Error("No image returned by " + model);
-      const mime = imgPart.inlineData.mimeType || "image/png";
-      return { type: "image", src: `data:${mime};base64,${imgPart.inlineData.data}` };
+      return { type: "image", src: `data:${imgPart.inlineData.mimeType || "image/png"};base64,${imgPart.inlineData.data}` };
     }
 
     async function generateMusicLyria(prompt) {
@@ -1388,19 +1650,15 @@
       const parts = data.candidates?.[0]?.content?.parts || [];
       const audPart = parts.find(p => p.inlineData?.data);
       if (!audPart) throw new Error("No audio returned by " + model);
-      const mime = audPart.inlineData.mimeType || "audio/mpeg";
-      return { type: "audio", src: `data:${mime};base64,${audPart.inlineData.data}` };
+      return { type: "audio", src: `data:${audPart.inlineData.mimeType || "audio/mpeg"};base64,${audPart.inlineData.data}` };
     }
 
     async function generateVideoSeedance(prompt) {
       const endpoint = getVideoEndpoint();
       const key = getVideoKey();
-      if (!endpoint || !key) {
-        throw new Error("Video model not configured. Open 🤖 Models tab to add your Seedance endpoint and API key.");
-      }
+      if (!endpoint || !key) throw new Error("Video model not configured. Open 🤖 Models tab to add your Seedance endpoint and API key.");
       setStatus("🎬 Submitting video job...", "thinking");
-      const isFal = endpoint.includes("fal.run");
-      const authVal = isFal ? `Key ${key}` : `Bearer ${key}`;
+      const authVal = endpoint.includes("fal.run") ? `Key ${key}` : `Bearer ${key}`;
 
       const submitRes = await fetch(endpoint, {
         method: "POST",
@@ -1410,11 +1668,9 @@
       const job = await submitRes.json().catch(() => ({}));
       if (!submitRes.ok) throw new Error(job.detail || job.message || `Video HTTP ${submitRes.status}`);
 
-      // Immediate video URL
       const directUrl = job.video?.url || job.output?.video_url || job.url;
       if (directUrl) return { type: "video", src: directUrl };
 
-      // Async queue polling (fal.ai / Seedance style)
       const statusUrl = job.status_url || job.response_url;
       if (!statusUrl) throw new Error("Video job submitted, but no status URL returned.");
 
@@ -1449,15 +1705,10 @@
     async function saveMessage(role, text, sources = [], media = []) {
       const ts = Date.now();
       if (media.length) sessionMedia.set(ts, media);
-
       const entry = { role, text, ts, ...(sources.length ? { sources } : {}) };
       if (db) {
-        try {
-          await addDoc(collection(db, "rooms", getRoomId(), "messages"), entry);
-          return;
-        } catch (err) {
-          fallbackToLocal("Firestore write blocked: " + err.message);
-        }
+        try { await addDoc(collection(db, "rooms", getRoomId(), "messages"), entry); return; }
+        catch (err) { fallbackToLocal("Firestore write blocked: " + err.message); }
       }
       messages.push({ id: String(ts) + "_" + Math.random().toString(36).slice(2, 5), ...entry });
       localStorage.setItem("valkyrie_local_msgs", JSON.stringify(messages));
@@ -1477,9 +1728,7 @@
 
     async function saveMemory(factText) {
       const clean = factText.replace(/^[-•*\s]+/, "").trim();
-      if (!clean) return false;
-      if (memories.some(m => m.text.toLowerCase() === clean.toLowerCase())) return false;
-
+      if (!clean || memories.some(m => m.text.toLowerCase() === clean.toLowerCase())) return false;
       const entry = { text: clean, ts: Date.now() };
       if (db) {
         try { await addDoc(collection(db, "rooms", getRoomId(), "memories"), entry); return true; }
@@ -1499,11 +1748,7 @@
         catch (err) { fallbackToLocal(err.message); }
       }
       const item = memories.find(m => m.id === id);
-      if (item) {
-        item.text = clean;
-        localStorage.setItem("valkyrie_local_memories", JSON.stringify(memories));
-        renderMemories();
-      }
+      if (item) { item.text = clean; localStorage.setItem("valkyrie_local_memories", JSON.stringify(memories)); renderMemories(); }
     }
 
     async function deleteMemory(id) {
@@ -1574,19 +1819,16 @@
 
       memoryStatusBadge.textContent = "✨ Distilling notes into clean memory facts...";
       memoryStatusBadge.className = "status-badge";
-
       try {
         const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(getModel())}:generateContent?key=${encodeURIComponent(key)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               contents: [{
                 role: "user",
-                parts: [{
-                  text: "Extract the key personal facts, preferences, projects, relationships, tools, and goals from the text below. Return ONLY a plain list of concise single-line facts (one fact per line, no numbering, no intro, no markdown).\n\nTEXT:\n" + raw.slice(0, 15000)
-                }]
+                parts: [{ text: "Extract the key personal facts, preferences, projects, relationships, tools, and goals from the text below. Return ONLY a plain list of concise single-line facts (one fact per line, no numbering, no intro, no markdown).\n\nTEXT:\n" + raw.slice(0, 15000) }]
               }]
             })
           }
@@ -1595,7 +1837,6 @@
         if (!res.ok) throw new Error(data.error?.message || "API error");
         const out = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
         const lines = out.split(/\r?\n/).map(l => l.replace(/^[-•*\d.)\s]+/, "").trim()).filter(l => l.length > 2);
-
         let added = 0;
         for (const line of lines) if (await saveMemory(line)) added++;
         box.value = "";
@@ -1608,16 +1849,13 @@
 
     document.getElementById("exportMemoryBtn").addEventListener("click", () => {
       const content = memories.map(m => "- " + m.text).join("\n");
-      const blob = new Blob([content || "No memories saved."], { type: "text/plain" });
-      const url = URL.createObjectURL(blob);
+      const url = URL.createObjectURL(new Blob([content || "No memories saved."], { type: "text/plain" }));
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "valkyrie-memory-bank.txt";
-      a.click();
+      a.href = url; a.download = "valkyrie-memory-bank.txt"; a.click();
       URL.revokeObjectURL(url);
     });
 
-    // --- Zapier Connector ---
+    // --- Zapier Webhooks & Bridge ---
     async function fireZapierWebhook(zapName, payloadText, extraTag = "") {
       const zaps = getZaps();
       let zap = zaps.find(z => z.name.toLowerCase() === zapName.toLowerCase())
@@ -1661,9 +1899,7 @@
           await fireZapierWebhook(zap.name, "Test signal from V.A.L.K.Y.R.I.E.", "test");
           zapStatusBadge.textContent = `Test sent to "${zap.name}"! Check your Zapier Catch Hook trigger.`;
           zapStatusBadge.className = "status-badge ok";
-        } catch (err) {
-          zapStatusBadge.textContent = `Test failed: ${err.message}`;
-        }
+        } catch (err) { zapStatusBadge.textContent = `Test failed: ${err.message}`; }
       }
     });
 
@@ -1725,10 +1961,7 @@
         const user = await githubRequest("/user", "GET", null, token);
         ghStatusBadge.textContent = `Connected as @${user.login}`;
         ghStatusBadge.className = "status-badge ok";
-      } catch (err) {
-        ghStatusBadge.textContent = `Connection failed: ${err.message}`;
-        ghStatusBadge.className = "status-badge";
-      }
+      } catch (err) { ghStatusBadge.textContent = `Connection failed: ${err.message}`; ghStatusBadge.className = "status-badge"; }
     });
 
     async function handleGitHubSaveFile(repoArg, filePath, content) {
@@ -1736,15 +1969,10 @@
       if (!repo || !repo.includes("/")) throw new Error("Set a Default Repo (username/repo) in GitHub settings first.");
       const cleanPath = filePath.replace(/^\/+/, "");
       let sha = undefined;
-      try {
-        const existing = await githubRequest(`/repos/${repo}/contents/${cleanPath}`);
-        sha = existing.sha;
-      } catch { /* New file */ }
-
-      const encoded = btoa(unescape(encodeURIComponent(content)));
+      try { sha = (await githubRequest(`/repos/${repo}/contents/${cleanPath}`)).sha; } catch {}
       await githubRequest(`/repos/${repo}/contents/${cleanPath}`, "PUT", {
         message: `V.A.L.K.Y.R.I.E. updated ${cleanPath}`,
-        content: encoded,
+        content: btoa(unescape(encodeURIComponent(content))),
         ...(sha ? { sha } : {})
       });
       return `Saved ${cleanPath} to ${repo}.`;
@@ -1756,14 +1984,8 @@
       if (!api.baseUrl) throw new Error(`"${api.name}" has no Base URL set in Vault.`);
       const url = path.startsWith("http") ? path : `${api.baseUrl}/${path.replace(/^\/+/, "")}`;
       const headerName = api.headerName || "Authorization";
-      const headerVal = headerName.toLowerCase() === "authorization" && !api.key.includes(" ")
-        ? `Bearer ${api.key}`
-        : api.key;
-
-      const res = await fetch(url, {
-        method: (method || "GET").toUpperCase(),
-        headers: { [headerName]: headerVal, "Accept": "application/json" }
-      });
+      const headerVal = headerName.toLowerCase() === "authorization" && !api.key.includes(" ") ? `Bearer ${api.key}` : api.key;
+      const res = await fetch(url, { method: (method || "GET").toUpperCase(), headers: { [headerName]: headerVal, "Accept": "application/json" } });
       const text = await res.text();
       if (!res.ok) throw new Error(`${api.name} HTTP ${res.status}: ${text.slice(0, 140)}`);
       return `[${api.name} response]: ${text.slice(0, 500)}`;
@@ -1776,10 +1998,7 @@
       if (!voices.length) return;
       const saved = getSavedVoiceName();
       voiceSelect.innerHTML = `<option value="">Auto (Best Female Command Voice)</option>`;
-      const sorted = [...voices].sort((a, b) => {
-        const score = v => (/^(en|nb|no|sv|da|is)/i.test(v.lang) ? 0 : 1);
-        return score(a) - score(b) || a.name.localeCompare(b.name);
-      });
+      const sorted = [...voices].sort((a, b) => (/^(en|nb|no|sv|da|is)/i.test(a.lang) ? 0 : 1) - (/^(en|nb|no|sv|da|is)/i.test(b.lang) ? 0 : 1) || a.name.localeCompare(b.name));
       sorted.forEach(v => {
         const opt = document.createElement("option");
         opt.value = v.name;
@@ -1828,9 +2047,7 @@
           currentAudio.onerror = () => { URL.revokeObjectURL(url); currentAudio = null; setStatus("Standing by"); };
           await currentAudio.play();
           return;
-        } catch (err) {
-          console.warn("ElevenLabs fallback:", err);
-        }
+        } catch (err) { console.warn("ElevenLabs fallback:", err); }
       }
 
       if (!("speechSynthesis" in window)) return;
@@ -1846,11 +2063,9 @@
       if (selectedVoice) utter.voice = selectedVoice;
       utter.pitch = overrides ? overrides.pitch : getPitch();
       utter.rate = overrides ? overrides.rate : getRate();
-
       utter.onstart = () => setStatus("Speaking...", "speaking");
       utter.onend = () => { if (arcCore.classList.contains("speaking")) setStatus("Standing by"); };
       utter.onerror = () => { if (arcCore.classList.contains("speaking")) setStatus("Standing by"); };
-
       window.speechSynthesis.speak(utter);
     }
 
@@ -1871,20 +2086,17 @@
           const room = getRoomId();
           const onErr = (err) => fallbackToLocal(err.message);
 
-          const msgQ = query(collection(db, "rooms", room, "messages"), orderBy("ts", "asc"));
-          unsubMsgs = onSnapshot(msgQ, snap => {
+          unsubMsgs = onSnapshot(query(collection(db, "rooms", room, "messages"), orderBy("ts", "asc")), snap => {
             messages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
             renderMessages();
           }, onErr);
 
-          const taskQ = query(collection(db, "rooms", room, "tasks"), orderBy("ts", "asc"));
-          unsubTasks = onSnapshot(taskQ, snap => {
+          unsubTasks = onSnapshot(query(collection(db, "rooms", room, "tasks"), orderBy("ts", "asc")), snap => {
             tasks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
             renderTasks();
           }, onErr);
 
-          const memQ = query(collection(db, "rooms", room, "memories"), orderBy("ts", "asc"));
-          unsubMemories = onSnapshot(memQ, snap => {
+          unsubMemories = onSnapshot(query(collection(db, "rooms", room, "memories"), orderBy("ts", "asc")), snap => {
             memories = snap.docs.map(d => ({ id: d.id, ...d.data() }));
             renderMemories();
           }, onErr);
@@ -1928,8 +2140,8 @@
       }
     });
 
-    // --- Gemini Live Streaming Engine ---
-    async function streamGemini(key, model, payload, useSearch, onChunk) {
+    // --- Gemini Live Streaming Engine + Automatic Free-Tier Fallback ---
+    async function streamGemini(key, model, payload, useSearch, onChunk, allowModelFallback = true) {
       const body = useSearch ? { ...payload, tools: [{ google_search: {} }] } : payload;
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`;
 
@@ -1941,11 +2153,27 @@
 
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        if (useSearch && (res.status === 400 || res.status === 429)) {
-          console.warn("Web search unavailable, retrying without search:", errData.error?.message);
-          return streamGemini(key, model, payload, false, onChunk);
+        const errMsg = errData.error?.message || `API HTTP ${res.status}`;
+
+        // 1. Automatic Free-Tier fallback if paid/retired model hits limit: 0 or quota error
+        if (
+          allowModelFallback &&
+          model !== "gemini-3.5-flash-lite" &&
+          (res.status === 429 || res.status === 404 || /quota|limit:\s*0|not found|not supported/i.test(errMsg))
+        ) {
+          console.warn(`Model ${model} unavailable (${errMsg}). Auto-switching to gemini-3.5-flash-lite.`);
+          setStatus(`Quota limit on ${model} — falling back to 3.5 Flash-Lite...`, "thinking");
+          const fallbackRes = await streamGemini(key, "gemini-3.5-flash-lite", payload, useSearch, onChunk, false);
+          return { ...fallbackRes, fellBackFrom: model };
         }
-        throw new Error(errData.error?.message || `API HTTP ${res.status}`);
+
+        // 2. Retry without live Google Search if search grounding hits quota/400
+        if (useSearch && (res.status === 400 || res.status === 429)) {
+          console.warn("Web search unavailable, retrying without search:", errMsg);
+          return streamGemini(key, model, payload, false, onChunk, allowModelFallback);
+        }
+
+        throw new Error(errMsg);
       }
 
       const reader = res.body.getReader();
@@ -1970,10 +2198,7 @@
             const parsed = JSON.parse(jsonStr);
             const candidate = parsed.candidates?.[0];
             const piece = candidate?.content?.parts?.map(p => p.text || "").join("") || "";
-            if (piece) {
-              fullText += piece;
-              onChunk(fullText);
-            }
+            if (piece) { fullText += piece; onChunk(fullText); }
             const chunks = candidate?.groundingMetadata?.groundingChunks || [];
             for (const c of chunks) {
               const uri = c?.web?.uri;
@@ -1982,11 +2207,11 @@
                 sources.push({ uri, title: c?.web?.title || uri });
               }
             }
-          } catch { /* ignore partial SSE frames */ }
+          } catch {}
         }
       }
 
-      return { fullText, sources };
+      return { fullText, sources, fellBackFrom: null };
     }
 
     async function askValkyrie(userText) {
@@ -2024,6 +2249,7 @@
       const memoryBank = memories.slice(-120).map(m => "- " + m.text).join("\n") || "None yet";
       const customApiNames = getCustomApis().map(a => `${a.name} (${a.baseUrl || "key-only"})`).join(", ") || "None";
       const savedZaps = getZaps().map(z => `${z.name}${z.desc ? ` (${z.desc})` : ""}`).join(", ") || "None";
+      const mcpToolsSummary = getMcpTools().map(t => `${t.name}(${(t.params || []).join(", ")})`).join(", ") || "None synced";
       const ghConnected = getGhToken() ? `Connected (default repo: ${getGhRepo() || "not set"})` : "Not connected";
       const bridgeRepo = getZapBridgeRepo() || "Not set";
 
@@ -2039,6 +2265,7 @@
         `KNOWN FACTS ABOUT THE USER (Memory Bank — use naturally without saying "according to my memory bank"):\n${memoryBank}\n\n` +
         `Current open tasks:\n${activeTasks}\n` +
         `Active Media Models: Image=${getImageModel()}, Music=${getMusicModel()}, Video=${getVideoEndpoint() ? "Connected" : "Not configured"}\n` +
+        `Zapier MCP Tools: ${mcpToolsSummary}\n` +
         `Saved Zapier Webhooks: ${savedZaps}\n` +
         `Free Zapier Bridge Repo: ${bridgeRepo}\n` +
         `GitHub status: ${ghConnected}\n` +
@@ -2050,6 +2277,7 @@
         `- Generate an image (Nano Banana): [GEN_IMAGE: detailed visual prompt]\n` +
         `- Generate music/song (Lyria 3.5): [GEN_MUSIC: genre, mood, tempo, instruments, vocals/lyrics prompt]\n` +
         `- Generate a video (Seedance): [GEN_VIDEO: detailed cinematic video prompt]\n` +
+        `- Run a synced Zapier MCP Tool: [ZAPIER_MCP: exact_tool_name | {"instructions": "what to do"}]\n` +
         `- Open Vault tab: [OPEN_VAULT: core] or [OPEN_VAULT: models] or [OPEN_VAULT: memory] or [OPEN_VAULT: zapier] or [OPEN_VAULT: github] or [OPEN_VAULT: apis]\n` +
         `- Trigger a saved Zapier Webhook: [ZAPIER_HOOK: ZapName | message or post text | optional tag]\n` +
         `- Trigger Free Zapier Bridge (via GitHub Issue): [ZAPIER_FREE_POST: Platform | post text]\n` +
@@ -2060,14 +2288,13 @@
         `Never ask the user to paste secret API keys into chat—open the matching Vault tab instead.`;
 
       try {
-        const { fullText, sources } = await streamGemini(
+        const { fullText, sources, fellBackFrom } = await streamGemini(
           key,
           getModel(),
           { system_instruction: { parts: [{ text: systemPrompt }] }, contents: priorHistory },
           searchOn,
           (partial) => {
-            const visible = stripActionTags(partial);
-            streamBody.innerHTML = formatMarkdown(visible) + `<span class="typing-cursor"></span>`;
+            streamBody.innerHTML = formatMarkdown(stripActionTags(partial)) + `<span class="typing-cursor"></span>`;
             messagesEl.scrollTop = messagesEl.scrollHeight;
           }
         );
@@ -2076,6 +2303,10 @@
         const actionOutputs = [];
         const generatedMedia = [];
         let vaultToOpen = null;
+
+        if (fellBackFrom) {
+          actionOutputs.push(`ℹ️ *Auto-switched from \`${fellBackFrom}\` (Free-Tier limit 0) to \`gemini-3.5-flash-lite\`.*`);
+        }
 
         for (const m of reply.matchAll(/\[REMEMBER:\s*(.+?)\]/gi)) {
           if (await saveMemory(m[1].trim())) actionOutputs.push(`🧠 Learned: ${m[1].trim()}`);
@@ -2089,7 +2320,7 @@
         const vaultMatch = reply.match(/\[OPEN_VAULT:\s*(core|models|memory|zapier|github|apis)\]/i);
         if (vaultMatch) vaultToOpen = vaultMatch[1].toLowerCase();
 
-        // Media Generation Actions
+        // Media Generators
         for (const m of reply.matchAll(/\[GEN_IMAGE:\s*([\s\S]+?)\]/gi)) {
           try { generatedMedia.push(await generateImageNanoBanana(m[1].trim())); }
           catch (e) { actionOutputs.push("🎨 Image error: " + e.message); }
@@ -2101,6 +2332,14 @@
         for (const m of reply.matchAll(/\[GEN_VIDEO:\s*([\s\S]+?)\]/gi)) {
           try { generatedMedia.push(await generateVideoSeedance(m[1].trim())); }
           catch (e) { actionOutputs.push("🎬 Video error: " + e.message); }
+        }
+
+        // Zapier MCP Tool Execution
+        for (const m of reply.matchAll(/\[ZAPIER_MCP:\s*(.+?)\s*\|\s*([\s\S]+?)\]/gi)) {
+          try {
+            setStatus(`⚡ Running MCP tool: ${m[1].trim()}...`, "thinking");
+            actionOutputs.push(await callMcpTool(m[1].trim(), m[2].trim()));
+          } catch (e) { actionOutputs.push("⚡ Zapier MCP error: " + e.message); }
         }
 
         for (const m of reply.matchAll(/\[ZAPIER_HOOK:\s*(.+?)\s*\|\s*([\s\S]+?)(?:\s*\|\s*(.+?))?\]/gi)) {
@@ -2238,6 +2477,7 @@
       renderCustomModels();
       renderApiList();
       renderZapList();
+      renderMcpTools();
       autoLearnToggle.checked = isAutoLearnOn();
       webSearchToggle.checked = isWebSearchOn();
       document.getElementById("geminiKeyInput").value = getGeminiKey();
@@ -2254,6 +2494,8 @@
       document.getElementById("ghTokenInput").value = getGhToken();
       document.getElementById("ghRepoInput").value = getGhRepo();
       document.getElementById("zapBridgeRepoInput").value = getZapBridgeRepo();
+      document.getElementById("mcpUrlInput").value = getMcpUrl();
+      document.getElementById("mcpProxyInput").value = getMcpProxy();
       pitchInput.value = getPitch();
       rateInput.value = getRate();
       pitchVal.textContent = getPitch().toFixed(2);
@@ -2305,6 +2547,8 @@
       localStorage.setItem("valkyrie_gh_token", document.getElementById("ghTokenInput").value.trim());
       localStorage.setItem("valkyrie_gh_repo", document.getElementById("ghRepoInput").value.trim());
       localStorage.setItem("valkyrie_zap_bridge_repo", document.getElementById("zapBridgeRepoInput").value.trim());
+      localStorage.setItem("valkyrie_mcp_url", document.getElementById("mcpUrlInput").value.trim());
+      localStorage.setItem("valkyrie_mcp_proxy", document.getElementById("mcpProxyInput").value.trim());
       localStorage.setItem("valkyrie_auto_learn", autoLearnToggle.checked ? "true" : "false");
       localStorage.setItem("valkyrie_web_search", webSearchToggle.checked ? "true" : "false");
       updateWebSearchUI();
@@ -2315,7 +2559,6 @@
     // Boot
     updateWebSearchUI();
     initStorage();
-    if (!getGeminiKey()) openSettings("core");
   </script>
 </body>
 </html>
