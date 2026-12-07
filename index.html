@@ -148,4 +148,1859 @@
       animation: voiceWave 1.65s cubic-bezier(0.15, 0.6, 0.35, 1) infinite;
     }
     .core-ring-box.speaking .sound-wave:nth-child(2) { animation-delay: 0.55s; }
-    .core-ring-box.speaking .sound-wave:nth-child(3)
+    .core-ring-box.speaking .sound-wave:nth-child(3) { animation-delay: 1.1s; }
+
+    @keyframes voiceWave {
+      0% { transform: scale(1); opacity: 0.9; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    .arc-core {
+      position: relative;
+      z-index: 2;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 3px solid var(--neon);
+      background: radial-gradient(circle, rgba(57, 255, 20, 0.32), rgba(28, 8, 54, 0.5) 72%);
+      box-shadow: 0 0 28px var(--neon-dim), inset 0 0 22px var(--neon-dim);
+      color: var(--neon);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, border-color 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .arc-core:active { transform: scale(0.95); }
+
+    .arc-core.listening {
+      border-color: var(--red);
+      color: var(--red);
+      box-shadow: 0 0 35px rgba(255, 59, 92, 0.7), inset 0 0 20px rgba(255, 59, 92, 0.4);
+      animation: pulse 1s infinite;
+    }
+
+    .arc-core.thinking {
+      border-color: var(--amber);
+      color: var(--amber);
+      box-shadow: 0 0 30px rgba(255, 174, 0, 0.6);
+      animation: pulse 0.7s infinite;
+    }
+
+    .arc-core.speaking {
+      border-color: var(--neon);
+      color: #ffffff;
+      text-shadow: 0 0 10px var(--neon);
+      box-shadow: 0 0 38px rgba(57, 255, 20, 0.85), inset 0 0 28px rgba(57, 255, 20, 0.5);
+      animation: speakCore 0.65s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes speakCore {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.05); }
+    }
+
+    .status-text {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Messages & Markdown Formatting */
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      line-height: 1.5;
+      font-size: 15px;
+      word-break: break-word;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: rgba(57, 255, 20, 0.14);
+      border: 1px solid var(--neon-dim);
+      white-space: pre-wrap;
+    }
+
+    .msg.valkyrie {
+      align-self: flex-start;
+      background: var(--panel);
+      border: 1px solid rgba(57, 255, 20, 0.22);
+    }
+
+    .msg-label {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      color: var(--neon);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .msg-body p { margin-bottom: 6px; }
+    .msg-body p:last-child { margin-bottom: 0; }
+    .msg-body ul { margin: 6px 0 6px 18px; }
+    .msg-body li { margin-bottom: 3px; }
+    .msg-body strong { color: #ffffff; }
+    .msg-body code {
+      background: rgba(9, 2, 18, 0.85);
+      border: 1px solid var(--neon-dim);
+      color: var(--neon);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+    .msg-body pre {
+      background: #06010d;
+      border: 1px solid var(--neon-dim);
+      border-radius: 8px;
+      padding: 10px;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+    .msg-body pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text);
+      display: block;
+      white-space: pre;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background: var(--neon);
+      box-shadow: 0 0 8px var(--neon);
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 0.8s steps(2, start) infinite;
+    }
+    @keyframes blink { to { visibility: hidden; } }
+
+    .msg-sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(57, 255, 20, 0.16);
+    }
+
+    .source-chip {
+      font-size: 11px;
+      color: var(--neon);
+      background: rgba(57, 255, 20, 0.08);
+      border: 1px solid var(--neon-dim);
+      border-radius: 999px;
+      padding: 3px 9px;
+      text-decoration: none;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .source-chip:hover {
+      background: rgba(57, 255, 20, 0.2);
+      border-color: var(--neon);
+    }
+
+    /* Input Bar */
+    .input-bar {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--neon-dim);
+      background: rgba(9, 2, 18, 0.95);
+    }
+
+    .input-bar input {
+      flex: 1;
+      background: var(--panel);
+      border: 1px solid var(--neon-dim);
+      border-radius: 10px;
+      padding: 12px;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .input-bar input:focus {
+      border-color: var(--neon);
+      box-shadow: 0 0 10px var(--neon-dim);
+    }
+
+    .input-bar button {
+      background: var(--neon);
+      color: #090212;
+      border: none;
+      border-radius: 10px;
+      padding: 0 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .input-bar button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Tasks Panel */
+    .tasks-panel {
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      background: rgba(15, 5, 29, 0.78);
+      overflow-y: auto;
+    }
+
+    .tasks-panel h3 {
+      color: var(--neon);
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .task-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .task-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--neon-dim);
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .task-item.done span { text-decoration: line-through; color: var(--muted); }
+
+    .task-actions { display: flex; gap: 6px; }
+    .task-actions button {
+      background: none;
+      border: 1px solid var(--neon-dim);
+      color: var(--neon);
+      border-radius: 6px;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+
+    /* Modal & Tabs */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 0, 10, 0.86);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 580px;
+      background: #140626;
+      border: 1px solid var(--neon);
+      box-shadow: 0 0 28px var(--neon-dim);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 92dvh;
+      overflow-y: auto;
+    }
+
+    .modal h2 { color: var(--neon); letter-spacing: 2px; font-size: 15px; }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      border-bottom: 1px solid var(--neon-dim);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      background: #090212;
+      color: var(--muted);
+      border: 1px solid var(--neon-dim);
+      padding: 8px 2px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--neon);
+      color: #090212;
+      border-color: var(--neon);
+    }
+
+    .tab-pane { display: none; flex-direction: column; gap: 11px; }
+    .tab-pane.active { display: flex; }
+
+    .section-title {
+      color: var(--neon);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-top: 1px solid var(--neon-dim);
+      padding-top: 10px;
+      margin-top: 2px;
+    }
+
+    .modal label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+    .modal input[type="text"],
+    .modal input[type="password"],
+    .modal select,
+    .modal textarea {
+      width: 100%;
+      background: #090212;
+      border: 1px solid var(--neon-dim);
+      border-radius: 8px;
+      padding: 9px 10px;
+      color: var(--text);
+      font-family: monospace;
+      font-size: 13px;
+    }
+    .modal textarea { min-height: 85px; }
+
+    .slider-row, .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal input[type="range"] {
+      width: 100%;
+      accent-color: var(--neon);
+      cursor: pointer;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #090212;
+      border: 1px solid var(--neon-dim);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--neon);
+      cursor: pointer;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn-outline {
+      background: var(--neon-soft);
+      color: var(--neon);
+      border: 1px solid var(--neon);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .btn-outline:hover { background: rgba(57, 255, 20, 0.22); }
+
+    .status-badge {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 7px 10px;
+      background: #090212;
+      border: 1px solid var(--neon-dim);
+      border-radius: 8px;
+      line-height: 1.45;
+    }
+    .status-badge.ok { color: var(--neon); border-color: var(--neon); }
+
+    /* Vault Lists */
+    .api-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .api-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #090212;
+      border: 1px solid var(--neon-dim);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .api-card small { display: block; color: var(--muted); font-size: 11px; word-break: break-all; }
+    .card-btns { display: flex; gap: 5px; flex-shrink: 0; }
+    .card-btns button {
+      background: none;
+      border: 1px solid var(--neon-dim);
+      color: var(--neon);
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    .card-btns button.danger {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .add-api-box {
+      border: 1px dashed var(--neon-dim);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(9, 2, 18, 0.55);
+    }
+
+    .file-input { font-size: 12px; color: var(--muted); }
+    .file-input::file-selector-button {
+      background: var(--neon-soft);
+      color: var(--neon);
+      border: 1px solid var(--neon-dim);
+      border-radius: 6px;
+      padding: 5px 10px;
+      margin-right: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+    .btn-save {
+      background: var(--neon);
+      color: #090212;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-cancel {
+      background: none;
+      color: var(--muted);
+      border: 1px solid var(--neon-dim);
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div id="syncDot" class="sync-dot" title="Local mode (add Firebase in Settings for cloud sync)"></div>
+      V.A.L.K.Y.R.I.E.
+    </div>
+    <div class="header-btns">
+      <button id="webSearchBtn" class="icon-btn active-glow" title="Live Web Search: ON">🌐</button>
+      <button id="muteBtn" class="icon-btn" title="Toggle Voice">🔊</button>
+      <button id="tasksToggleBtn" class="icon-btn" title="Tasks">📋</button>
+      <button id="memoryBtn" class="icon-btn" title="Memory Bank">🧠</button>
+      <button id="zapBtn" class="icon-btn" title="Zapier">⚡</button>
+      <button id="vaultBtn" class="icon-btn" title="API Vault">🔑</button>
+      <button id="clearBtn" class="icon-btn" title="Clear Chat">🗑️</button>
+      <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="chat-column">
+      <div class="core-wrap">
+        <div id="coreRingBox" class="core-ring-box">
+          <span class="sound-wave"></span>
+          <span class="sound-wave"></span>
+          <span class="sound-wave"></span>
+          <button id="arcCore" class="arc-core">TALK</button>
+        </div>
+        <div id="statusText" class="status-text">Standing by</div>
+      </div>
+
+      <div id="messages" class="messages"></div>
+
+      <form id="chatForm" class="input-bar">
+        <input id="textInput" type="text" placeholder="Ask V.A.L.K.Y.R.I.E. anything (web search enabled)..." autocomplete="off" />
+        <button id="sendBtn" type="submit">SEND</button>
+      </form>
+    </section>
+
+    <aside id="tasksPanel" class="tasks-panel">
+      <h3>Synced Tasks</h3>
+      <div id="taskList" class="task-list"></div>
+    </aside>
+  </main>
+
+  <!-- Command Vault Modal -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>V.A.L.K.Y.R.I.E. COMMAND VAULT</h2>
+
+      <div class="tab-bar">
+        <button type="button" class="tab-btn active" data-tab="core">Core</button>
+        <button type="button" class="tab-btn" data-tab="memory">Memory</button>
+        <button type="button" class="tab-btn" data-tab="zapier">Zapier</button>
+        <button type="button" class="tab-btn" data-tab="github">GitHub</button>
+        <button type="button" class="tab-btn" data-tab="apis">APIs</button>
+      </div>
+
+      <!-- TAB 1: Core, Model, Web Search, Voice & Sync -->
+      <div id="tab-core" class="tab-pane active">
+        <div class="two-col">
+          <div>
+            <label>Gemini API Key (aistudio.google.com)</label>
+            <input id="geminiKeyInput" type="password" placeholder="AIzaSy..." />
+          </div>
+          <div>
+            <label>Gemini Model</label>
+            <select id="modelSelect">
+              <option value="gemini-2.5-flash">Gemini 2.5 Flash (Fast + Smart)</option>
+              <option value="gemini-2.5-pro">Gemini 2.5 Pro (Deep Reasoning)</option>
+              <option value="gemini-2.0-flash">Gemini 2.0 Flash (Classic)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <span><strong>🌐 Live Google Search</strong> (searches web when needed)</span>
+          <input id="webSearchToggle" type="checkbox" checked />
+        </div>
+
+        <div class="section-title">Voice & Viking Tone</div>
+
+        <div>
+          <label>Built-in Browser Voice (Free / Unlimited Fallback)</label>
+          <select id="voiceSelect"></select>
+        </div>
+
+        <div class="slider-row">
+          <div>
+            <label>Pitch: <span id="pitchVal">0.84</span></label>
+            <input id="pitchInput" type="range" min="0.5" max="1.5" step="0.02" value="0.84" />
+          </div>
+          <div>
+            <label>Speed: <span id="rateVal">0.94</span></label>
+            <input id="rateInput" type="range" min="0.7" max="1.4" step="0.02" value="0.94" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label>ElevenLabs API Key (Optional)</label>
+            <input id="elevenKeyInput" type="password" placeholder="sk_..." />
+          </div>
+          <div>
+            <label>ElevenLabs Voice ID (Optional)</label>
+            <input id="elevenVoiceInput" type="text" placeholder="Voice ID" />
+          </div>
+        </div>
+
+        <button id="testVoiceBtn" type="button" class="btn-outline">🔊 Test Current Voice</button>
+
+        <div class="section-title">Phone ↔ Chromebook Sync</div>
+
+        <div>
+          <label>Sync Room ID (same name on phone & Chromebook)</label>
+          <input id="roomIdInput" type="text" placeholder="valkyrie-main" />
+        </div>
+
+        <div>
+          <label>Firebase Config JSON (optional — enables live cloud sync)</label>
+          <textarea id="firebaseConfigInput" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+        </div>
+      </div>
+
+      <!-- TAB 2: Auto-Learning Memory Bank -->
+      <div id="tab-memory" class="tab-pane">
+        <div class="toggle-row">
+          <span><strong>Auto-Learn</strong> from every conversation</span>
+          <input id="autoLearnToggle" type="checkbox" checked />
+        </div>
+
+        <div id="memoryStatusBadge" class="status-badge">0 facts stored in Memory Bank.</div>
+
+        <div id="memoryList" class="api-list"></div>
+
+        <div class="add-api-box">
+          <div style="color:var(--neon); font-size:12px; font-weight:700; letter-spacing:1px;">+ ADD SINGLE FACT</div>
+          <div style="display:flex; gap:8px;">
+            <input id="newMemoryInput" type="text" placeholder="e.g. Prefers short morning briefings" />
+            <button id="addMemoryBtn" type="button" class="btn-outline" style="white-space:nowrap;">+ Add</button>
+          </div>
+        </div>
+
+        <div class="add-api-box">
+          <div style="color:var(--neon); font-size:12px; font-weight:700; letter-spacing:1px;">📥 BRAIN DUMP & FILE IMPORTER</div>
+          <input id="memoryFileInput" class="file-input" type="file" accept=".txt,.md,.csv,.json" />
+          <textarea id="memoryImportText" placeholder="Paste your About Me, notes, project details, or load a .txt / .md file above..."></textarea>
+          <div class="btn-row">
+            <button id="importLinesBtn" type="button" class="btn-outline">Import Lines as Facts</button>
+            <button id="aiDistillBtn" type="button" class="btn-outline">✨ AI Distill & Import</button>
+            <button id="exportMemoryBtn" type="button" class="btn-outline">⬇️ Export .txt</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Zapier Connect -->
+      <div id="tab-zapier" class="tab-pane">
+        <div id="zapStatusBadge" class="status-badge">Add Zapier Catch Hook URLs below (Paid Zapier) or set a Free Zapier Bridge Repo.</div>
+
+        <div id="zapList" class="api-list"></div>
+
+        <div class="add-api-box">
+          <div style="color:var(--neon); font-size:12px; font-weight:700; letter-spacing:1px;">+ ADD ZAPIER WEBHOOK (CATCH HOOK)</div>
+          <div class="two-col">
+            <div>
+              <label>Zap Name</label>
+              <input id="newZapName" type="text" placeholder="e.g. Facebook, YouTube, Socials" />
+            </div>
+            <div>
+              <label>What it does (optional)</label>
+              <input id="newZapDesc" type="text" placeholder="e.g. Posts text to Facebook Page" />
+            </div>
+          </div>
+          <div>
+            <label>Zapier Webhook URL</label>
+            <input id="newZapUrl" type="text" placeholder="https://hooks.zapier.com/hooks/catch/..." />
+          </div>
+          <button id="addZapBtn" type="button" class="btn-outline">+ Save Zap</button>
+        </div>
+
+        <div class="section-title">Free Zapier Plan Bridge (Optional)</div>
+        <div>
+          <label>GitHub Repo for Free Zapier Trigger (username/repo)</label>
+          <input id="zapBridgeRepoInput" type="text" placeholder="your-username/valkyrie-social" />
+        </div>
+        <div class="status-badge" style="font-size:11px;">
+          Free Zapier tip: Connect GitHub in the GitHub tab, make a 2-step Zap (<strong>GitHub: New Issue → Social App</strong>), and enter that repo above.
+        </div>
+      </div>
+
+      <!-- TAB 4: GitHub Connect -->
+      <div id="tab-github" class="tab-pane">
+        <div id="ghStatusBadge" class="status-badge">Not connected to GitHub</div>
+
+        <div>
+          <label>GitHub Personal Access Token (PAT)</label>
+          <input id="ghTokenInput" type="password" placeholder="ghp_... or github_pat_..." />
+        </div>
+
+        <div>
+          <label>Default Repository (optional — format: username/repo)</label>
+          <input id="ghRepoInput" type="text" placeholder="your-username/valkyrie" />
+        </div>
+
+        <button id="testGhBtn" type="button" class="btn-outline">⚡ Test GitHub Connection</button>
+
+        <div class="status-badge" style="font-size:11px;">
+          Once connected, you can ask V.A.L.K.Y.R.I.E.:<br>
+          • "List my GitHub repos"<br>
+          • "Create a GitHub issue for..."<br>
+          • "Save a file called notes.md to my GitHub repo"
+        </div>
+      </div>
+
+      <!-- TAB 5: Custom API Keys Vault -->
+      <div id="tab-apis" class="tab-pane">
+        <div id="apiList" class="api-list"></div>
+
+        <div class="add-api-box">
+          <div style="color:var(--neon); font-size:12px; font-weight:700; letter-spacing:1px;">+ ADD CUSTOM API KEY</div>
+          <div class="two-col">
+            <div>
+              <label>Service Name</label>
+              <input id="newApiName" type="text" placeholder="e.g. Weather, Govee, OpenAI" />
+            </div>
+            <div>
+              <label>API Key / Token</label>
+              <input id="newApiKey" type="password" placeholder="Paste key here" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div>
+              <label>Base URL (optional)</label>
+              <input id="newApiUrl" type="text" placeholder="https://api.example.com" />
+            </div>
+            <div>
+              <label>Auth Header Name</label>
+              <input id="newApiHeader" type="text" value="Authorization" placeholder="Authorization or x-api-key" />
+            </div>
+          </div>
+          <button id="addApiBtn" type="button" class="btn-outline">+ Save API to Vault</button>
+        </div>
+      </div>
+
+      <div class="modal-btns">
+        <button id="closeSettings" class="btn-cancel">Cancel</button>
+        <button id="saveSettings" class="btn-save">Save & Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, deleteDoc, updateDoc, doc,
+      onSnapshot, query, orderBy, getDocs
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // DOM Elements
+    const coreRingBox = document.getElementById("coreRingBox");
+    const arcCore = document.getElementById("arcCore");
+    const statusText = document.getElementById("statusText");
+    const messagesEl = document.getElementById("messages");
+    const taskListEl = document.getElementById("taskList");
+    const chatForm = document.getElementById("chatForm");
+    const textInput = document.getElementById("textInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const syncDot = document.getElementById("syncDot");
+    const muteBtn = document.getElementById("muteBtn");
+    const webSearchBtn = document.getElementById("webSearchBtn");
+    const webSearchToggle = document.getElementById("webSearchToggle");
+    const tasksPanel = document.getElementById("tasksPanel");
+    const settingsModal = document.getElementById("settingsModal");
+
+    const modelSelect = document.getElementById("modelSelect");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const pitchInput = document.getElementById("pitchInput");
+    const rateInput = document.getElementById("rateInput");
+    const pitchVal = document.getElementById("pitchVal");
+    const rateVal = document.getElementById("rateVal");
+    const apiListEl = document.getElementById("apiList");
+    const zapListEl = document.getElementById("zapList");
+    const memoryListEl = document.getElementById("memoryList");
+    const memoryStatusBadge = document.getElementById("memoryStatusBadge");
+    const autoLearnToggle = document.getElementById("autoLearnToggle");
+    const ghStatusBadge = document.getElementById("ghStatusBadge");
+    const zapStatusBadge = document.getElementById("zapStatusBadge");
+
+    // State
+    let db = null;
+    let unsubMsgs = null;
+    let unsubTasks = null;
+    let unsubMemories = null;
+    let messages = [];
+    let tasks = [];
+    let memories = [];
+    let voiceEnabled = true;
+    let currentAudio = null;
+    let isBusy = false;
+
+    // Config Getters (Keys stay local on device)
+    const getGeminiKey = () => localStorage.getItem("valkyrie_gemini_key") || "";
+    const getModel = () => localStorage.getItem("valkyrie_model") || "gemini-2.5-flash";
+    const getRoomId = () => localStorage.getItem("valkyrie_room_id") || "valkyrie-main";
+    const getFirebaseRaw = () => localStorage.getItem("valkyrie_firebase_cfg") || "";
+    const getSavedVoiceName = () => localStorage.getItem("valkyrie_voice_name") || "";
+    const getPitch = () => parseFloat(localStorage.getItem("valkyrie_voice_pitch") || "0.84");
+    const getRate = () => parseFloat(localStorage.getItem("valkyrie_voice_rate") || "0.94");
+    const getElevenKey = () => localStorage.getItem("valkyrie_eleven_key") || "";
+    const getElevenVoice = () => localStorage.getItem("valkyrie_eleven_voice") || "";
+    const getGhToken = () => localStorage.getItem("valkyrie_gh_token") || "";
+    const getGhRepo = () => localStorage.getItem("valkyrie_gh_repo") || "";
+    const getZapBridgeRepo = () => localStorage.getItem("valkyrie_zap_bridge_repo") || "";
+    const isAutoLearnOn = () => localStorage.getItem("valkyrie_auto_learn") !== "false";
+    const isWebSearchOn = () => localStorage.getItem("valkyrie_web_search") !== "false";
+
+    function updateWebSearchUI() {
+      const on = isWebSearchOn();
+      webSearchBtn.classList.toggle("active-glow", on);
+      webSearchBtn.title = on ? "Live Web Search: ON" : "Live Web Search: OFF";
+      webSearchToggle.checked = on;
+      textInput.placeholder = on
+        ? "Ask V.A.L.K.Y.R.I.E. anything (web search enabled)..."
+        : "Speak or type to V.A.L.K.Y.R.I.E...";
+    }
+
+    function getCustomApis() {
+      try { return JSON.parse(localStorage.getItem("valkyrie_custom_apis") || "[]"); }
+      catch { return []; }
+    }
+    function setCustomApis(list) {
+      localStorage.setItem("valkyrie_custom_apis", JSON.stringify(list));
+      renderApiList();
+    }
+
+    function getZaps() {
+      try { return JSON.parse(localStorage.getItem("valkyrie_zaps") || "[]"); }
+      catch { return []; }
+    }
+    function setZaps(list) {
+      localStorage.setItem("valkyrie_zaps", JSON.stringify(list));
+      renderZapList();
+    }
+
+    // --- UI & Markdown Helpers ---
+    function setStatus(text, mode = "") {
+      statusText.textContent = text;
+      arcCore.className = "arc-core " + mode;
+      coreRingBox.classList.toggle("speaking", mode === "speaking");
+      if (mode === "listening") arcCore.textContent = "LISTEN";
+      else if (mode === "thinking") arcCore.textContent = "...";
+      else if (mode === "speaking") arcCore.textContent = "SPEAK";
+      else arcCore.textContent = "TALK";
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+    }
+
+    function formatMarkdown(raw) {
+      const codeBlocks = [];
+      let text = String(raw || "").replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+        const idx = codeBlocks.length;
+        codeBlocks.push(`<pre><code>${escapeHtml(code.trimEnd())}</code></pre>`);
+        return `@@CODEBLOCK_${idx}@@`;
+      });
+
+      text = escapeHtml(text);
+      text = text.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+      text = text.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+      text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+
+      const lines = text.split("\n");
+      let html = "";
+      let inList = false;
+
+      for (const line of lines) {
+        const bullet = line.match(/^\s*[-*•]\s+(.*)$/);
+        if (bullet) {
+          if (!inList) { html += "<ul>"; inList = true; }
+          html += `<li>${bullet[1]}</li>`;
+        } else {
+          if (inList) { html += "</ul>"; inList = false; }
+          if (line.trim() === "") continue;
+          if (/^@@CODEBLOCK_\d+@@$/.test(line.trim())) html += line.trim();
+          else html += `<p>${line}</p>`;
+        }
+      }
+      if (inList) html += "</ul>";
+
+      return html.replace(/@@CODEBLOCK_(\d+)@@/g, (_, i) => codeBlocks[Number(i)]);
+    }
+
+    function stripActionTags(text) {
+      return String(text || "")
+        .replace(/\[(REMEMBER|FORGET|ADD_TASK|OPEN_VAULT|ZAPIER_HOOK|ZAPIER_FREE_POST|GH_LIST_REPOS|GH_CREATE_ISSUE|GH_SAVE_FILE|CALL_API)[\s\S]*?\]/gi, "")
+        .trim();
+    }
+
+    function renderMessages() {
+      messagesEl.innerHTML = "";
+      messages.forEach(m => {
+        const div = document.createElement("div");
+        const isUser = m.role === "user";
+        div.className = `msg ${isUser ? "user" : "valkyrie"}`;
+
+        let sourcesHtml = "";
+        if (Array.isArray(m.sources) && m.sources.length) {
+          const chips = m.sources
+            .filter(s => s && /^https?:\/\//i.test(s.uri || ""))
+            .map(s => `<a class="source-chip" href="${escapeHtml(s.uri)}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(s.title || s.uri)}</a>`)
+            .join("");
+          if (chips) sourcesHtml = `<div class="msg-sources">${chips}</div>`;
+        }
+
+        const bodyHtml = isUser
+          ? escapeHtml(m.text)
+          : `<div class="msg-body">${formatMarkdown(m.text)}</div>`;
+
+        div.innerHTML = `<div class="msg-label">${isUser ? "You" : "V.A.L.K.Y.R.I.E."}</div>${bodyHtml}${sourcesHtml}`;
+        messagesEl.appendChild(div);
+      });
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function renderTasks() {
+      taskListEl.innerHTML = tasks.length
+        ? ""
+        : `<div style="color:var(--muted);font-size:13px;">No active tasks. Say "Add task..." to create one.</div>`;
+      tasks.forEach(t => {
+        const div = document.createElement("div");
+        div.className = `task-item ${t.done ? "done" : ""}`;
+        div.innerHTML = `
+          <span>${escapeHtml(t.text)}</span>
+          <div class="task-actions">
+            <button data-toggle="${t.id}">✓</button>
+            <button data-del="${t.id}">✕</button>
+          </div>`;
+        taskListEl.appendChild(div);
+      });
+    }
+
+    function renderMemories() {
+      memoryStatusBadge.textContent = `${memories.length} fact${memories.length === 1 ? "" : "s"} in Memory Bank (${db ? "Cloud Synced" : "Local Mode"}).`;
+      memoryStatusBadge.className = memories.length ? "status-badge ok" : "status-badge";
+
+      if (!memories.length) {
+        memoryListEl.innerHTML = `<div class="status-badge">No memories yet. Talk to V.A.L.K.Y.R.I.E. or import notes below.</div>`;
+        return;
+      }
+      memoryListEl.innerHTML = "";
+      [...memories].reverse().forEach(mem => {
+        const card = document.createElement("div");
+        card.className = "api-card";
+        card.innerHTML = `
+          <div style="flex:1;"><span>${escapeHtml(mem.text)}</span></div>
+          <div class="card-btns">
+            <button type="button" data-edit-mem="${mem.id}">Edit</button>
+            <button type="button" class="danger" data-del-mem="${mem.id}">✕</button>
+          </div>`;
+        memoryListEl.appendChild(card);
+      });
+    }
+
+    function renderApiList() {
+      const apis = getCustomApis();
+      if (!apis.length) {
+        apiListEl.innerHTML = `<div class="status-badge">No custom API keys saved yet.</div>`;
+        return;
+      }
+      apiListEl.innerHTML = "";
+      apis.forEach(api => {
+        const card = document.createElement("div");
+        card.className = "api-card";
+        card.innerHTML = `
+          <div>
+            <strong>${escapeHtml(api.name)}</strong>
+            <small>${escapeHtml(api.baseUrl || "Key-only entry")} • Header: ${escapeHtml(api.headerName || "Authorization")}</small>
+          </div>
+          <div class="card-btns">
+            <button type="button" class="danger" data-remove-api="${api.id}">Remove</button>
+          </div>`;
+        apiListEl.appendChild(card);
+      });
+    }
+
+    function renderZapList() {
+      const zaps = getZaps();
+      if (!zaps.length) {
+        zapListEl.innerHTML = `<div class="status-badge">No Zapier webhooks saved yet.</div>`;
+        return;
+      }
+      zapListEl.innerHTML = "";
+      zaps.forEach(z => {
+        const card = document.createElement("div");
+        card.className = "api-card";
+        card.innerHTML = `
+          <div>
+            <strong>⚡ ${escapeHtml(z.name)}</strong>
+            <small>${escapeHtml(z.desc || z.url)}</small>
+          </div>
+          <div class="card-btns">
+            <button type="button" data-test-zap="${z.id}">Test</button>
+            <button type="button" class="danger" data-remove-zap="${z.id}">Remove</button>
+          </div>`;
+        zapListEl.appendChild(card);
+      });
+    }
+
+    // --- Safe Storage Fallback (Prevents Silent Freezes) ---
+    function fallbackToLocal(reason) {
+      console.warn("Switching to local mode:", reason);
+      if (unsubMsgs) unsubMsgs();
+      if (unsubTasks) unsubTasks();
+      if (unsubMemories) unsubMemories();
+      db = null;
+      syncDot.classList.remove("online");
+      syncDot.title = "Local mode (" + reason + ")";
+    }
+
+    async function saveMessage(role, text, sources = []) {
+      const entry = { role, text, ts: Date.now(), ...(sources.length ? { sources } : {}) };
+      if (db) {
+        try {
+          await addDoc(collection(db, "rooms", getRoomId(), "messages"), entry);
+          return;
+        } catch (err) {
+          fallbackToLocal("Firestore write blocked: " + err.message);
+        }
+      }
+      messages.push({ id: String(entry.ts) + "_" + Math.random().toString(36).slice(2, 5), ...entry });
+      localStorage.setItem("valkyrie_local_msgs", JSON.stringify(messages));
+      renderMessages();
+    }
+
+    async function saveTask(text) {
+      const entry = { text, done: false, ts: Date.now() };
+      if (db) {
+        try {
+          await addDoc(collection(db, "rooms", getRoomId(), "tasks"), entry);
+          return;
+        } catch (err) {
+          fallbackToLocal(err.message);
+        }
+      }
+      tasks.push({ id: String(entry.ts), ...entry });
+      localStorage.setItem("valkyrie_local_tasks", JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    async function saveMemory(factText) {
+      const clean = factText.replace(/^[-•*\s]+/, "").trim();
+      if (!clean) return false;
+      if (memories.some(m => m.text.toLowerCase() === clean.toLowerCase())) return false;
+
+      const entry = { text: clean, ts: Date.now() };
+      if (db) {
+        try {
+          await addDoc(collection(db, "rooms", getRoomId(), "memories"), entry);
+          return true;
+        } catch (err) {
+          fallbackToLocal(err.message);
+        }
+      }
+      memories.push({ id: "mem_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), ...entry });
+      localStorage.setItem("valkyrie_local_memories", JSON.stringify(memories));
+      renderMemories();
+      return true;
+    }
+
+    async function updateMemory(id, newText) {
+      const clean = newText.trim();
+      if (!clean) return;
+      if (db) {
+        try { await updateDoc(doc(db, "rooms", getRoomId(), "memories", id), { text: clean }); return; }
+        catch (err) { fallbackToLocal(err.message); }
+      }
+      const item = memories.find(m => m.id === id);
+      if (item) {
+        item.text = clean;
+        localStorage.setItem("valkyrie_local_memories", JSON.stringify(memories));
+        renderMemories();
+      }
+    }
+
+    async function deleteMemory(id) {
+      if (db) {
+        try { await deleteDoc(doc(db, "rooms", getRoomId(), "memories", id)); return; }
+        catch (err) { fallbackToLocal(err.message); }
+      }
+      memories = memories.filter(m => m.id !== id);
+      localStorage.setItem("valkyrie_local_memories", JSON.stringify(memories));
+      renderMemories();
+    }
+
+    async function forgetMemoryByKeyword(keyword) {
+      const kw = keyword.toLowerCase().trim();
+      const matches = memories.filter(m => m.text.toLowerCase().includes(kw));
+      for (const m of matches) await deleteMemory(m.id);
+      return matches.length;
+    }
+
+    // Memory Tab UI Events
+    memoryListEl.addEventListener("click", async (e) => {
+      const editId = e.target.dataset.editMem;
+      const delId = e.target.dataset.delMem;
+      if (editId) {
+        const mem = memories.find(m => m.id === editId);
+        if (!mem) return;
+        const updated = prompt("Edit memory fact:", mem.text);
+        if (updated !== null && updated.trim()) await updateMemory(editId, updated);
+      }
+      if (delId) await deleteMemory(delId);
+    });
+
+    document.getElementById("addMemoryBtn").addEventListener("click", async () => {
+      const input = document.getElementById("newMemoryInput");
+      if (!input.value.trim()) return;
+      await saveMemory(input.value);
+      input.value = "";
+    });
+
+    document.getElementById("memoryFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("memoryImportText").value = String(reader.result || "");
+        memoryStatusBadge.textContent = `Loaded "${file.name}". Choose Import Lines or AI Distill.`;
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("importLinesBtn").addEventListener("click", async () => {
+      const box = document.getElementById("memoryImportText");
+      const lines = box.value.split(/\r?\n/).map(l => l.replace(/^[-•*\d.)\s]+/, "").trim()).filter(l => l.length > 2);
+      if (!lines.length) return;
+      let added = 0;
+      for (const line of lines) if (await saveMemory(line)) added++;
+      box.value = "";
+      memoryStatusBadge.textContent = `Imported ${added} new fact${added === 1 ? "" : "s"} into Memory Bank.`;
+      memoryStatusBadge.className = "status-badge ok";
+    });
+
+    document.getElementById("aiDistillBtn").addEventListener("click", async () => {
+      const key = getGeminiKey();
+      const box = document.getElementById("memoryImportText");
+      const raw = box.value.trim();
+      if (!key) { alert("Add your Gemini API key in the Core tab first."); return; }
+      if (!raw) { alert("Paste text or load a file first."); return; }
+
+      memoryStatusBadge.textContent = "✨ Distilling notes into clean memory facts...";
+      memoryStatusBadge.className = "status-badge";
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(getModel())}:generateContent?key=${encodeURIComponent(key)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                role: "user",
+                parts: [{
+                  text: "Extract the key personal facts, preferences, projects, relationships, tools, and goals from the text below. Return ONLY a plain list of concise single-line facts (one fact per line, no numbering, no intro, no markdown).\n\nTEXT:\n" + raw.slice(0, 15000)
+                }]
+              }]
+            })
+          }
+        );
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || "API error");
+        const out = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const lines = out.split(/\r?\n/).map(l => l.replace(/^[-•*\d.)\s]+/, "").trim()).filter(l => l.length > 2);
+
+        let added = 0;
+        for (const line of lines) if (await saveMemory(line)) added++;
+        box.value = "";
+        memoryStatusBadge.textContent = `✨ AI distilled and saved ${added} new fact${added === 1 ? "" : "s"}.`;
+        memoryStatusBadge.className = "status-badge ok";
+      } catch (err) {
+        memoryStatusBadge.textContent = `Distill failed: ${err.message}`;
+      }
+    });
+
+    document.getElementById("exportMemoryBtn").addEventListener("click", () => {
+      const content = memories.map(m => "- " + m.text).join("\n");
+      const blob = new Blob([content || "No memories saved."], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "valkyrie-memory-bank.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // --- Zapier Connector ---
+    async function fireZapierWebhook(zapName, payloadText, extraTag = "") {
+      const zaps = getZaps();
+      let zap = zaps.find(z => z.name.toLowerCase() === zapName.toLowerCase())
+             || zaps.find(z => z.name.toLowerCase().includes(zapName.toLowerCase()));
+      if (!zap && zaps.length === 1) zap = zaps[0];
+      if (!zap) throw new Error(`No Zap named "${zapName}" found. Open the Zapier tab (⚡) to add it.`);
+
+      const params = new URLSearchParams();
+      params.append("message", payloadText);
+      params.append("zap_name", zap.name);
+      params.append("tag", extraTag || zap.name);
+      params.append("source", "V.A.L.K.Y.R.I.E.");
+      params.append("timestamp", new Date().toISOString());
+
+      const res = await fetch(zap.url, { method: "POST", body: params });
+      if (!res.ok) throw new Error(`Zapier HTTP ${res.status}`);
+      return `⚡ Triggered Zap "${zap.name}" successfully.`;
+    }
+
+    async function fireZapierFreeBridge(platform, postText) {
+      const repo = getZapBridgeRepo() || getGhRepo();
+      if (!getGhToken()) throw new Error("Connect GitHub first to use the Free Zapier Bridge.");
+      if (!repo || !repo.includes("/")) throw new Error("Set a Free Zapier Bridge Repo (username/repo) in the Zapier tab.");
+      const issue = await githubRequest(`/repos/${repo}/issues`, "POST", {
+        title: `[${platform}] V.A.L.K.Y.R.I.E. Post`,
+        body: postText
+      });
+      return `⚡ Sent to Free Zapier Bridge (${repo} issue #${issue.number}) for ${platform}.`;
+    }
+
+    zapListEl.addEventListener("click", async (e) => {
+      const delId = e.target.dataset.removeZap;
+      const testId = e.target.dataset.testZap;
+      if (delId) setZaps(getZaps().filter(z => z.id !== delId));
+      if (testId) {
+        const zap = getZaps().find(z => z.id === testId);
+        if (!zap) return;
+        zapStatusBadge.textContent = `Sending test signal to "${zap.name}"...`;
+        zapStatusBadge.className = "status-badge";
+        try {
+          await fireZapierWebhook(zap.name, "Test signal from V.A.L.K.Y.R.I.E.", "test");
+          zapStatusBadge.textContent = `Test sent to "${zap.name}"! Check your Zapier Catch Hook trigger.`;
+          zapStatusBadge.className = "status-badge ok";
+        } catch (err) {
+          zapStatusBadge.textContent = `Test failed: ${err.message}`;
+        }
+      }
+    });
+
+    document.getElementById("addZapBtn").addEventListener("click", () => {
+      const name = document.getElementById("newZapName").value.trim();
+      const desc = document.getElementById("newZapDesc").value.trim();
+      const url = document.getElementById("newZapUrl").value.trim();
+      if (!name || !url.startsWith("http")) { alert("Enter a Zap Name and a valid https:// Zapier Webhook URL."); return; }
+      const list = getZaps();
+      list.push({ id: "zap_" + Date.now(), name, desc, url });
+      setZaps(list);
+      document.getElementById("newZapName").value = "";
+      document.getElementById("newZapDesc").value = "";
+      document.getElementById("newZapUrl").value = "";
+    });
+
+    apiListEl.addEventListener("click", (e) => {
+      const id = e.target.dataset.removeApi;
+      if (id) setCustomApis(getCustomApis().filter(a => a.id !== id));
+    });
+
+    document.getElementById("addApiBtn").addEventListener("click", () => {
+      const name = document.getElementById("newApiName").value.trim();
+      const key = document.getElementById("newApiKey").value.trim();
+      const baseUrl = document.getElementById("newApiUrl").value.trim().replace(/\/+$/, "");
+      const headerName = document.getElementById("newApiHeader").value.trim() || "Authorization";
+      if (!name || !key) { alert("Enter at least a Service Name and API Key."); return; }
+      const list = getCustomApis();
+      list.push({ id: "api_" + Date.now(), name, key, baseUrl, headerName });
+      setCustomApis(list);
+      document.getElementById("newApiName").value = "";
+      document.getElementById("newApiKey").value = "";
+      document.getElementById("newApiUrl").value = "";
+    });
+
+    // --- GitHub Connector ---
+    async function githubRequest(endpoint, method = "GET", body = null, tokenOverride = null) {
+      const token = tokenOverride || getGhToken();
+      if (!token) throw new Error("GitHub is not connected. Open the GitHub tab in Vault to add your token.");
+      const res = await fetch(`https://api.github.com${endpoint}`, {
+        method,
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
+        body: body ? JSON.stringify(body) : null
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || `GitHub HTTP ${res.status}`);
+      return data;
+    }
+
+    document.getElementById("testGhBtn").addEventListener("click", async () => {
+      const token = document.getElementById("ghTokenInput").value.trim();
+      if (!token) { ghStatusBadge.textContent = "Paste a GitHub token first."; ghStatusBadge.className = "status-badge"; return; }
+      ghStatusBadge.textContent = "Testing GitHub link...";
+      try {
+        const user = await githubRequest("/user", "GET", null, token);
+        ghStatusBadge.textContent = `Connected as @${user.login}`;
+        ghStatusBadge.className = "status-badge ok";
+      } catch (err) {
+        ghStatusBadge.textContent = `Connection failed: ${err.message}`;
+        ghStatusBadge.className = "status-badge";
+      }
+    });
+
+    async function handleGitHubSaveFile(repoArg, filePath, content) {
+      const repo = (!repoArg || repoArg.toLowerCase() === "default") ? getGhRepo() : repoArg.trim();
+      if (!repo || !repo.includes("/")) throw new Error("Set a Default Repo (username/repo) in GitHub settings first.");
+      const cleanPath = filePath.replace(/^\/+/, "");
+      let sha = undefined;
+      try {
+        const existing = await githubRequest(`/repos/${repo}/contents/${cleanPath}`);
+        sha = existing.sha;
+      } catch { /* New file */ }
+
+      const encoded = btoa(unescape(encodeURIComponent(content)));
+      await githubRequest(`/repos/${repo}/contents/${cleanPath}`, "PUT", {
+        message: `V.A.L.K.Y.R.I.E. updated ${cleanPath}`,
+        content: encoded,
+        ...(sha ? { sha } : {})
+      });
+      return `Saved ${cleanPath} to ${repo}.`;
+    }
+
+    async function handleCustomApiCall(apiName, method, path) {
+      const api = getCustomApis().find(a => a.name.toLowerCase() === apiName.toLowerCase());
+      if (!api) throw new Error(`No custom API named "${apiName}" found in Vault.`);
+      if (!api.baseUrl) throw new Error(`"${api.name}" has no Base URL set in Vault.`);
+      const url = path.startsWith("http") ? path : `${api.baseUrl}/${path.replace(/^\/+/, "")}`;
+      const headerName = api.headerName || "Authorization";
+      const headerVal = headerName.toLowerCase() === "authorization" && !api.key.includes(" ")
+        ? `Bearer ${api.key}`
+        : api.key;
+
+      const res = await fetch(url, {
+        method: (method || "GET").toUpperCase(),
+        headers: { [headerName]: headerVal, "Accept": "application/json" }
+      });
+      const text = await res.text();
+      if (!res.ok) throw new Error(`${api.name} HTTP ${res.status}: ${text.slice(0, 140)}`);
+      return `[${api.name} response]: ${text.slice(0, 500)}`;
+    }
+
+    // --- Voice Engine + Talking Wave Indicator ---
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      const saved = getSavedVoiceName();
+      voiceSelect.innerHTML = `<option value="">Auto (Best Female Command Voice)</option>`;
+      const sorted = [...voices].sort((a, b) => {
+        const score = v => (/^(en|nb|no|sv|da|is)/i.test(v.lang) ? 0 : 1);
+        return score(a) - score(b) || a.name.localeCompare(b.name);
+      });
+      sorted.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        if (v.name === saved) opt.selected = true;
+        voiceSelect.appendChild(opt);
+      });
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+      populateVoices();
+    }
+
+    function stopSpeaking() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+      if (arcCore.classList.contains("speaking")) setStatus("Standing by");
+    }
+
+    async function speak(text, overrides = null) {
+      if (!voiceEnabled && !overrides) return;
+      stopSpeaking();
+      const cleanText = text.replace(/```[\s\S]*?```/g, " Code block omitted. ").replace(/[*#_`]/g, "").trim();
+      if (!cleanText) return;
+
+      const eKey = overrides ? overrides.elevenKey : getElevenKey();
+      const eVoice = overrides ? overrides.elevenVoice : getElevenVoice();
+
+      if (eKey && eVoice) {
+        try {
+          const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(eVoice)}`, {
+            method: "POST",
+            headers: { "xi-api-key": eKey, "Content-Type": "application/json", "Accept": "audio/mpeg" },
+            body: JSON.stringify({
+              text: cleanText,
+              model_id: "eleven_multilingual_v2",
+              voice_settings: { stability: 0.5, similarity_boost: 0.78 }
+            })
+          });
+          if (!res.ok) throw new Error("ElevenLabs " + res.status);
+          const url = URL.createObjectURL(await res.blob());
+          currentAudio = new Audio(url);
+          currentAudio.onplay = () => setStatus("Speaking...", "speaking");
+          currentAudio.onended = () => {
+            URL.revokeObjectURL(url);
+            currentAudio = null;
+            setStatus("Standing by");
+          };
+          currentAudio.onerror = () => {
+            URL.revokeObjectURL(url);
+            currentAudio = null;
+            setStatus("Standing by");
+          };
+          await currentAudio.play();
+          return;
+        } catch (err) {
+          console.warn("ElevenLabs fallback:", err);
+        }
+      }
+
+      if (!("speechSynthesis" in window)) return;
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      const voices = window.speechSynthesis.getVoices();
+      const chosenName = overrides ? overrides.voiceName : getSavedVoiceName();
+      let selectedVoice = chosenName ? voices.find(v => v.name === chosenName) : null;
+      if (!selectedVoice) {
+        selectedVoice =
+          voices.find(v => /en-(GB|US)/i.test(v.lang) && /female|google uk english female|samantha|victoria|sonia|libby|zira/i.test(v.name)) ||
+          voices.find(v => /en/i.test(v.lang));
+      }
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.pitch = overrides ? overrides.pitch : getPitch();
+      utter.rate = overrides ? overrides.rate : getRate();
+
+      utter.onstart = () => setStatus("Speaking...", "speaking");
+      utter.onend = () => { if (arcCore.classList.contains("speaking")) setStatus("Standing by"); };
+      utter.onerror = () => { if (arcCore.classList.contains("speaking")) setStatus("Standing by"); };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    // --- Data Layer Init ---
+    function initStorage() {
+      if (unsubMsgs) unsubMsgs();
+      if (unsubTasks) unsubTasks();
+      if (unsubMemories) unsubMemories();
+      db = null;
+      syncDot.classList.remove("online");
+
+      const rawCfg = getFirebaseRaw().trim();
+      if (rawCfg) {
+        try {
+          const cfg = JSON.parse(rawCfg);
+          const app = initializeApp(cfg, "valkyrie-" + Date.now());
+          db = getFirestore(app);
+          const room = getRoomId();
+
+          const onErr = (err) => fallbackToLocal(err.message);
+
+          const msgQ = query(collection(db, "rooms", room, "messages"), orderBy("ts", "asc"));
+          unsubMsgs = onSnapshot(msgQ, snap => {
+            messages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderMessages();
+          }, onErr);
+
+          const taskQ = query(collection(db, "rooms", room, "tasks"), orderBy("ts", "asc"));
+          unsubTasks = onSnapshot(taskQ, snap => {
+            tasks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderTasks();
+          }, onErr);
+
+          const memQ = query(collection(db, "rooms", room, "memories"), orderBy("ts", "asc"));
+          unsubMemories = onSnapshot(memQ, snap => {
+            memories = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderMemories();
+          }, onErr);
+
+          syncDot.classList.add("online");
+          syncDot.title = "Cloud sync active (" + room + ")";
+          setStatus("Cloud synced — Standing by");
+          return;
+        } catch (err) {
+          console.error("Firebase init failed:", err);
+          setStatus("Firebase config error — Using local mode");
+        }
+      }
+
+      messages = JSON.parse(localStorage.getItem("valkyrie_local_msgs") || "[]");
+      tasks = JSON.parse(localStorage.getItem("valkyrie_local_tasks") || "[]");
+      memories = JSON.parse(localStorage.getItem("valkyrie_local_memories") || "[]");
+      renderMessages();
+      renderTasks();
+      renderMemories();
+    }
+
+    taskListEl.addEventListener("click", async (e) => {
+      const toggleId = e.target.dataset.toggle;
+      const delId = e.target.dataset.del;
+      if (toggleId) {
+        const t = tasks.find(x => x.id === toggleId);
+        if (!t) return;
+        if (db) {
+          try { await updateDoc(doc(db, "rooms", getRoomId(), "tasks", toggleId), { done: !t.done }); return; }
+          catch (err) { fallbackToLocal(err.message); }
+        }
+        t.done = !t.done; localStorage.setItem("valkyrie_local_tasks", JSON.stringify(tasks)); renderTasks();
+      }
+      if (delId) {
+        if (db) {
+          try { await deleteDoc(doc(db, "rooms", getRoomId(), "tasks", delId)); return; }
+          catch (err) { fallbackToLocal(err.message); }
+        }
+        tasks = tasks.filter(x => x.id !== delId); localStorage.setItem("valkyrie_local_tasks", JSON.stringify(tasks)); renderTasks();
+      }
+    });
+
+    // --- Gemini Live Streaming Engine ---
+    async function streamGemini(key, model, payload, useSearch, onChunk) {
+      const body = useSearch ? { ...payload, tools: [{ google_search: {} }] } : payload;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`;
+
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        if (useSearch && (res.status === 400 || res.status === 429)) {
+          console.warn("Web search unavailable, retrying without search:", errData.error?.message);
+          return streamGemini(key, model, payload, false, onChunk);
+        }
+        throw new Error(errData.error?.message || `API HTTP ${res.status}`);
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let fullText = "";
+      const seenUris = new Set();
+      const sources = [];
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() || "";
+
+        for (const line of lines) {
+          if (!line.startsWith("data:")) continue;
+          const jsonStr = line.slice(5).trim();
+          if (!jsonStr || jsonStr === "[DONE]") continue;
+          try {
+            const parsed = JSON.parse(jsonStr);
+            const candidate = parsed.candidates?.[0];
+            const piece = candidate?.content?.parts?.map(p => p.text || "").join("") || "";
+            if (piece) {
+              fullText += piece;
+              onChunk(fullText);
+            }
+            const chunks = candidate?.groundingMetadata?.groundingChunks || [];
+            for (const c of chunks) {
+              const uri = c?.web?.uri;
+              if (uri && !seenUris.has(uri) && sources.length < 5) {
+                seenUris.add(uri);
+                sources.push({ uri, title: c?.web?.title || uri });
+              }
+            }
+          } catch { /* ignore partial SSE frames */ }
+        }
+      }
+
+      return { fullText, sources };
+    }
+
+    async function askValkyrie(userText) {
+      if (isBusy) return;
+      const key = getGeminiKey();
+      if (!key) {
+        await saveMessage("model", "No Gemini API key detected. Open **⚙️ Settings → Core** and paste your free key from **aistudio.google.com** so I can answer.");
+        openSettings("core");
+        return;
+      }
+
+      isBusy = true;
+      sendBtn.disabled = true;
+      stopSpeaking();
+
+      const priorHistory = messages.slice(-14).map(m => ({
+        role: m.role === "user" ? "user" : "model",
+        parts: [{ text: m.text }]
+      }));
+      priorHistory.push({ role: "user", parts: [{ text: userText }] });
+
+      await saveMessage("user", userText);
+
+      const searchOn = isWebSearchOn();
+      setStatus(searchOn ? "Scanning web & thinking..." : "Thinking...", "thinking");
+
+      // Create live streaming bubble
+      const streamDiv = document.createElement("div");
+      streamDiv.className = "msg valkyrie";
+      streamDiv.innerHTML = `<div class="msg-label">V.A.L.K.Y.R.I.E.</div><div class="msg-body"><span class="typing-cursor"></span></div>`;
+      messagesEl.appendChild(streamDiv);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      const streamBody = streamDiv.querySelector(".msg-body");
+
+      const activeTasks = tasks.filter(t => !t.done).map(t => "- " + t.text).join("\n") || "None";
+      const memoryBank = memories.slice(-120).map(m => "- " + m.text).join("\n") || "None yet";
+      const customApiNames = getCustomApis().map(a => `${a.name} (${a.baseUrl || "key-only"})`).join(", ") || "None";
+      const savedZaps = getZaps().map(z => `${z.name}${z.desc ? ` (${z.desc})` : ""}`).join(", ") || "None";
+      const ghConnected = getGhToken() ? `Connected (default repo: ${getGhRepo() || "not set"})` : "Not connected";
+      const bridgeRepo = getZapBridgeRepo() || "Not set";
+
+      const autoLearnRule = isAutoLearnOn()
+        ? `- Auto-Learning is ON: Whenever the user shares a lasting personal fact, preference, habit, project, vehicle, pet, schedule, or goal not already in the Memory Bank, silently save it by adding [REMEMBER: concise fact] at the very end of your reply. Do NOT save temporary chat filler or secrets/passwords.`
+        : `- Auto-Learning is OFF: Only use [REMEMBER: fact] if the user explicitly asks you to remember something.`;
+
+      const systemPrompt =
+        `You are V.A.L.K.Y.R.I.E., a fierce, loyal, tactical shieldmaiden AI assistant with a sharp, commanding Norse-inspired presence—direct, calm under pressure, and never cheesy. ` +
+        `Keep answers clear, well-structured, and concise unless detail is requested. ` +
+        `Current date: ${new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}. ` +
+        (searchOn ? `You have live Google Search enabled—use it whenever you need up-to-date information, news, prices, weather, or fact-checking.\n\n` : `\n\n`) +
+        `KNOWN FACTS ABOUT THE USER (Memory Bank — use naturally without saying "according to my memory bank"):\n${memoryBank}\n\n` +
+        `Current open tasks:\n${activeTasks}\n` +
+        `Saved Zapier Webhooks: ${savedZaps}\n` +
+        `Free Zapier Bridge Repo: ${bridgeRepo}\n` +
+        `GitHub status: ${ghConnected}\n` +
+        `Saved Custom APIs in Vault: ${customApiNames}\n\n` +
+        `ACTION TAGS (place exact tags at the very end of your reply when needed):\n` +
+        `${autoLearnRule}\n` +
+        `- Forget a memory if asked: [FORGET: keyword]\n` +
+        `- Add task: [ADD_TASK: short task description]\n` +
+        `- Open Vault tab: [OPEN_VAULT: core] or [OPEN_VAULT: memory] or [OPEN_VAULT: zapier] or [OPEN_VAULT: github] or [OPEN_VAULT: apis]\n` +
+        `- Trigger a saved Zapier Webhook: [ZAPIER_HOOK: ZapName | message or post text | optional tag]\n` +
+        `- Trigger Free Zapier Bridge (via GitHub Issue): [ZAPIER_FREE_POST: Platform | post text]\n` +
+        `- List user's GitHub repos: [GH_LIST_REPOS]\n` +
+        `- Create GitHub issue: [GH_CREATE_ISSUE: owner/repo or default | issue title | issue body]\n` +
+        `- Save/update file in GitHub: [GH_SAVE_FILE: owner/repo or default | file/path.txt | file contents]\n` +
+        `- Call a saved Custom API: [CALL_API: ServiceName | GET | /endpoint]\n` +
+        `Never ask the user to paste secret API keys into chat—open the matching Vault tab instead.`;
+
+      try {
+        const { fullText, sources } = await streamGemini(
+          key,
+          getModel(),
+          { system_instruction: { parts: [{ text: systemPrompt }] }, contents: priorHistory },
+          searchOn,
+          (partial) => {
+            const visible = stripActionTags(partial);
+            streamBody.innerHTML = formatMarkdown(visible) + `<span class="typing-cursor"></span>`;
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+          }
+        );
+
+        let reply = fullText || "Signal received, but the response came back empty.";
+        const actionOutputs = [];
+        let vaultToOpen = null;
+
+        for (const m of reply.matchAll(/\[REMEMBER:\s*(.+?)\]/gi)) {
+          if (await saveMemory(m[1].trim())) actionOutputs.push(`🧠 Learned: ${m[1].trim()}`);
+        }
+        for (const m of reply.matchAll(/\[FORGET:\s*(.+?)\]/gi)) {
+          const count = await forgetMemoryByKeyword(m[1].trim());
+          if (count) actionOutputs.push(`🧠 Removed ${count} matching memor${count === 1 ? "y" : "ies"}.`);
+        }
+        for (const m of reply.matchAll(/\[ADD_TASK:\s*(.+?)\]/gi)) await saveTask(m[1].trim());
+
+        const vaultMatch = reply.match(/\[OPEN_VAULT:\s*(core|memory|zapier|github|apis)\]/i);
+        if (vaultMatch) vaultToOpen = vaultMatch[1].toLowerCase();
+
+        for (const m of reply.matchAll(/\[ZAPIER_HOOK:\s*(.+?)\s*\|\s*([\s\S]+?)(?:\s*\|\s*(.+?))?\]/gi)) {
+          try { actionOutputs.push(await fireZapierWebhook(m[1].trim(), m[2].trim(), (m[3] || "").trim())); }
+          catch (e) { actionOutputs.push("Zapier error: " + e.message); }
+        }
+        for (const m of reply.matchAll(/\[ZAPIER_FREE_POST:\s*(.+?)\s*\|\s*([\s\S]+?)\]/gi)) {
+          try { actionOutputs.push(await fireZapierFreeBridge(m[1].trim(), m[2].trim())); }
+          catch (e) { actionOutputs.push("Zapier Bridge error: " + e.message); }
+        }
+        if (/\[GH_LIST_REPOS\]/i.test(reply)) {
+          try {
+            const repos = await githubRequest("/user/repos?sort=updated&per_page=8");
+            actionOutputs.push("GitHub Repos:\n" + repos.map(r => `- ${r.full_name}`).join("\n"));
+          } catch (e) { actionOutputs.push("GitHub error: " + e.message); }
+        }
+        for (const m of reply.matchAll(/\[GH_CREATE_ISSUE:\s*(.+?)\s*\|\s*(.+?)\s*\|\s*([\s\S]+?)\]/gi)) {
+          try {
+            const repo = m[1].trim().toLowerCase() === "default" ? getGhRepo() : m[1].trim();
+            if (!repo) throw new Error("Set a Default Repo in the GitHub tab first.");
+            const issue = await githubRequest(`/repos/${repo}/issues`, "POST", { title: m[2].trim(), body: m[3].trim() });
+            actionOutputs.push(`GitHub issue #${issue.number} created in ${repo}.`);
+          } catch (e) { actionOutputs.push("GitHub issue error: " + e.message); }
+        }
+        for (const m of reply.matchAll(/\[GH_SAVE_FILE:\s*(.+?)\s*\|\s*(.+?)\s*\|\s*([\s\S]+?)\]/gi)) {
+          try { actionOutputs.push(await handleGitHubSaveFile(m[1].trim(), m[2].trim(), m[3].trim())); }
+          catch (e) { actionOutputs.push("GitHub save error: " + e.message); }
+        }
+        for (const m of reply.matchAll(/\[CALL_API:\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\]/gi)) {
+          try { actionOutputs.push(await handleCustomApiCall(m[1].trim(), m[2].trim(), m[3].trim())); }
+          catch (e) { actionOutputs.push("Custom API error: " + e.message); }
+        }
+
+        const cleanReply = stripActionTags(reply);
+        const fullReply = actionOutputs.length ? `${cleanReply}\n\n${actionOutputs.join("\n")}`.trim() : cleanReply;
+
+        streamDiv.remove();
+        await saveMessage("model", fullReply, sources);
+        setStatus(sources.length ? "Web verified — Standing by" : "Standing by");
+        speak(cleanReply || "");
+        if (vaultToOpen) openSettings(vaultToOpen);
+      } catch (err) {
+        streamDiv.remove();
+        await saveMessage("model", `**System error:** ${err.message}\n\nCheck your Gemini API key or Model in **⚙️ Settings → Core**.`);
+        setStatus("Error");
+      } finally {
+        isBusy = false;
+        sendBtn.disabled = false;
+      }
+    }
+
+    // --- Voice Input (STT) ---
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+      recognition.onstart = () => setStatus("Listening...", "listening");
+      recognition.onend = () => { if (arcCore.classList.contains("listening")) setStatus("Standing by"); };
+      recognition.onerror = (e) => setStatus("Mic error: " + e.error);
+      recognition.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        if (transcript) askValkyrie(transcript);
+      };
+    }
+
+    arcCore.addEventListener("click", () => {
+      if (arcCore.classList.contains("speaking")) {
+        stopSpeaking();
+        return;
+      }
+      stopSpeaking();
+      if (!recognition) { alert("Voice input requires Chrome."); return; }
+      if (arcCore.classList.contains("listening")) recognition.stop();
+      else recognition.start();
+    });
+
+    // --- Controls ---
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = textInput.value.trim();
+      if (!val || isBusy) return;
+      textInput.value = "";
+      askValkyrie(val);
+    });
+
+    webSearchBtn.addEventListener("click", () => {
+      const next = !isWebSearchOn();
+      localStorage.setItem("valkyrie_web_search", next ? "true" : "false");
+      updateWebSearchUI();
+      setStatus(next ? "Live Web Search ON" : "Live Web Search OFF");
+    });
+
+    webSearchToggle.addEventListener("change", () => {
+      localStorage.setItem("valkyrie_web_search", webSearchToggle.checked ? "true" : "false");
+      updateWebSearchUI();
+    });
+
+    muteBtn.addEventListener("click", () => {
+      voiceEnabled = !voiceEnabled;
+      muteBtn.textContent = voiceEnabled ? "🔊" : "🔇";
+      if (!voiceEnabled) stopSpeaking();
+    });
+
+    document.getElementById("tasksToggleBtn").addEventListener("click", () => {
+      tasksPanel.classList.toggle("mobile-open");
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", async () => {
+      if (!confirm("Clear conversation history? (Your Memory Bank stays safe.)")) return;
+      if (db) {
+        try {
+          const snap = await getDocs(collection(db, "rooms", getRoomId(), "messages"));
+          for (const d of snap.docs) await deleteDoc(d.ref);
+          return;
+        } catch (err) { fallbackToLocal(err.message); }
+      }
+      messages = [];
+      localStorage.removeItem("valkyrie_local_msgs");
+      renderMessages();
+    });
+
+    // --- Settings & Vault Modal ---
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabName));
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function openSettings(tab = "core") {
+      populateVoices();
+      renderMemories();
+      renderApiList();
+      renderZapList();
+      autoLearnToggle.checked = isAutoLearnOn();
+      webSearchToggle.checked = isWebSearchOn();
+      document.getElementById("geminiKeyInput").value = getGeminiKey();
+      modelSelect.value = getModel();
+      document.getElementById("roomIdInput").value = getRoomId();
+      document.getElementById("firebaseConfigInput").value = getFirebaseRaw();
+      document.getElementById("elevenKeyInput").value = getElevenKey();
+      document.getElementById("elevenVoiceInput").value = getElevenVoice();
+      document.getElementById("ghTokenInput").value = getGhToken();
+      document.getElementById("ghRepoInput").value = getGhRepo();
+      document.getElementById("zapBridgeRepoInput").value = getZapBridgeRepo();
+      pitchInput.value = getPitch();
+      rateInput.value = getRate();
+      pitchVal.textContent = getPitch().toFixed(2);
+      rateVal.textContent = getRate().toFixed(2);
+      ghStatusBadge.textContent = getGhToken() ? "Token saved — click Test to verify" : "Not connected to GitHub";
+      ghStatusBadge.className = "status-badge";
+      switchTab(tab);
+      settingsModal.classList.add("open");
+    }
+
+    pitchInput.addEventListener("input", () => pitchVal.textContent = parseFloat(pitchInput.value).toFixed(2));
+    rateInput.addEventListener("input", () => rateVal.textContent = parseFloat(rateInput.value).toFixed(2));
+    autoLearnToggle.addEventListener("change", () => {
+      localStorage.setItem("valkyrie_auto_learn", autoLearnToggle.checked ? "true" : "false");
+    });
+
+    document.getElementById("testVoiceBtn").addEventListener("click", () => {
+      speak("Valkyrie online. The shield wall holds. What are your orders?", {
+        voiceName: voiceSelect.value,
+        pitch: parseFloat(pitchInput.value),
+        rate: parseFloat(rateInput.value),
+        elevenKey: document.getElementById("elevenKeyInput").value.trim(),
+        elevenVoice: document.getElementById("elevenVoiceInput").value.trim()
+      });
+    });
+
+    document.getElementById("settingsBtn").addEventListener("click", () => openSettings("core"));
+    document.getElementById("memoryBtn").addEventListener("click", () => openSettings("memory"));
+    document.getElementById("zapBtn").addEventListener("click", () => openSettings("zapier"));
+    document.getElementById("vaultBtn").addEventListener("click", () => openSettings("apis"));
+    document.getElementById("closeSettings").addEventListener("click", () => settingsModal.classList.remove("open"));
+
+    document.getElementById("saveSettings").addEventListener("click", () => {
+      localStorage.setItem("valkyrie_gemini_key", document.getElementById("geminiKeyInput").value.trim());
+      localStorage.setItem("valkyrie_model", modelSelect.value);
+      localStorage.setItem("valkyrie_room_id", document.getElementById("roomIdInput").value.trim() || "valkyrie-main");
+      localStorage.setItem("valkyrie_firebase_cfg", document.getElementById("firebaseConfigInput").value.trim());
+      localStorage.setItem("valkyrie_voice_name", voiceSelect.value);
+      localStorage.setItem("valkyrie_voice_pitch", pitchInput.value);
+      localStorage.setItem("valkyrie_voice_rate", rateInput.value);
+      localStorage.setItem("valkyrie_eleven_key", document.getElementById("elevenKeyInput").value.trim());
+      localStorage.setItem("valkyrie_eleven_voice", document.getElementById("elevenVoiceInput").value.trim());
+      localStorage.setItem("valkyrie_gh_token", document.getElementById("ghTokenInput").value.trim());
+      localStorage.setItem("valkyrie_gh_repo", document.getElementById("ghRepoInput").value.trim());
+      localStorage.setItem("valkyrie_zap_bridge_repo", document.getElementById("zapBridgeRepoInput").value.trim());
+      localStorage.setItem("valkyrie_auto_learn", autoLearnToggle.checked ? "true" : "false");
+      localStorage.setItem("valkyrie_web_search", webSearchToggle.checked ? "true" : "false");
+      updateWebSearchUI();
+      settingsModal.classList.remove("open");
+      initStorage();
+    });
+
+    // Boot
+    updateWebSearchUI();
+    initStorage();
+    if (!getGeminiKey()) openSettings("core");
+  </script>
+</body>
+</html>
