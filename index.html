@@ -3,25 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#050a12" />
+  <meta name="theme-color" content="#090212" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>J.A.R.V.I.S.</title>
+  <title>V.A.L.K.Y.R.I.E.</title>
   <style>
     :root {
-      --bg: #050a12;
-      --panel: rgba(10, 24, 42, 0.85);
-      --cyan: #00f0ff;
-      --cyan-dim: rgba(0, 240, 255, 0.25);
+      --bg: #090212;
+      --bg-top: #1c0836;
+      --panel: rgba(24, 9, 44, 0.88);
+      --neon: #39ff14;
+      --neon-dim: rgba(57, 255, 20, 0.28);
+      --neon-soft: rgba(57, 255, 20, 0.12);
       --amber: #ffae00;
       --red: #ff3b5c;
-      --text: #dff9ff;
-      --muted: #7ba7b8;
+      --text: #ebffe6;
+      --muted: #9e86bd;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: radial-gradient(circle at top, #0b1c30 0%, var(--bg) 65%);
+      background: radial-gradient(circle at top, var(--bg-top) 0%, var(--bg) 68%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       height: 100dvh;
@@ -35,19 +37,22 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--cyan-dim);
-      background: rgba(5, 10, 18, 0.9);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--neon-dim);
+      background: rgba(9, 2, 18, 0.92);
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      letter-spacing: 3px;
+      gap: 8px;
+      letter-spacing: 2.5px;
       font-weight: 700;
-      color: var(--cyan);
-      text-shadow: 0 0 10px var(--cyan-dim);
+      color: var(--neon);
+      text-shadow: 0 0 12px var(--neon-dim);
+      font-size: 14px;
+      white-space: nowrap;
     }
 
     .sync-dot {
@@ -56,21 +61,25 @@
       border-radius: 50%;
       background: var(--amber);
       box-shadow: 0 0 8px var(--amber);
+      flex-shrink: 0;
     }
-    .sync-dot.online { background: #00ff88; box-shadow: 0 0 8px #00ff88; }
+    .sync-dot.online {
+      background: var(--neon);
+      box-shadow: 0 0 10px var(--neon);
+    }
 
-    .header-btns { display: flex; gap: 8px; }
+    .header-btns { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
 
     .icon-btn {
       background: var(--panel);
-      border: 1px solid var(--cyan-dim);
-      color: var(--cyan);
-      padding: 6px 10px;
+      border: 1px solid var(--neon-dim);
+      color: var(--neon);
+      padding: 6px 8px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
     }
-    .icon-btn:hover { background: rgba(0, 240, 255, 0.12); }
+    .icon-btn:hover { background: var(--neon-soft); }
 
     /* Main Layout */
     main {
@@ -98,7 +107,7 @@
       flex-direction: column;
       height: 100%;
       overflow: hidden;
-      border-right: 1px solid var(--cyan-dim);
+      border-right: 1px solid var(--neon-dim);
     }
 
     .core-wrap {
@@ -106,19 +115,19 @@
       flex-direction: column;
       align-items: center;
       padding: 16px 10px 10px;
-      border-bottom: 1px solid rgba(0, 240, 255, 0.12);
+      border-bottom: 1px solid rgba(57, 255, 20, 0.14);
     }
 
     .arc-core {
       width: 96px;
       height: 96px;
       border-radius: 50%;
-      border: 3px solid var(--cyan);
-      background: radial-gradient(circle, rgba(0, 240, 255, 0.35), rgba(0, 240, 255, 0.05) 70%);
-      box-shadow: 0 0 25px var(--cyan-dim), inset 0 0 20px var(--cyan-dim);
-      color: var(--cyan);
+      border: 3px solid var(--neon);
+      background: radial-gradient(circle, rgba(57, 255, 20, 0.32), rgba(28, 8, 54, 0.45) 72%);
+      box-shadow: 0 0 28px var(--neon-dim), inset 0 0 22px var(--neon-dim);
+      color: var(--neon);
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
       cursor: pointer;
       transition: transform 0.15s, box-shadow 0.2s, border-color 0.2s;
       display: flex;
@@ -173,24 +182,25 @@
       line-height: 1.45;
       font-size: 15px;
       white-space: pre-wrap;
+      word-break: break-word;
     }
 
     .msg.user {
       align-self: flex-end;
-      background: rgba(0, 240, 255, 0.15);
-      border: 1px solid var(--cyan-dim);
+      background: rgba(57, 255, 20, 0.14);
+      border: 1px solid var(--neon-dim);
     }
 
-    .msg.jarvis {
+    .msg.valkyrie {
       align-self: flex-start;
       background: var(--panel);
-      border: 1px solid rgba(0, 240, 255, 0.2);
+      border: 1px solid rgba(57, 255, 20, 0.22);
     }
 
     .msg-label {
       font-size: 10px;
-      letter-spacing: 1px;
-      color: var(--cyan);
+      letter-spacing: 1.2px;
+      color: var(--neon);
       margin-bottom: 4px;
       text-transform: uppercase;
     }
@@ -200,14 +210,14 @@
       display: flex;
       gap: 8px;
       padding: 10px 12px;
-      border-top: 1px solid var(--cyan-dim);
-      background: rgba(5, 10, 18, 0.95);
+      border-top: 1px solid var(--neon-dim);
+      background: rgba(9, 2, 18, 0.95);
     }
 
     .input-bar input {
       flex: 1;
       background: var(--panel);
-      border: 1px solid var(--cyan-dim);
+      border: 1px solid var(--neon-dim);
       border-radius: 10px;
       padding: 12px;
       color: var(--text);
@@ -215,9 +225,14 @@
       outline: none;
     }
 
+    .input-bar input:focus {
+      border-color: var(--neon);
+      box-shadow: 0 0 10px var(--neon-dim);
+    }
+
     .input-bar button {
-      background: var(--cyan);
-      color: #031018;
+      background: var(--neon);
+      color: #090212;
       border: none;
       border-radius: 10px;
       padding: 0 18px;
@@ -230,12 +245,12 @@
       display: flex;
       flex-direction: column;
       padding: 14px;
-      background: rgba(5, 14, 24, 0.7);
+      background: rgba(15, 5, 29, 0.78);
       overflow-y: auto;
     }
 
     .tasks-panel h3 {
-      color: var(--cyan);
+      color: var(--neon);
       font-size: 13px;
       letter-spacing: 2px;
       margin-bottom: 12px;
@@ -250,7 +265,7 @@
       align-items: center;
       gap: 8px;
       background: var(--panel);
-      border: 1px solid var(--cyan-dim);
+      border: 1px solid var(--neon-dim);
       padding: 10px;
       border-radius: 8px;
       font-size: 14px;
@@ -261,57 +276,229 @@
     .task-actions { display: flex; gap: 6px; }
     .task-actions button {
       background: none;
-      border: 1px solid var(--cyan-dim);
-      color: var(--cyan);
+      border: 1px solid var(--neon-dim);
+      color: var(--neon);
       border-radius: 6px;
       padding: 2px 7px;
       cursor: pointer;
     }
 
-    /* Settings Modal */
+    /* Modal & Tabs */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(4, 0, 10, 0.86);
       z-index: 50;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
     .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
-      max-width: 480px;
-      background: #081524;
-      border: 1px solid var(--cyan);
+      max-width: 580px;
+      background: #140626;
+      border: 1px solid var(--neon);
+      box-shadow: 0 0 28px var(--neon-dim);
       border-radius: 14px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      max-height: 90dvh;
+      max-height: 92dvh;
       overflow-y: auto;
     }
 
-    .modal h2 { color: var(--cyan); letter-spacing: 2px; font-size: 16px; }
-    .modal label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
-    .modal input, .modal textarea {
-      width: 100%;
-      background: #040b14;
-      border: 1px solid var(--cyan-dim);
+    .modal h2 { color: var(--neon); letter-spacing: 2px; font-size: 15px; }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      border-bottom: 1px solid var(--neon-dim);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      background: #090212;
+      color: var(--muted);
+      border: 1px solid var(--neon-dim);
+      padding: 8px 2px;
       border-radius: 8px;
-      padding: 10px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--neon);
+      color: #090212;
+      border-color: var(--neon);
+    }
+
+    .tab-pane { display: none; flex-direction: column; gap: 11px; }
+    .tab-pane.active { display: flex; }
+
+    .section-title {
+      color: var(--neon);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-top: 1px solid var(--neon-dim);
+      padding-top: 10px;
+      margin-top: 2px;
+    }
+
+    .modal label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+    .modal input[type="text"],
+    .modal input[type="password"],
+    .modal select,
+    .modal textarea {
+      width: 100%;
+      background: #090212;
+      border: 1px solid var(--neon-dim);
+      border-radius: 8px;
+      padding: 9px 10px;
       color: var(--text);
       font-family: monospace;
       font-size: 13px;
     }
-    .modal textarea { min-height: 110px; }
+    .modal textarea { min-height: 85px; }
 
-    .modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
-    .btn-save { background: var(--cyan); color: #031018; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .btn-cancel { background: none; color: var(--muted); border: 1px solid var(--cyan-dim); padding: 10px 16px; border-radius: 8px; cursor: pointer; }
+    .slider-row, .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal input[type="range"] {
+      width: 100%;
+      accent-color: var(--neon);
+      cursor: pointer;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #090212;
+      border: 1px solid var(--neon-dim);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--neon);
+      cursor: pointer;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn-outline {
+      background: var(--neon-soft);
+      color: var(--neon);
+      border: 1px solid var(--neon);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .btn-outline:hover { background: rgba(57, 255, 20, 0.22); }
+
+    .status-badge {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 7px 10px;
+      background: #090212;
+      border: 1px solid var(--neon-dim);
+      border-radius: 8px;
+      line-height: 1.45;
+    }
+    .status-badge.ok { color: var(--neon); border-color: var(--neon); }
+
+    /* Vault Lists */
+    .api-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .api-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #090212;
+      border: 1px solid var(--neon-dim);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .api-card small { display: block; color: var(--muted); font-size: 11px; word-break: break-all; }
+    .card-btns { display: flex; gap: 5px; flex-shrink: 0; }
+    .card-btns button {
+      background: none;
+      border: 1px solid var(--neon-dim);
+      color: var(--neon);
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    .card-btns button.danger {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .add-api-box {
+      border: 1px dashed var(--neon-dim);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(9, 2, 18, 0.55);
+    }
+
+    .file-input {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .file-input::file-selector-button {
+      background: var(--neon-soft);
+      color: var(--neon);
+      border: 1px solid var(--neon-dim);
+      border-radius: 6px;
+      padding: 5px 10px;
+      margin-right: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+    .btn-save {
+      background: var(--neon);
+      color: #090212;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-cancel {
+      background: none;
+      color: var(--muted);
+      border: 1px solid var(--neon-dim);
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -319,11 +506,14 @@
   <header>
     <div class="brand">
       <div id="syncDot" class="sync-dot" title="Local mode (add Firebase in Settings for cloud sync)"></div>
-      J.A.R.V.I.S.
+      V.A.L.K.Y.R.I.E.
     </div>
     <div class="header-btns">
       <button id="muteBtn" class="icon-btn" title="Toggle Voice">🔊</button>
       <button id="tasksToggleBtn" class="icon-btn" title="Tasks">📋</button>
+      <button id="memoryBtn" class="icon-btn" title="Memory Bank">🧠</button>
+      <button id="zapBtn" class="icon-btn" title="Zapier">⚡</button>
+      <button id="vaultBtn" class="icon-btn" title="API Vault">🔑</button>
       <button id="clearBtn" class="icon-btn" title="Clear Chat">🗑️</button>
       <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
     </div>
@@ -339,7 +529,7 @@
       <div id="messages" class="messages"></div>
 
       <form id="chatForm" class="input-bar">
-        <input id="textInput" type="text" placeholder="Speak or type to J.A.R.V.I.S..." autocomplete="off" />
+        <input id="textInput" type="text" placeholder="Speak or type to V.A.L.K.Y.R.I.E..." autocomplete="off" />
         <button type="submit">SEND</button>
       </form>
     </section>
@@ -350,329 +540,83 @@
     </aside>
   </main>
 
-  <!-- Settings Modal -->
+  <!-- Command Vault Modal -->
   <div id="settingsModal" class="modal-backdrop">
     <div class="modal">
-      <h2>J.A.R.V.I.S. CONFIGURATION</h2>
-      <div>
-        <label>Gemini API Key (from aistudio.google.com)</label>
-        <input id="geminiKeyInput" type="password" placeholder="AIzaSy..." />
+      <h2>V.A.L.K.Y.R.I.E. COMMAND VAULT</h2>
+
+      <div class="tab-bar">
+        <button type="button" class="tab-btn active" data-tab="core">Core</button>
+        <button type="button" class="tab-btn" data-tab="memory">Memory</button>
+        <button type="button" class="tab-btn" data-tab="zapier">Zapier</button>
+        <button type="button" class="tab-btn" data-tab="github">GitHub</button>
+        <button type="button" class="tab-btn" data-tab="apis">APIs</button>
       </div>
-      <div>
-        <label>Sync Room ID (use the same name on phone & Chromebook)</label>
-        <input id="roomIdInput" type="text" placeholder="stark-main" />
+
+      <!-- TAB 1: Core, Voice & Sync -->
+      <div id="tab-core" class="tab-pane active">
+        <div>
+          <label>Gemini API Key (from aistudio.google.com)</label>
+          <input id="geminiKeyInput" type="password" placeholder="AIzaSy..." />
+        </div>
+
+        <div class="section-title">Voice & Viking Tone</div>
+
+        <div>
+          <label>Built-in Browser Voice (Free / Unlimited Fallback)</label>
+          <select id="voiceSelect"></select>
+        </div>
+
+        <div class="slider-row">
+          <div>
+            <label>Pitch: <span id="pitchVal">0.84</span></label>
+            <input id="pitchInput" type="range" min="0.5" max="1.5" step="0.02" value="0.84" />
+          </div>
+          <div>
+            <label>Speed: <span id="rateVal">0.94</span></label>
+            <input id="rateInput" type="range" min="0.7" max="1.4" step="0.02" value="0.94" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label>ElevenLabs API Key (Optional)</label>
+            <input id="elevenKeyInput" type="password" placeholder="sk_..." />
+          </div>
+          <div>
+            <label>ElevenLabs Voice ID (Optional)</label>
+            <input id="elevenVoiceInput" type="text" placeholder="Voice ID" />
+          </div>
+        </div>
+
+        <button id="testVoiceBtn" type="button" class="btn-outline">🔊 Test Current Voice</button>
+
+        <div class="section-title">Phone ↔ Chromebook Sync</div>
+
+        <div>
+          <label>Sync Room ID (same name on phone & Chromebook)</label>
+          <input id="roomIdInput" type="text" placeholder="valkyrie-main" />
+        </div>
+
+        <div>
+          <label>Firebase Config JSON (optional — enables live cloud sync)</label>
+          <textarea id="firebaseConfigInput" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+        </div>
       </div>
-      <div>
-        <label>Firebase Config JSON (optional — enables live phone ↔ Chromebook sync)</label>
-        <textarea id="firebaseConfigInput" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
-      </div>
-      <div class="modal-btns">
-        <button id="closeSettings" class="btn-cancel">Cancel</button>
-        <button id="saveSettings" class="btn-save">Save & Connect</button>
-      </div>
-    </div>
-  </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getFirestore, collection, addDoc, deleteDoc, updateDoc, doc,
-      onSnapshot, query, orderBy, getDocs
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+      <!-- TAB 2: Auto-Learning Memory Bank -->
+      <div id="tab-memory" class="tab-pane">
+        <div class="toggle-row">
+          <span><strong>Auto-Learn</strong> from every conversation</span>
+          <input id="autoLearnToggle" type="checkbox" checked />
+        </div>
 
-    // DOM Elements
-    const arcCore = document.getElementById("arcCore");
-    const statusText = document.getElementById("statusText");
-    const messagesEl = document.getElementById("messages");
-    const taskListEl = document.getElementById("taskList");
-    const chatForm = document.getElementById("chatForm");
-    const textInput = document.getElementById("textInput");
-    const syncDot = document.getElementById("syncDot");
-    const muteBtn = document.getElementById("muteBtn");
-    const tasksPanel = document.getElementById("tasksPanel");
-    const settingsModal = document.getElementById("settingsModal");
+        <div id="memoryStatusBadge" class="status-badge">0 facts stored in Memory Bank.</div>
 
-    // State
-    let db = null;
-    let unsubMsgs = null;
-    let unsubTasks = null;
-    let messages = [];
-    let tasks = [];
-    let voiceEnabled = true;
+        <div id="memoryList" class="api-list"></div>
 
-    const getGeminiKey = () => localStorage.getItem("jarvis_gemini_key") || "";
-    const getRoomId = () => localStorage.getItem("jarvis_room_id") || "stark-main";
-    const getFirebaseRaw = () => localStorage.getItem("jarvis_firebase_cfg") || "";
-
-    // --- UI Rendering ---
-    function setStatus(text, mode = "") {
-      statusText.textContent = text;
-      arcCore.className = "arc-core " + mode;
-      arcCore.textContent = mode === "listening" ? "LISTEN" : mode === "thinking" ? "..." : "TALK";
-    }
-
-    function renderMessages() {
-      messagesEl.innerHTML = "";
-      messages.forEach(m => {
-        const div = document.createElement("div");
-        div.className = `msg ${m.role === "user" ? "user" : "jarvis"}`;
-        div.innerHTML = `<div class="msg-label">${m.role === "user" ? "You" : "J.A.R.V.I.S."}</div>${escapeHtml(m.text)}`;
-        messagesEl.appendChild(div);
-      });
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-    }
-
-    function renderTasks() {
-      taskListEl.innerHTML = tasks.length ? "" : `<div style="color:var(--muted);font-size:13px;">No active tasks. Say "Add task..." to create one.</div>`;
-      tasks.forEach(t => {
-        const div = document.createElement("div");
-        div.className = `task-item ${t.done ? "done" : ""}`;
-        div.innerHTML = `
-          <span>${escapeHtml(t.text)}</span>
-          <div class="task-actions">
-            <button data-toggle="${t.id}">✓</button>
-            <button data-del="${t.id}">✕</button>
-          </div>`;
-        taskListEl.appendChild(div);
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
-    }
-
-    // --- Data Layer (Cloud Firestore OR LocalStorage fallback) ---
-    function initStorage() {
-      if (unsubMsgs) unsubMsgs();
-      if (unsubTasks) unsubTasks();
-      db = null;
-      syncDot.classList.remove("online");
-
-      const rawCfg = getFirebaseRaw().trim();
-      if (rawCfg) {
-        try {
-          const cfg = JSON.parse(rawCfg);
-          const app = initializeApp(cfg, "jarvis-" + Date.now());
-          db = getFirestore(app);
-          const room = getRoomId();
-
-          const msgQ = query(collection(db, "rooms", room, "messages"), orderBy("ts", "asc"));
-          unsubMsgs = onSnapshot(msgQ, snap => {
-            messages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderMessages();
-          });
-
-          const taskQ = query(collection(db, "rooms", room, "tasks"), orderBy("ts", "asc"));
-          unsubTasks = onSnapshot(taskQ, snap => {
-            tasks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderTasks();
-          });
-
-          syncDot.classList.add("online");
-          syncDot.title = "Cloud sync active (" + room + ")";
-          setStatus("Cloud synced — Standing by");
-          return;
-        } catch (err) {
-          console.error("Firebase init failed:", err);
-          setStatus("Firebase config error — Using local mode");
-        }
-      }
-
-      // Local fallback
-      messages = JSON.parse(localStorage.getItem("jarvis_local_msgs") || "[]");
-      tasks = JSON.parse(localStorage.getItem("jarvis_local_tasks") || "[]");
-      renderMessages();
-      renderTasks();
-    }
-
-    async function saveMessage(role, text) {
-      const entry = { role, text, ts: Date.now() };
-      if (db) {
-        await addDoc(collection(db, "rooms", getRoomId(), "messages"), entry);
-      } else {
-        messages.push({ id: String(entry.ts), ...entry });
-        localStorage.setItem("jarvis_local_msgs", JSON.stringify(messages));
-        renderMessages();
-      }
-    }
-
-    async function saveTask(text) {
-      const entry = { text, done: false, ts: Date.now() };
-      if (db) {
-        await addDoc(collection(db, "rooms", getRoomId(), "tasks"), entry);
-      } else {
-        tasks.push({ id: String(entry.ts), ...entry });
-        localStorage.setItem("jarvis_local_tasks", JSON.stringify(tasks));
-        renderTasks();
-      }
-    }
-
-    taskListEl.addEventListener("click", async (e) => {
-      const toggleId = e.target.dataset.toggle;
-      const delId = e.target.dataset.del;
-      if (toggleId) {
-        const t = tasks.find(x => x.id === toggleId);
-        if (!t) return;
-        if (db) await updateDoc(doc(db, "rooms", getRoomId(), "tasks", toggleId), { done: !t.done });
-        else { t.done = !t.done; localStorage.setItem("jarvis_local_tasks", JSON.stringify(tasks)); renderTasks(); }
-      }
-      if (delId) {
-        if (db) await deleteDoc(doc(db, "rooms", getRoomId(), "tasks", delId));
-        else { tasks = tasks.filter(x => x.id !== delId); localStorage.setItem("jarvis_local_tasks", JSON.stringify(tasks)); renderTasks(); }
-      }
-    });
-
-    // --- Gemini Brain ---
-    async function askJarvis(userText) {
-      const key = getGeminiKey();
-      if (!key) {
-        settingsModal.classList.add("open");
-        return;
-      }
-
-      await saveMessage("user", userText);
-      setStatus("Processing...", "thinking");
-
-      const activeTasks = tasks.filter(t => !t.done).map(t => "- " + t.text).join("\n") || "None";
-      const systemPrompt =
-        `You are J.A.R.V.I.S., a sharp, witty, concise British AI assistant. ` +
-        `Keep answers brief and natural for voice playback (usually 1-3 sentences unless detail is requested). ` +
-        `Current open tasks:\n${activeTasks}\n` +
-        `If the user asks to add a task or reminder, include a tag at the very end of your reply in this exact format: [ADD_TASK: short task description]`;
-
-      const history = messages.slice(-14).map(m => ({
-        role: m.role === "user" ? "user" : "model",
-        parts: [{ text: m.text }]
-      }));
-
-      try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              system_instruction: { parts: [{ text: systemPrompt }] },
-              contents: history
-            })
-          }
-        );
-
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || "API Error");
-
-        let reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Apologies, sir. I received an empty response.";
-
-        // Check for [ADD_TASK: ...] tags
-        const taskMatches = [...reply.matchAll(/\[ADD_TASK:\s*(.+?)\]/gi)];
-        for (const match of taskMatches) {
-          await saveTask(match[1].trim());
-        }
-        reply = reply.replace(/\[ADD_TASK:\s*.+?\]/gi, "").trim();
-
-        await saveMessage("model", reply);
-        setStatus("Standing by");
-        speak(reply);
-      } catch (err) {
-        await saveMessage("model", `System error: ${err.message}`);
-        setStatus("Error");
-      }
-    }
-
-    // --- Voice Output (TTS) ---
-    function speak(text) {
-      if (!voiceEnabled || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text.replace(/[*#_`]/g, ""));
-      const voices = window.speechSynthesis.getVoices();
-      const british = voices.find(v => /en-GB/i.test(v.lang) && /male|ryan|daniel|google uk english male/i.test(v.name))
-                   || voices.find(v => /en-GB/i.test(v.lang));
-      if (british) utter.voice = british;
-      utter.rate = 1.02;
-      window.speechSynthesis.speak(utter);
-    }
-
-    // --- Voice Input (STT) ---
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    let recognition = null;
-
-    if (SpeechRecognition) {
-      recognition = new SpeechRecognition();
-      recognition.lang = "en-US";
-      recognition.interimResults = false;
-
-      recognition.onstart = () => setStatus("Listening...", "listening");
-      recognition.onend = () => { if (arcCore.classList.contains("listening")) setStatus("Standing by"); };
-      recognition.onerror = (e) => setStatus("Mic error: " + e.error);
-      recognition.onresult = (e) => {
-        const transcript = e.results[0][0].transcript;
-        if (transcript) askJarvis(transcript);
-      };
-    }
-
-    arcCore.addEventListener("click", () => {
-      window.speechSynthesis?.cancel();
-      if (!recognition) { alert("Voice input requires Chrome."); return; }
-      if (arcCore.classList.contains("listening")) {
-        recognition.stop();
-      } else {
-        recognition.start();
-      }
-    });
-
-    // --- Controls ---
-    chatForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const val = textInput.value.trim();
-      if (!val) return;
-      textInput.value = "";
-      askJarvis(val);
-    });
-
-    muteBtn.addEventListener("click", () => {
-      voiceEnabled = !voiceEnabled;
-      muteBtn.textContent = voiceEnabled ? "🔊" : "🔇";
-      if (!voiceEnabled) window.speechSynthesis?.cancel();
-    });
-
-    document.getElementById("tasksToggleBtn").addEventListener("click", () => {
-      tasksPanel.classList.toggle("mobile-open");
-    });
-
-    document.getElementById("clearBtn").addEventListener("click", async () => {
-      if (!confirm("Clear conversation history?")) return;
-      if (db) {
-        const snap = await getDocs(collection(db, "rooms", getRoomId(), "messages"));
-        for (const d of snap.docs) await deleteDoc(d.ref);
-      } else {
-        messages = [];
-        localStorage.removeItem("jarvis_local_msgs");
-        renderMessages();
-      }
-    });
-
-    // Settings Modal
-    document.getElementById("settingsBtn").addEventListener("click", () => {
-      document.getElementById("geminiKeyInput").value = getGeminiKey();
-      document.getElementById("roomIdInput").value = getRoomId();
-      document.getElementById("firebaseConfigInput").value = getFirebaseRaw();
-      settingsModal.classList.add("open");
-    });
-
-    document.getElementById("closeSettings").addEventListener("click", () => settingsModal.classList.remove("open"));
-
-    document.getElementById("saveSettings").addEventListener("click", () => {
-      localStorage.setItem("jarvis_gemini_key", document.getElementById("geminiKeyInput").value.trim());
-      localStorage.setItem("jarvis_room_id", document.getElementById("roomIdInput").value.trim() || "stark-main");
-      localStorage.setItem("jarvis_firebase_cfg", document.getElementById("firebaseConfigInput").value.trim());
-      settingsModal.classList.remove("open");
-      initStorage();
-    });
-
-    // Boot
-    window.speechSynthesis?.getVoices();
-    initStorage();
-    if (!getGeminiKey()) settingsModal.classList.add("open");
-  </script>
-</body>
-</html>
+        <div class="add-api-box">
+          <div style="color:var(--neon); font-size:12px; font-weight:700; letter-spacing:1px;">+ ADD SINGLE FACT</div>
+          <div style="display:flex; gap:8px;">
+            <input id="newMemoryInput" type="text" placeholder="e.g. Prefers short morning briefings" />
+            <button id="addMemoryBtn" type="button" class="btn-outline" style="white-space:nowrap;">+
