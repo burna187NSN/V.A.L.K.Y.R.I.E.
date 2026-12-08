@@ -6,6 +6,13 @@
   <meta name="theme-color" content="#090212" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>V.A.L.K.Y.R.I.E.</title>
+
+  <!-- App & Web Page Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="manifest" href="manifest.json" />
+
   <style>
     :root {
       --bg: #090212;
@@ -86,10 +93,7 @@
       transform: scale(0.6);
       pointer-events: none;
     }
-    .splash-core-wrap.active {
-      opacity: 1;
-      transform: scale(1);
-    }
+    .splash-core-wrap.active { opacity: 1; transform: scale(1); }
 
     .splash-orb {
       position: relative;
@@ -135,106 +139,35 @@
       opacity: 0.65;
     }
 
-    /* Header */
+    /* --- Header with Integrated TALK Core & Large Title --- */
     header {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      padding: 12px 14px;
+      padding: 10px 14px;
       border-bottom: 1px solid var(--neon-dim);
-      background: rgba(9, 2, 18, 0.92);
-      gap: 8px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      letter-spacing: 2.5px;
-      font-weight: 700;
-      color: var(--neon);
-      text-shadow: 0 0 12px var(--neon-dim);
-      font-size: 14px;
-      white-space: nowrap;
-    }
-
-    .sync-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--amber);
-      box-shadow: 0 0 8px var(--amber);
-      flex-shrink: 0;
-    }
-    .sync-dot.online {
-      background: var(--neon);
-      box-shadow: 0 0 10px var(--neon);
-    }
-
-    .header-btns { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
-
-    .icon-btn {
-      background: var(--panel);
-      border: 1px solid var(--neon-dim);
-      color: var(--neon);
-      padding: 6px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 13px;
-    }
-    .icon-btn:hover { background: var(--neon-soft); }
-    .icon-btn.active-glow {
-      border-color: var(--neon);
-      background: rgba(57, 255, 20, 0.18);
-      box-shadow: 0 0 10px var(--neon-dim);
-    }
-
-    /* Main Layout */
-    main {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 300px;
-      overflow: hidden;
-    }
-
-    @media (max-width: 768px) {
-      main { grid-template-columns: 1fr; }
-      .tasks-panel { display: none; }
-      .tasks-panel.mobile-open {
-        display: flex;
-        position: fixed;
-        inset: 55px 0 0 0;
-        z-index: 20;
-        background: var(--bg);
-      }
-    }
-
-    /* Chat & Core Column */
-    .chat-column {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      overflow: hidden;
-      border-right: 1px solid var(--neon-dim);
-    }
-
-    .core-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px 10px 12px;
-      border-bottom: 1px solid rgba(57, 255, 20, 0.14);
+      background: rgba(9, 2, 18, 0.94);
+      gap: 12px;
+      position: relative;
+      z-index: 10;
       overflow: visible;
     }
 
-    /* Radiating Soundwave Container */
+    .header-core-unit {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
     .core-ring-box {
       position: relative;
-      width: 98px;
-      height: 98px;
+      width: 56px;
+      height: 56px;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .core-ring-box .sound-wave {
@@ -242,7 +175,7 @@
       inset: 0;
       border-radius: 50%;
       border: 2px solid var(--neon);
-      box-shadow: 0 0 14px rgba(57, 255, 20, 0.55);
+      box-shadow: 0 0 12px rgba(57, 255, 20, 0.55);
       opacity: 0;
       pointer-events: none;
     }
@@ -261,15 +194,16 @@
     .arc-core {
       position: relative;
       z-index: 2;
-      width: 96px;
-      height: 96px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      border: 3px solid var(--neon);
-      background: radial-gradient(circle, rgba(57, 255, 20, 0.32), rgba(28, 8, 54, 0.5) 72%);
-      box-shadow: 0 0 28px var(--neon-dim), inset 0 0 22px var(--neon-dim);
+      border: 2.5px solid var(--neon);
+      background: radial-gradient(circle, rgba(57, 255, 20, 0.32), rgba(28, 8, 54, 0.55) 72%);
+      box-shadow: 0 0 20px var(--neon-dim), inset 0 0 14px var(--neon-dim);
       color: var(--neon);
-      font-weight: 700;
-      letter-spacing: 1.5px;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 1px;
       cursor: pointer;
       transition: transform 0.15s, box-shadow 0.2s, border-color 0.2s;
       display: flex;
@@ -277,48 +211,164 @@
       justify-content: center;
       user-select: none;
     }
-
-    .arc-core:active { transform: scale(0.95); }
+    .arc-core:active { transform: scale(0.94); }
 
     .arc-core.listening {
       border-color: var(--red);
       color: var(--red);
-      box-shadow: 0 0 35px rgba(255, 59, 92, 0.7), inset 0 0 20px rgba(255, 59, 92, 0.4);
+      box-shadow: 0 0 26px rgba(255, 59, 92, 0.75), inset 0 0 16px rgba(255, 59, 92, 0.4);
       animation: pulse 1s infinite;
     }
 
     .arc-core.thinking {
       border-color: var(--amber);
       color: var(--amber);
-      box-shadow: 0 0 30px rgba(255, 174, 0, 0.6);
+      box-shadow: 0 0 24px rgba(255, 174, 0, 0.65);
       animation: pulse 0.7s infinite;
     }
 
     .arc-core.speaking {
       border-color: var(--neon);
       color: #ffffff;
-      text-shadow: 0 0 10px var(--neon);
-      box-shadow: 0 0 38px rgba(57, 255, 20, 0.85), inset 0 0 28px rgba(57, 255, 20, 0.5);
+      text-shadow: 0 0 8px var(--neon);
+      box-shadow: 0 0 28px rgba(57, 255, 20, 0.85), inset 0 0 18px rgba(57, 255, 20, 0.5);
       animation: speakCore 0.65s ease-in-out infinite alternate;
     }
 
     @keyframes pulse {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
+      50% { transform: scale(1.07); }
     }
-
     @keyframes speakCore {
       0% { transform: scale(1); }
-      100% { transform: scale(1.05); }
+      100% { transform: scale(1.06); }
+    }
+
+    .brand-center {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .brand-title {
+      font-size: clamp(19px, 3.4vw, 34px);
+      font-weight: 800;
+      letter-spacing: clamp(3px, 0.8vw, 8px);
+      color: var(--neon);
+      text-shadow: 0 0 16px var(--neon-dim), 0 0 32px rgba(57, 255, 20, 0.25);
+      white-space: nowrap;
+      line-height: 1.05;
+    }
+
+    .sync-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+      flex-shrink: 0;
+    }
+    .sync-dot.online {
+      background: var(--neon);
+      box-shadow: 0 0 10px var(--neon);
     }
 
     .status-text {
-      margin-top: 10px;
-      font-size: 12px;
+      margin-top: 3px;
+      font-size: 11px;
       color: var(--muted);
       letter-spacing: 1px;
       text-transform: uppercase;
-      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .header-btns {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+      max-width: 280px;
+    }
+
+    .icon-btn {
+      background: var(--panel);
+      border: 1px solid var(--neon-dim);
+      color: var(--neon);
+      padding: 5px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .icon-btn:hover { background: var(--neon-soft); }
+    .icon-btn.active-glow {
+      border-color: var(--neon);
+      background: rgba(57, 255, 20, 0.18);
+      box-shadow: 0 0 10px var(--neon-dim);
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-wrap: wrap;
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .brand-center {
+        align-items: flex-start;
+        text-align: left;
+      }
+      .brand-row { justify-content: flex-start; }
+      .header-btns {
+        width: 100%;
+        max-width: 100%;
+        justify-content: space-between;
+        padding-top: 6px;
+        border-top: 1px solid rgba(57, 255, 20, 0.12);
+      }
+    }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      main { grid-template-columns: 1fr; }
+      .tasks-panel { display: none; }
+      .tasks-panel.mobile-open {
+        display: flex;
+        position: fixed;
+        inset: 112px 0 0 0;
+        z-index: 20;
+        background: var(--bg);
+      }
+    }
+
+    /* Chat Column */
+    .chat-column {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      border-right: 1px solid var(--neon-dim);
     }
 
     /* Messages & Markdown Formatting */
@@ -332,7 +382,7 @@
     }
 
     .msg {
-      max-width: 86%;
+      max-width: 88%;
       padding: 10px 14px;
       border-radius: 12px;
       line-height: 1.5;
@@ -390,6 +440,45 @@
       color: var(--text);
       display: block;
       white-space: pre;
+    }
+
+    /* Inline Launchpad Handoff Card */
+    .launch-card {
+      margin-top: 10px;
+      background: #090212;
+      border: 1px solid var(--neon);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .launch-card-head {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--neon);
+      letter-spacing: 1px;
+    }
+    .launch-card-prompt {
+      font-size: 12px;
+      color: var(--text);
+      background: rgba(57, 255, 20, 0.06);
+      border: 1px dashed var(--neon-dim);
+      border-radius: 6px;
+      padding: 7px;
+      font-family: monospace;
+      white-space: pre-wrap;
+    }
+    .launch-card-btn {
+      align-self: flex-start;
+      background: var(--neon);
+      color: #090212;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
     }
 
     /* Inline Generated Media */
@@ -549,7 +638,7 @@
 
     .modal {
       width: 100%;
-      max-width: 600px;
+      max-width: 620px;
       background: #140626;
       border: 1px solid var(--neon);
       box-shadow: 0 0 28px var(--neon-dim);
@@ -566,20 +655,17 @@
 
     .tab-bar {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 5px;
       border-bottom: 1px solid var(--neon-dim);
       padding-bottom: 10px;
-    }
-    @media (max-width: 520px) {
-      .tab-bar { grid-template-columns: repeat(3, 1fr); }
     }
 
     .tab-btn {
       background: #090212;
       color: var(--muted);
       border: 1px solid var(--neon-dim);
-      padding: 8px 2px;
+      padding: 8px 4px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 11px;
@@ -679,7 +765,7 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      max-height: 190px;
+      max-height: 200px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -695,7 +781,7 @@
       font-size: 13px;
     }
     .api-card small { display: block; color: var(--muted); font-size: 11px; word-break: break-all; }
-    .card-btns { display: flex; gap: 5px; flex-shrink: 0; }
+    .card-btns { display: flex; gap: 5px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
     .card-btns button {
       background: none;
       border: 1px solid var(--neon-dim);
@@ -706,6 +792,25 @@
       font-size: 11px;
     }
     .card-btns button.danger { border-color: var(--red); color: var(--red); }
+
+    .pill-ok {
+      display: inline-block;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--neon);
+      color: var(--neon);
+      margin-left: 5px;
+    }
+    .pill-off {
+      display: inline-block;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--muted);
+      color: var(--muted);
+      margin-left: 5px;
+    }
 
     .tool-chips {
       display: flex;
@@ -784,15 +889,31 @@
     <div class="splash-skip">Tap anywhere to skip</div>
   </div>
 
+  <!-- Integrated Header: TALK Core + Large Title + Toolbar -->
   <header>
-    <div class="brand">
-      <div id="syncDot" class="sync-dot" title="Local mode (add Firebase in Settings for cloud sync)"></div>
-      V.A.L.K.Y.R.I.E.
+    <div class="header-core-unit">
+      <div id="coreRingBox" class="core-ring-box">
+        <span class="sound-wave"></span>
+        <span class="sound-wave"></span>
+        <span class="sound-wave"></span>
+        <button id="arcCore" class="arc-core">TALK</button>
+      </div>
     </div>
+
+    <div class="brand-center">
+      <div class="brand-row">
+        <div id="syncDot" class="sync-dot" title="Local mode (add Firebase in Settings for cloud sync)"></div>
+        <div class="brand-title">V.A.L.K.Y.R.I.E.</div>
+      </div>
+      <div id="statusText" class="status-text">Standing by</div>
+    </div>
+
     <div class="header-btns">
       <button id="webSearchBtn" class="icon-btn active-glow" title="Live Web Search: ON">🌐</button>
       <button id="muteBtn" class="icon-btn" title="Toggle Voice">🔊</button>
       <button id="tasksToggleBtn" class="icon-btn" title="Tasks">📋</button>
+      <button id="launchpadBtn" class="icon-btn" title="Web Tools Launchpad (EveryGen, Dreamina)">🚀</button>
+      <button id="oauthBtn" class="icon-btn" title="OAuth 2.0 Accounts">🔐</button>
       <button id="modelsBtn" class="icon-btn" title="Models (Nano Banana, Lyria, Seedance)">🤖</button>
       <button id="memoryBtn" class="icon-btn" title="Memory Bank">🧠</button>
       <button id="zapBtn" class="icon-btn" title="Zapier & MCP">⚡</button>
@@ -804,16 +925,6 @@
 
   <main>
     <section class="chat-column">
-      <div class="core-wrap">
-        <div id="coreRingBox" class="core-ring-box">
-          <span class="sound-wave"></span>
-          <span class="sound-wave"></span>
-          <span class="sound-wave"></span>
-          <button id="arcCore" class="arc-core">TALK</button>
-        </div>
-        <div id="statusText" class="status-text">Standing by</div>
-      </div>
-
       <div id="messages" class="messages"></div>
 
       <form id="chatForm" class="input-bar">
@@ -835,11 +946,13 @@
 
       <div class="tab-bar">
         <button type="button" class="tab-btn active" data-tab="core">Core</button>
-        <button type="button" class="tab-btn" data-tab="models">Models</button>
-        <button type="button" class="tab-btn" data-tab="memory">Memory</button>
-        <button type="button" class="tab-btn" data-tab="zapier">Zapier</button>
+        <button type="button" class="tab-btn" data-tab="launchpad">🚀 Tools</button>
+        <button type="button" class="tab-btn" data-tab="oauth">🔐 OAuth</button>
+        <button type="button" class="tab-btn" data-tab="models">🤖 Models</button>
+        <button type="button" class="tab-btn" data-tab="memory">🧠 Memory</button>
+        <button type="button" class="tab-btn" data-tab="zapier">⚡ Zapier</button>
         <button type="button" class="tab-btn" data-tab="github">GitHub</button>
-        <button type="button" class="tab-btn" data-tab="apis">APIs</button>
+        <button type="button" class="tab-btn" data-tab="apis">🔑 APIs</button>
       </div>
 
       <!-- TAB 1: Core, Model, Web Search, Voice & Sync -->
@@ -915,7 +1028,96 @@
         </div>
       </div>
 
-      <!-- TAB 2: Universal Model Manager -->
+      <!-- TAB 2: Smart Launchpad (EveryGen, Dreamina, Custom Sites) -->
+      <div id="tab-launchpad" class="tab-pane">
+        <div class="status-badge ok" style="font-size:11px;">
+          Tell V.A.L.K.Y.R.I.E.: <strong>"Make a Dreamina video of..."</strong> or <strong>"Open EveryGen for..."</strong> — she will craft an optimized prompt, copy it to your clipboard, and open the site automatically.
+        </div>
+
+        <div id="launchpadList" class="api-list"></div>
+
+        <div class="add-api-box">
+          <div style="color:var(--neon); font-size:12px; font-weight:700; letter-spacing:1px;">+ ADD WEB TOOL TO LAUNCHPAD</div>
+          <div class="two-col">
+            <div>
+              <label>Site Name</label>
+              <input id="lpName" type="text" placeholder="e.g. Suno, PixVerse, Hailuo" />
+            </div>
+            <div>
+              <label>Purpose (optional)</label>
+              <input id="lpDesc" type="text" placeholder="e.g. AI Video / Music Generator" />
+            </div>
+          </div>
+          <div>
+            <label>Site URL</label>
+            <input id="lpUrl" type="text" placeholder="https://example.com" />
+          </div>
+          <button id="addLpBtn" type="button" class="btn-outline">+ Save to Launchpad</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: OAuth 2.0 Manager -->
+      <div id="tab-oauth" class="tab-pane">
+        <div class="add-api-box">
+          <div style="color:var(--neon); font-size:12px; font-weight:700; letter-spacing:1px;">YOUR REDIRECT URI (COPY INTO YOUR OAUTH APP)</div>
+          <div style="display:flex; gap:8px;">
+            <input id="oauthRedirectDisplay" type="text" readonly />
+            <button id="copyRedirectBtn" type="button" class="btn-outline" style="white-space:nowrap;">📋 Copy</button>
+          </div>
+        </div>
+
+        <div id="oauthStatusBadge" class="status-badge">Add an OAuth 2.0 provider below, then tap Connect to sign in.</div>
+
+        <div id="oauthList" class="api-list"></div>
+
+        <div class="add-api-box">
+          <div style="color:var(--neon); font-size:12px; font-weight:700; letter-spacing:1px;">+ ADD OAUTH 2.0 PROVIDER</div>
+          <div class="two-col">
+            <div>
+              <label>Quick Preset</label>
+              <select id="oauthPreset">
+                <option value="custom">Custom OAuth 2.0</option>
+                <option value="google">Google (Drive / Gmail / Calendar)</option>
+                <option value="microsoft">Microsoft (Entra ID / Graph)</option>
+                <option value="spotify">Spotify</option>
+                <option value="discord">Discord</option>
+              </select>
+            </div>
+            <div>
+              <label>Flow Type</label>
+              <select id="oauthFlow">
+                <option value="pkce">Authorization Code + PKCE (Recommended)</option>
+                <option value="token">Implicit Token (#access_token)</option>
+              </select>
+            </div>
+          </div>
+          <div class="two-col">
+            <div>
+              <label>Provider Name</label>
+              <input id="oaName" type="text" placeholder="e.g. Microsoft, Google, Spotify" />
+            </div>
+            <div>
+              <label>Client ID</label>
+              <input id="oaClientId" type="text" placeholder="Paste OAuth Client ID" />
+            </div>
+          </div>
+          <div>
+            <label>Authorization URL</label>
+            <input id="oaAuthUrl" type="text" placeholder="https://.../authorize" />
+          </div>
+          <div>
+            <label>Token URL (for PKCE flow)</label>
+            <input id="oaTokenUrl" type="text" placeholder="https://.../token" />
+          </div>
+          <div>
+            <label>Scopes (space-separated)</label>
+            <input id="oaScopes" type="text" placeholder="openid profile email" />
+          </div>
+          <button id="addOauthBtn" type="button" class="btn-outline">+ Save OAuth Provider</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: Universal Model Manager -->
       <div id="tab-models" class="tab-pane">
         <div class="status-badge ok" style="font-size:11px;">
           Ask V.A.L.K.Y.R.I.E. to <strong>"Generate an image of..."</strong> (Nano Banana), <strong>"Make a song about..."</strong> (Lyria 3.5), or <strong>"Create a video of..."</strong> (Seedance).
@@ -982,7 +1184,7 @@
         </div>
       </div>
 
-      <!-- TAB 3: Auto-Learning Memory Bank -->
+      <!-- TAB 5: Auto-Learning Memory Bank -->
       <div id="tab-memory" class="tab-pane">
         <div class="toggle-row">
           <span><strong>Auto-Learn</strong> from every conversation</span>
@@ -1013,7 +1215,7 @@
         </div>
       </div>
 
-      <!-- TAB 4: Zapier MCP + Webhooks -->
+      <!-- TAB 6: Zapier MCP + Webhooks -->
       <div id="tab-zapier" class="tab-pane">
         <div class="add-api-box">
           <div style="color:var(--neon); font-size:12px; font-weight:700; letter-spacing:1px;">⚡ ZAPIER MCP (GOOGLE DRIVE, GMAIL, CALENDAR & APPS)</div>
@@ -1063,7 +1265,7 @@
         </div>
       </div>
 
-      <!-- TAB 5: GitHub Connect -->
+      <!-- TAB 7: GitHub Connect -->
       <div id="tab-github" class="tab-pane">
         <div id="ghStatusBadge" class="status-badge">Not connected to GitHub</div>
 
@@ -1087,7 +1289,7 @@
         </div>
       </div>
 
-      <!-- TAB 6: Custom API Keys Vault -->
+      <!-- TAB 8: Custom API Keys Vault -->
       <div id="tab-apis" class="tab-pane">
         <div id="apiList" class="api-list"></div>
 
@@ -1182,6 +1384,9 @@
     const zapListEl = document.getElementById("zapList");
     const memoryListEl = document.getElementById("memoryList");
     const customModelListEl = document.getElementById("customModelList");
+    const launchpadListEl = document.getElementById("launchpadList");
+    const oauthListEl = document.getElementById("oauthList");
+    const oauthStatusBadge = document.getElementById("oauthStatusBadge");
     const memoryStatusBadge = document.getElementById("memoryStatusBadge");
     const autoLearnToggle = document.getElementById("autoLearnToggle");
     const ghStatusBadge = document.getElementById("ghStatusBadge");
@@ -1196,6 +1401,12 @@
       localStorage.setItem("valkyrie_model", "gemini-3.5-flash-lite");
     }
 
+    // Default Smart Launchpad Sites
+    const DEFAULT_LAUNCHPAD = [
+      { id: "lp_everygen", name: "EveryGen", url: "https://everygen.ai", desc: "AI Media & Video Generator" },
+      { id: "lp_dreamina", name: "Dreamina", url: "https://dreamina.capcut.com", desc: "CapCut AI Video & Image Studio" }
+    ];
+
     // State
     let db = null;
     let unsubMsgs = null;
@@ -1209,6 +1420,7 @@
     let isBusy = false;
     let mcpSessionId = null;
     const sessionMedia = new Map();
+    const sessionLaunches = new Map();
 
     // Config Getters
     const getGeminiKey = () => localStorage.getItem("valkyrie_gemini_key") || "";
@@ -1232,6 +1444,7 @@
     const getMcpProxy = () => localStorage.getItem("valkyrie_mcp_proxy") || "";
     const isAutoLearnOn = () => localStorage.getItem("valkyrie_auto_learn") !== "false";
     const isWebSearchOn = () => localStorage.getItem("valkyrie_web_search") !== "false";
+    const getRedirectUri = () => window.location.origin + window.location.pathname;
 
     function updateWebSearchUI() {
       const on = isWebSearchOn();
@@ -1243,25 +1456,29 @@
         : "Speak or type to V.A.L.K.Y.R.I.E...";
     }
 
-    function getCustomApis() {
-      try { return JSON.parse(localStorage.getItem("valkyrie_custom_apis") || "[]"); } catch { return []; }
-    }
+    function getCustomApis() { try { return JSON.parse(localStorage.getItem("valkyrie_custom_apis") || "[]"); } catch { return []; } }
     function setCustomApis(list) { localStorage.setItem("valkyrie_custom_apis", JSON.stringify(list)); renderApiList(); }
 
-    function getZaps() {
-      try { return JSON.parse(localStorage.getItem("valkyrie_zaps") || "[]"); } catch { return []; }
-    }
+    function getZaps() { try { return JSON.parse(localStorage.getItem("valkyrie_zaps") || "[]"); } catch { return []; } }
     function setZaps(list) { localStorage.setItem("valkyrie_zaps", JSON.stringify(list)); renderZapList(); }
 
-    function getCustomModels() {
-      try { return JSON.parse(localStorage.getItem("valkyrie_custom_models") || "[]"); } catch { return []; }
-    }
+    function getCustomModels() { try { return JSON.parse(localStorage.getItem("valkyrie_custom_models") || "[]"); } catch { return []; } }
     function setCustomModels(list) { localStorage.setItem("valkyrie_custom_models", JSON.stringify(list)); renderCustomModels(); }
 
-    function getMcpTools() {
-      try { return JSON.parse(localStorage.getItem("valkyrie_mcp_tools") || "[]"); } catch { return []; }
-    }
+    function getMcpTools() { try { return JSON.parse(localStorage.getItem("valkyrie_mcp_tools") || "[]"); } catch { return []; } }
     function setMcpTools(list) { localStorage.setItem("valkyrie_mcp_tools", JSON.stringify(list)); renderMcpTools(); }
+
+    function getLaunchpad() {
+      try {
+        const raw = localStorage.getItem("valkyrie_launchpad");
+        if (!raw) { localStorage.setItem("valkyrie_launchpad", JSON.stringify(DEFAULT_LAUNCHPAD)); return [...DEFAULT_LAUNCHPAD]; }
+        return JSON.parse(raw);
+      } catch { return [...DEFAULT_LAUNCHPAD]; }
+    }
+    function setLaunchpad(list) { localStorage.setItem("valkyrie_launchpad", JSON.stringify(list)); renderLaunchpad(); }
+
+    function getOAuthProviders() { try { return JSON.parse(localStorage.getItem("valkyrie_oauth_providers") || "[]"); } catch { return []; } }
+    function setOAuthProviders(list) { localStorage.setItem("valkyrie_oauth_providers", JSON.stringify(list)); renderOAuthList(); }
 
     // --- UI & Markdown Helpers ---
     function setStatus(text, mode = "") {
@@ -1314,7 +1531,7 @@
 
     function stripActionTags(text) {
       return String(text || "")
-        .replace(/\[(REMEMBER|FORGET|ADD_TASK|OPEN_VAULT|ZAPIER_MCP|ZAPIER_HOOK|ZAPIER_FREE_POST|GH_LIST_REPOS|GH_CREATE_ISSUE|GH_SAVE_FILE|CALL_API|GEN_IMAGE|GEN_MUSIC|GEN_VIDEO)[\s\S]*?\]/gi, "")
+        .replace(/\[(REMEMBER|FORGET|ADD_TASK|OPEN_VAULT|ZAPIER_MCP|ZAPIER_HOOK|ZAPIER_FREE_POST|GH_LIST_REPOS|GH_CREATE_ISSUE|GH_SAVE_FILE|CALL_API|OAUTH_CALL|LAUNCH_SITE|GEN_IMAGE|GEN_MUSIC|GEN_VIDEO)[\s\S]*?\]/gi, "")
         .trim();
     }
 
@@ -1327,6 +1544,29 @@
         return "";
       }).join("");
     }
+
+    function renderLaunchesHtml(launchList) {
+      if (!Array.isArray(launchList) || !launchList.length) return "";
+      return launchList.map((l, idx) => `
+        <div class="launch-card">
+          <div class="launch-card-head">🚀 ${escapeHtml(l.name)} — Prompt Ready (Copied to Clipboard)</div>
+          <div class="launch-card-prompt">${escapeHtml(l.prompt)}</div>
+          <button type="button" class="launch-card-btn" data-launch-url="${escapeHtml(l.url)}" data-launch-prompt="${escapeHtml(l.prompt)}">📋 Copy & Open ${escapeHtml(l.name)}</button>
+        </div>
+      `).join("");
+    }
+
+    messagesEl.addEventListener("click", async (e) => {
+      const btn = e.target.closest(".launch-card-btn");
+      if (!btn) return;
+      const url = btn.dataset.launchUrl;
+      const promptText = btn.dataset.launchPrompt;
+      try { await navigator.clipboard.writeText(promptText); } catch {}
+      const prev = btn.textContent;
+      btn.textContent = "✅ Copied! Opening...";
+      window.open(url, "_blank", "noopener,noreferrer");
+      setTimeout(() => btn.textContent = prev, 1800);
+    });
 
     function renderMessages() {
       messagesEl.innerHTML = "";
@@ -1345,8 +1585,9 @@
         }
 
         const mediaHtml = renderMediaHtml(sessionMedia.get(m.ts) || m.media || []);
+        const launchHtml = renderLaunchesHtml(sessionLaunches.get(m.ts) || m.launches || []);
         const bodyHtml = isUser ? escapeHtml(m.text) : `<div class="msg-body">${formatMarkdown(m.text)}</div>`;
-        div.innerHTML = `<div class="msg-label">${isUser ? "You" : "V.A.L.K.Y.R.I.E."}</div>${bodyHtml}${mediaHtml}${sourcesHtml}`;
+        div.innerHTML = `<div class="msg-label">${isUser ? "You" : "V.A.L.K.Y.R.I.E."}</div>${bodyHtml}${launchHtml}${mediaHtml}${sourcesHtml}`;
         messagesEl.appendChild(div);
       });
       messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -1390,6 +1631,268 @@
       });
     }
 
+    // --- Smart Launchpad Functions ---
+    function renderLaunchpad() {
+      const list = getLaunchpad();
+      if (!list.length) {
+        launchpadListEl.innerHTML = `<div class="status-badge">No sites in Launchpad yet.</div>`;
+        return;
+      }
+      launchpadListEl.innerHTML = "";
+      list.forEach(site => {
+        const card = document.createElement("div");
+        card.className = "api-card";
+        card.innerHTML = `
+          <div>
+            <strong>🚀 ${escapeHtml(site.name)}</strong>
+            <small>${escapeHtml(site.desc || site.url)}</small>
+          </div>
+          <div class="card-btns">
+            <button type="button" data-open-lp="${escapeHtml(site.url)}">Open</button>
+            <button type="button" class="danger" data-del-lp="${site.id}">✕</button>
+          </div>`;
+        launchpadListEl.appendChild(card);
+      });
+    }
+
+    launchpadListEl.addEventListener("click", (e) => {
+      const url = e.target.dataset.openLp;
+      const delId = e.target.dataset.delLp;
+      if (url) window.open(url, "_blank", "noopener,noreferrer");
+      if (delId) setLaunchpad(getLaunchpad().filter(s => s.id !== delId));
+    });
+
+    document.getElementById("addLpBtn").addEventListener("click", () => {
+      const name = document.getElementById("lpName").value.trim();
+      const desc = document.getElementById("lpDesc").value.trim();
+      let url = document.getElementById("lpUrl").value.trim();
+      if (!name || !url) { alert("Enter a Site Name and URL."); return; }
+      if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+      const list = getLaunchpad();
+      list.push({ id: "lp_" + Date.now(), name, url, desc });
+      setLaunchpad(list);
+      document.getElementById("lpName").value = "";
+      document.getElementById("lpDesc").value = "";
+      document.getElementById("lpUrl").value = "";
+    });
+
+    async function handleLaunchSite(siteName, promptText) {
+      const list = getLaunchpad();
+      const site = list.find(s => s.name.toLowerCase() === siteName.toLowerCase())
+                || list.find(s => s.name.toLowerCase().includes(siteName.toLowerCase()) || siteName.toLowerCase().includes(s.name.toLowerCase()));
+      if (!site) throw new Error(`Site "${siteName}" not found in Launchpad. Open 🚀 Tools tab to add it.`);
+      try { await navigator.clipboard.writeText(promptText); } catch {}
+      window.open(site.url, "_blank", "noopener,noreferrer");
+      return { name: site.name, url: site.url, prompt: promptText };
+    }
+
+    // --- OAuth 2.0 Manager (PKCE + Implicit Token) ---
+    const OAUTH_PRESETS = {
+      google: {
+        name: "Google",
+        flow: "token",
+        authUrl: "https://accounts.google.com/o/oauth2/v2/auth",
+        tokenUrl: "https://oauth2.googleapis.com/token",
+        scopes: "openid email profile https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/calendar.readonly"
+      },
+      microsoft: {
+        name: "Microsoft",
+        flow: "pkce",
+        authUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+        tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+        scopes: "openid profile email User.Read"
+      },
+      spotify: {
+        name: "Spotify",
+        flow: "pkce",
+        authUrl: "https://accounts.spotify.com/authorize",
+        tokenUrl: "https://accounts.spotify.com/api/token",
+        scopes: "user-read-email user-read-currently-playing"
+      },
+      discord: {
+        name: "Discord",
+        flow: "token",
+        authUrl: "https://discord.com/api/oauth2/authorize",
+        tokenUrl: "https://discord.com/api/oauth2/token",
+        scopes: "identify email"
+      }
+    };
+
+    document.getElementById("oauthPreset").addEventListener("change", (e) => {
+      const p = OAUTH_PRESETS[e.target.value];
+      if (!p) return;
+      document.getElementById("oaName").value = p.name;
+      document.getElementById("oauthFlow").value = p.flow;
+      document.getElementById("oaAuthUrl").value = p.authUrl;
+      document.getElementById("oaTokenUrl").value = p.tokenUrl;
+      document.getElementById("oaScopes").value = p.scopes;
+    });
+
+    document.getElementById("copyRedirectBtn").addEventListener("click", async () => {
+      const uri = getRedirectUri();
+      try { await navigator.clipboard.writeText(uri); } catch {}
+      oauthStatusBadge.textContent = "Copied Redirect URI: " + uri;
+      oauthStatusBadge.className = "status-badge ok";
+    });
+
+    function base64UrlEncode(buf) {
+      return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    async function generatePkce() {
+      const bytes = new Uint8Array(32);
+      crypto.getRandomValues(bytes);
+      const verifier = base64UrlEncode(bytes);
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+      return { verifier, challenge: base64UrlEncode(digest) };
+    }
+
+    async function startOAuthFlow(providerId) {
+      const p = getOAuthProviders().find(x => x.id === providerId);
+      if (!p) return;
+      const state = "oa_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const params = new URLSearchParams({
+        client_id: p.clientId,
+        redirect_uri: getRedirectUri(),
+        scope: p.scopes || "",
+        state
+      });
+
+      if (p.flow === "token") {
+        params.set("response_type", "token");
+        localStorage.setItem("valkyrie_oauth_pending", JSON.stringify({ state, providerId: p.id, flow: "token" }));
+      } else {
+        const { verifier, challenge } = await generatePkce();
+        params.set("response_type", "code");
+        params.set("code_challenge", challenge);
+        params.set("code_challenge_method", "S256");
+        localStorage.setItem("valkyrie_oauth_pending", JSON.stringify({ state, providerId: p.id, flow: "pkce", verifier }));
+      }
+      window.location.href = `${p.authUrl}?${params.toString()}`;
+    }
+
+    async function processOAuthCallback() {
+      const search = new URLSearchParams(window.location.search);
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const code = search.get("code");
+      const accessToken = hash.get("access_token");
+      const state = search.get("state") || hash.get("state");
+      if (!code && !accessToken) return;
+
+      const rawPending = localStorage.getItem("valkyrie_oauth_pending");
+      if (!rawPending) return;
+      const pending = JSON.parse(rawPending);
+      if (state && pending.state !== state) return;
+      localStorage.removeItem("valkyrie_oauth_pending");
+      history.replaceState({}, document.title, getRedirectUri());
+
+      const list = getOAuthProviders();
+      const p = list.find(x => x.id === pending.providerId);
+      if (!p) return;
+
+      if (accessToken) {
+        const expiresIn = parseInt(hash.get("expires_in") || "3600", 10);
+        p.accessToken = accessToken;
+        p.expiresAt = Date.now() + expiresIn * 1000;
+        setOAuthProviders(list);
+        setStatus(`🔐 Connected to ${p.name}`);
+        return;
+      }
+
+      if (code && p.tokenUrl) {
+        try {
+          const res = await fetch(p.tokenUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({
+              grant_type: "authorization_code",
+              client_id: p.clientId,
+              code,
+              redirect_uri: getRedirectUri(),
+              code_verifier: pending.verifier || ""
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.access_token) throw new Error(data.error_description || data.error || "Token exchange failed");
+          p.accessToken = data.access_token;
+          p.expiresAt = Date.now() + (parseInt(data.expires_in || "3600", 10) * 1000);
+          setOAuthProviders(list);
+          setStatus(`🔐 Connected to ${p.name}`);
+        } catch (err) {
+          console.error("OAuth PKCE exchange error:", err);
+          setStatus("OAuth error: " + err.message);
+        }
+      }
+    }
+
+    function renderOAuthList() {
+      const list = getOAuthProviders();
+      if (!list.length) {
+        oauthListEl.innerHTML = `<div class="status-badge">No OAuth 2.0 providers configured yet.</div>`;
+        return;
+      }
+      oauthListEl.innerHTML = "";
+      list.forEach(p => {
+        const connected = p.accessToken && (!p.expiresAt || Date.now() < p.expiresAt);
+        const pill = connected ? `<span class="pill-ok">CONNECTED</span>` : `<span class="pill-off">${p.accessToken ? "EXPIRED" : "DISCONNECTED"}</span>`;
+        const card = document.createElement("div");
+        card.className = "api-card";
+        card.innerHTML = `
+          <div>
+            <strong>🔐 ${escapeHtml(p.name)}</strong>${pill}
+            <small>${escapeHtml(p.flow.toUpperCase())} • ${escapeHtml(p.scopes || "default scope")}</small>
+          </div>
+          <div class="card-btns">
+            <button type="button" data-oa-connect="${p.id}">${connected ? "Reconnect" : "Connect"}</button>
+            ${p.accessToken ? `<button type="button" data-oa-disconnect="${p.id}">Disconnect</button>` : ""}
+            <button type="button" class="danger" data-oa-del="${p.id}">✕</button>
+          </div>`;
+        oauthListEl.appendChild(card);
+      });
+    }
+
+    oauthListEl.addEventListener("click", (e) => {
+      const connectId = e.target.dataset.oaConnect;
+      const disId = e.target.dataset.oaDisconnect;
+      const delId = e.target.dataset.oaDel;
+      if (connectId) startOAuthFlow(connectId);
+      if (disId) {
+        const list = getOAuthProviders();
+        const p = list.find(x => x.id === disId);
+        if (p) { delete p.accessToken; delete p.expiresAt; setOAuthProviders(list); }
+      }
+      if (delId) setOAuthProviders(getOAuthProviders().filter(x => x.id !== delId));
+    });
+
+    document.getElementById("addOauthBtn").addEventListener("click", () => {
+      const name = document.getElementById("oaName").value.trim();
+      const clientId = document.getElementById("oaClientId").value.trim();
+      const authUrl = document.getElementById("oaAuthUrl").value.trim();
+      const tokenUrl = document.getElementById("oaTokenUrl").value.trim();
+      const scopes = document.getElementById("oaScopes").value.trim();
+      const flow = document.getElementById("oauthFlow").value;
+      if (!name || !clientId || !authUrl) { alert("Enter Provider Name, Client ID, and Authorization URL."); return; }
+      const list = getOAuthProviders();
+      list.push({ id: "oa_" + Date.now(), name, clientId, authUrl, tokenUrl, scopes, flow });
+      setOAuthProviders(list);
+      document.getElementById("oaName").value = "";
+      document.getElementById("oaClientId").value = "";
+    });
+
+    async function handleOAuthApiCall(providerName, method, url) {
+      const p = getOAuthProviders().find(x => x.name.toLowerCase() === providerName.toLowerCase());
+      if (!p || !p.accessToken) throw new Error(`OAuth provider "${providerName}" is not connected. Open 🔐 OAuth tab to sign in.`);
+      if (p.expiresAt && Date.now() >= p.expiresAt) throw new Error(`OAuth token for "${p.name}" expired. Reconnect in 🔐 OAuth tab.`);
+      const res = await fetch(url, {
+        method: (method || "GET").toUpperCase(),
+        headers: { "Authorization": `Bearer ${p.accessToken}`, "Accept": "application/json" }
+      });
+      const text = await res.text();
+      if (!res.ok) throw new Error(`${p.name} HTTP ${res.status}: ${text.slice(0, 140)}`);
+      return `[🔐 ${p.name}]: ${text.slice(0, 600)}`;
+    }
+
+    // --- Zapier MCP Client ---
     function renderMcpTools() {
       const tools = getMcpTools();
       if (!tools.length) {
@@ -1407,7 +1910,6 @@
         .join("");
     }
 
-    // --- Zapier MCP Client (Streamable HTTP / JSON-RPC 2.0) ---
     async function mcpRpc(method, params = {}, urlOverride = null, proxyOverride = null) {
       const rawUrl = (urlOverride !== null ? urlOverride : getMcpUrl()).trim();
       const proxy = (proxyOverride !== null ? proxyOverride : getMcpProxy()).trim();
@@ -1417,10 +1919,7 @@
         ? (proxy.endsWith("=") ? proxy + encodeURIComponent(rawUrl) : proxy + rawUrl)
         : rawUrl;
 
-      const headers = {
-        "Content-Type": "application/json",
-        "Accept": "application/json, text/event-stream"
-      };
+      const headers = { "Content-Type": "application/json", "Accept": "application/json, text/event-stream" };
       if (mcpSessionId) headers["Mcp-Session-Id"] = mcpSessionId;
 
       const res = await fetch(targetUrl, {
@@ -1432,21 +1931,15 @@
       const sid = res.headers.get("mcp-session-id") || res.headers.get("Mcp-Session-Id");
       if (sid) mcpSessionId = sid;
 
-      if (!res.ok) {
-        const errTxt = await res.text().catch(() => "");
-        throw new Error(`MCP HTTP ${res.status}: ${errTxt.slice(0, 140)}`);
-      }
+      if (!res.ok) throw new Error(`MCP HTTP ${res.status}: ${(await res.text().catch(() => "")).slice(0, 140)}`);
 
-      const contentType = res.headers.get("content-type") || "";
-      if (contentType.includes("text/event-stream")) {
+      if ((res.headers.get("content-type") || "").includes("text/event-stream")) {
         const text = await res.text();
         let lastJson = null;
         for (const line of text.split("\n")) {
           if (line.startsWith("data:")) {
             const payload = line.slice(5).trim();
-            if (payload && payload !== "[DONE]") {
-              try { lastJson = JSON.parse(payload); } catch {}
-            }
+            if (payload && payload !== "[DONE]") { try { lastJson = JSON.parse(payload); } catch {} }
           }
         }
         if (!lastJson) throw new Error("Empty SSE response from MCP server.");
@@ -1467,15 +1960,14 @@
           capabilities: {},
           clientInfo: { name: "VALKYRIE", version: "1.0.0" }
         }, urlOverride, proxyOverride);
-      } catch { /* Some stateless MCP servers skip initialize */ }
+      } catch {}
     }
 
     async function syncMcpTools(urlOverride = null, proxyOverride = null) {
       mcpSessionId = null;
       await ensureMcpInit(urlOverride, proxyOverride);
       const result = await mcpRpc("tools/list", {}, urlOverride, proxyOverride);
-      const rawTools = result?.tools || [];
-      const compact = rawTools.map(t => ({
+      const compact = (result?.tools || []).map(t => ({
         name: t.name,
         description: (t.description || "").slice(0, 140),
         params: Object.keys(t.inputSchema?.properties || {})
@@ -1492,8 +1984,7 @@
       }
       await ensureMcpInit();
       const result = await mcpRpc("tools/call", { name: toolName, arguments: args });
-      const parts = result?.content || [];
-      const textOut = parts.map(p => p.text || JSON.stringify(p)).join("\n").trim();
+      const textOut = (result?.content || []).map(p => p.text || JSON.stringify(p)).join("\n").trim();
       return `⚡ [Zapier MCP: ${toolName}]\n${textOut || "Action completed."}`;
     }
 
@@ -1507,25 +1998,17 @@
       mcpStatusBadge.className = "status-badge";
       try {
         const tools = await syncMcpTools(url, proxy);
-        if (!tools.length) {
-          mcpStatusBadge.textContent = "Connected, but 0 tools enabled. Add actions at mcp.zapier.com first.";
-        }
+        if (!tools.length) mcpStatusBadge.textContent = "Connected, but 0 tools enabled. Add actions at mcp.zapier.com first.";
       } catch (err) {
         mcpStatusBadge.textContent = `MCP Sync failed: ${err.message} (If this says Failed to fetch, add a CORS Proxy URL.)`;
       }
     });
 
-    document.getElementById("clearMcpToolsBtn").addEventListener("click", () => {
-      setMcpTools([]);
-      mcpSessionId = null;
-    });
+    document.getElementById("clearMcpToolsBtn").addEventListener("click", () => { setMcpTools([]); mcpSessionId = null; });
 
     function renderCustomModels() {
       const list = getCustomModels();
-      if (!list.length) {
-        customModelListEl.innerHTML = `<div class="status-badge">No custom models added yet.</div>`;
-        return;
-      }
+      if (!list.length) { customModelListEl.innerHTML = `<div class="status-badge">No custom models added yet.</div>`; return; }
       customModelListEl.innerHTML = "";
       list.forEach(cm => {
         const card = document.createElement("div");
@@ -1547,10 +2030,8 @@
       if (useId) {
         const cm = getCustomModels().find(m => m.id === useId);
         if (!cm) return;
-        if (cm.type === "chat") {
-          customModelIdInput.value = cm.modelId;
-          alert(`Selected "${cm.name}" (${cm.modelId}) as your Chat Model override. Click Save & Connect.`);
-        } else if (cm.type === "image") document.getElementById("imageModelInput").value = cm.modelId;
+        if (cm.type === "chat") { customModelIdInput.value = cm.modelId; alert(`Selected "${cm.name}" (${cm.modelId}) as Chat Model override. Click Save & Connect.`); }
+        else if (cm.type === "image") document.getElementById("imageModelInput").value = cm.modelId;
         else if (cm.type === "music") document.getElementById("musicModelInput").value = cm.modelId;
         else if (cm.type === "video") {
           document.getElementById("videoEndpointInput").value = cm.endpoint;
@@ -1606,50 +2087,36 @@
       });
     }
 
-    // --- Media Generators (Nano Banana, Lyria 3.5, Seedance) ---
+    // --- Media Generators ---
     async function generateImageNanoBanana(prompt) {
-      const key = getGeminiKey();
-      const model = getImageModel();
-      setStatus("🎨 Generating image...", "thinking");
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(getImageModel())}:generateContent?key=${encodeURIComponent(getGeminiKey())}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ role: "user", parts: [{ text: prompt }] }],
-            generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
-          })
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseModalities: ["IMAGE", "TEXT"] } })
         }
       );
       const data = await res.json();
       if (!res.ok) throw new Error(data.error?.message || `Image API HTTP ${res.status}`);
-      const parts = data.candidates?.[0]?.content?.parts || [];
-      const imgPart = parts.find(p => p.inlineData?.data);
-      if (!imgPart) throw new Error("No image returned by " + model);
+      const imgPart = (data.candidates?.[0]?.content?.parts || []).find(p => p.inlineData?.data);
+      if (!imgPart) throw new Error("No image returned by " + getImageModel());
       return { type: "image", src: `data:${imgPart.inlineData.mimeType || "image/png"};base64,${imgPart.inlineData.data}` };
     }
 
     async function generateMusicLyria(prompt) {
-      const key = getGeminiKey();
-      const model = getMusicModel();
-      setStatus("🎵 Composing track...", "thinking");
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(getMusicModel())}:generateContent?key=${encodeURIComponent(getGeminiKey())}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ role: "user", parts: [{ text: prompt }] }],
-            generationConfig: { responseModalities: ["AUDIO"] }
-          })
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { responseModalities: ["AUDIO"] } })
         }
       );
       const data = await res.json();
       if (!res.ok) throw new Error(data.error?.message || `Music API HTTP ${res.status}`);
-      const parts = data.candidates?.[0]?.content?.parts || [];
-      const audPart = parts.find(p => p.inlineData?.data);
-      if (!audPart) throw new Error("No audio returned by " + model);
+      const audPart = (data.candidates?.[0]?.content?.parts || []).find(p => p.inlineData?.data);
+      if (!audPart) throw new Error("No audio returned by " + getMusicModel());
       return { type: "audio", src: `data:${audPart.inlineData.mimeType || "audio/mpeg"};base64,${audPart.inlineData.data}` };
     }
 
@@ -1659,30 +2126,19 @@
       if (!endpoint || !key) throw new Error("Video model not configured. Open 🤖 Models tab to add your Seedance endpoint and API key.");
       setStatus("🎬 Submitting video job...", "thinking");
       const authVal = endpoint.includes("fal.run") ? `Key ${key}` : `Bearer ${key}`;
-
-      const submitRes = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Authorization": authVal, "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt })
-      });
+      const submitRes = await fetch(endpoint, { method: "POST", headers: { "Authorization": authVal, "Content-Type": "application/json" }, body: JSON.stringify({ prompt }) });
       const job = await submitRes.json().catch(() => ({}));
       if (!submitRes.ok) throw new Error(job.detail || job.message || `Video HTTP ${submitRes.status}`);
-
       const directUrl = job.video?.url || job.output?.video_url || job.url;
       if (directUrl) return { type: "video", src: directUrl };
-
       const statusUrl = job.status_url || job.response_url;
       if (!statusUrl) throw new Error("Video job submitted, but no status URL returned.");
-
       for (let i = 0; i < 45; i++) {
         setStatus(`🎬 Rendering video (${i * 4}s)...`, "thinking");
         await new Promise(r => setTimeout(r, 4000));
-        const pollRes = await fetch(statusUrl, { headers: { "Authorization": authVal } });
-        const poll = await pollRes.json().catch(() => ({}));
+        const poll = await (await fetch(statusUrl, { headers: { "Authorization": authVal } })).json().catch(() => ({}));
         if (poll.status === "COMPLETED" || poll.video?.url) {
-          const finalData = poll.response_url
-            ? await (await fetch(poll.response_url, { headers: { "Authorization": authVal } })).json()
-            : poll;
+          const finalData = poll.response_url ? await (await fetch(poll.response_url, { headers: { "Authorization": authVal } })).json() : poll;
           const vUrl = finalData.video?.url || finalData.output?.video_url || finalData.url;
           if (vUrl) return { type: "video", src: vUrl };
         }
@@ -1702,10 +2158,11 @@
       syncDot.title = "Local mode (" + reason + ")";
     }
 
-    async function saveMessage(role, text, sources = [], media = []) {
+    async function saveMessage(role, text, sources = [], media = [], launches = []) {
       const ts = Date.now();
       if (media.length) sessionMedia.set(ts, media);
-      const entry = { role, text, ts, ...(sources.length ? { sources } : {}) };
+      if (launches.length) sessionLaunches.set(ts, launches);
+      const entry = { role, text, ts, ...(sources.length ? { sources } : {}), ...(launches.length ? { launches } : {}) };
       if (db) {
         try { await addDoc(collection(db, "rooms", getRoomId(), "messages"), entry); return; }
         catch (err) { fallbackToLocal("Firestore write blocked: " + err.message); }
@@ -1768,7 +2225,6 @@
       return matches.length;
     }
 
-    // Memory Tab UI Events
     memoryListEl.addEventListener("click", async (e) => {
       const editId = e.target.dataset.editMem;
       const delId = e.target.dataset.delMem;
@@ -1816,7 +2272,6 @@
       const raw = box.value.trim();
       if (!key) { alert("Add your Gemini API key in the Core tab first."); return; }
       if (!raw) { alert("Paste text or load a file first."); return; }
-
       memoryStatusBadge.textContent = "✨ Distilling notes into clean memory facts...";
       memoryStatusBadge.className = "status-badge";
       try {
@@ -1826,50 +2281,33 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              contents: [{
-                role: "user",
-                parts: [{ text: "Extract the key personal facts, preferences, projects, relationships, tools, and goals from the text below. Return ONLY a plain list of concise single-line facts (one fact per line, no numbering, no intro, no markdown).\n\nTEXT:\n" + raw.slice(0, 15000) }]
-              }]
+              contents: [{ role: "user", parts: [{ text: "Extract the key personal facts, preferences, projects, relationships, tools, and goals from the text below. Return ONLY a plain list of concise single-line facts (one fact per line, no numbering, no intro, no markdown).\n\nTEXT:\n" + raw.slice(0, 15000) }] }]
             })
           }
         );
         const data = await res.json();
         if (!res.ok) throw new Error(data.error?.message || "API error");
-        const out = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        const lines = out.split(/\r?\n/).map(l => l.replace(/^[-•*\d.)\s]+/, "").trim()).filter(l => l.length > 2);
+        const lines = (data.candidates?.[0]?.content?.parts?.[0]?.text || "").split(/\r?\n/).map(l => l.replace(/^[-•*\d.)\s]+/, "").trim()).filter(l => l.length > 2);
         let added = 0;
         for (const line of lines) if (await saveMemory(line)) added++;
         box.value = "";
         memoryStatusBadge.textContent = `✨ AI distilled and saved ${added} new fact${added === 1 ? "" : "s"}.`;
         memoryStatusBadge.className = "status-badge ok";
-      } catch (err) {
-        memoryStatusBadge.textContent = `Distill failed: ${err.message}`;
-      }
+      } catch (err) { memoryStatusBadge.textContent = `Distill failed: ${err.message}`; }
     });
 
     document.getElementById("exportMemoryBtn").addEventListener("click", () => {
-      const content = memories.map(m => "- " + m.text).join("\n");
-      const url = URL.createObjectURL(new Blob([content || "No memories saved."], { type: "text/plain" }));
-      const a = document.createElement("a");
-      a.href = url; a.download = "valkyrie-memory-bank.txt"; a.click();
-      URL.revokeObjectURL(url);
+      const url = URL.createObjectURL(new Blob([memories.map(m => "- " + m.text).join("\n") || "No memories saved."], { type: "text/plain" }));
+      const a = document.createElement("a"); a.href = url; a.download = "valkyrie-memory-bank.txt"; a.click(); URL.revokeObjectURL(url);
     });
 
-    // --- Zapier Webhooks & Bridge ---
+    // --- Zapier Webhooks & GitHub ---
     async function fireZapierWebhook(zapName, payloadText, extraTag = "") {
       const zaps = getZaps();
-      let zap = zaps.find(z => z.name.toLowerCase() === zapName.toLowerCase())
-             || zaps.find(z => z.name.toLowerCase().includes(zapName.toLowerCase()));
+      let zap = zaps.find(z => z.name.toLowerCase() === zapName.toLowerCase()) || zaps.find(z => z.name.toLowerCase().includes(zapName.toLowerCase()));
       if (!zap && zaps.length === 1) zap = zaps[0];
-      if (!zap) throw new Error(`No Zap named "${zapName}" found. Open the Zapier tab (⚡) to add it.`);
-
-      const params = new URLSearchParams();
-      params.append("message", payloadText);
-      params.append("zap_name", zap.name);
-      params.append("tag", extraTag || zap.name);
-      params.append("source", "V.A.L.K.Y.R.I.E.");
-      params.append("timestamp", new Date().toISOString());
-
+      if (!zap) throw new Error(`No Zap named "${zapName}" found. Open ⚡ Zapier tab to add it.`);
+      const params = new URLSearchParams({ message: payloadText, zap_name: zap.name, tag: extraTag || zap.name, source: "V.A.L.K.Y.R.I.E.", timestamp: new Date().toISOString() });
       const res = await fetch(zap.url, { method: "POST", body: params });
       if (!res.ok) throw new Error(`Zapier HTTP ${res.status}`);
       return `⚡ Triggered Zap "${zap.name}" successfully.`;
@@ -1879,10 +2317,7 @@
       const repo = getZapBridgeRepo() || getGhRepo();
       if (!getGhToken()) throw new Error("Connect GitHub first to use the Free Zapier Bridge.");
       if (!repo || !repo.includes("/")) throw new Error("Set a Free Zapier Bridge Repo (username/repo) in the Zapier tab.");
-      const issue = await githubRequest(`/repos/${repo}/issues`, "POST", {
-        title: `[${platform}] V.A.L.K.Y.R.I.E. Post`,
-        body: postText
-      });
+      const issue = await githubRequest(`/repos/${repo}/issues`, "POST", { title: `[${platform}] V.A.L.K.Y.R.I.E. Post`, body: postText });
       return `⚡ Sent to Free Zapier Bridge (${repo} issue #${issue.number}) for ${platform}.`;
     }
 
@@ -1893,12 +2328,10 @@
       if (testId) {
         const zap = getZaps().find(z => z.id === testId);
         if (!zap) return;
-        zapStatusBadge.textContent = `Sending test signal to "${zap.name}"...`;
-        zapStatusBadge.className = "status-badge";
+        zapStatusBadge.textContent = `Sending test signal to "${zap.name}"...`; zapStatusBadge.className = "status-badge";
         try {
           await fireZapierWebhook(zap.name, "Test signal from V.A.L.K.Y.R.I.E.", "test");
-          zapStatusBadge.textContent = `Test sent to "${zap.name}"! Check your Zapier Catch Hook trigger.`;
-          zapStatusBadge.className = "status-badge ok";
+          zapStatusBadge.textContent = `Test sent to "${zap.name}"!`; zapStatusBadge.className = "status-badge ok";
         } catch (err) { zapStatusBadge.textContent = `Test failed: ${err.message}`; }
       }
     });
@@ -1907,19 +2340,12 @@
       const name = document.getElementById("newZapName").value.trim();
       const desc = document.getElementById("newZapDesc").value.trim();
       const url = document.getElementById("newZapUrl").value.trim();
-      if (!name || !url.startsWith("http")) { alert("Enter a Zap Name and a valid https:// Zapier Webhook URL."); return; }
-      const list = getZaps();
-      list.push({ id: "zap_" + Date.now(), name, desc, url });
-      setZaps(list);
-      document.getElementById("newZapName").value = "";
-      document.getElementById("newZapDesc").value = "";
-      document.getElementById("newZapUrl").value = "";
+      if (!name || !url.startsWith("http")) { alert("Enter a Zap Name and valid https:// Zapier Webhook URL."); return; }
+      const list = getZaps(); list.push({ id: "zap_" + Date.now(), name, desc, url }); setZaps(list);
+      document.getElementById("newZapName").value = ""; document.getElementById("newZapDesc").value = ""; document.getElementById("newZapUrl").value = "";
     });
 
-    apiListEl.addEventListener("click", (e) => {
-      const id = e.target.dataset.removeApi;
-      if (id) setCustomApis(getCustomApis().filter(a => a.id !== id));
-    });
+    apiListEl.addEventListener("click", (e) => { if (e.target.dataset.removeApi) setCustomApis(getCustomApis().filter(a => a.id !== e.target.dataset.removeApi)); });
 
     document.getElementById("addApiBtn").addEventListener("click", () => {
       const name = document.getElementById("newApiName").value.trim();
@@ -1927,25 +2353,16 @@
       const baseUrl = document.getElementById("newApiUrl").value.trim().replace(/\/+$/, "");
       const headerName = document.getElementById("newApiHeader").value.trim() || "Authorization";
       if (!name || !key) { alert("Enter at least a Service Name and API Key."); return; }
-      const list = getCustomApis();
-      list.push({ id: "api_" + Date.now(), name, key, baseUrl, headerName });
-      setCustomApis(list);
-      document.getElementById("newApiName").value = "";
-      document.getElementById("newApiKey").value = "";
-      document.getElementById("newApiUrl").value = "";
+      const list = getCustomApis(); list.push({ id: "api_" + Date.now(), name, key, baseUrl, headerName }); setCustomApis(list);
+      document.getElementById("newApiName").value = ""; document.getElementById("newApiKey").value = ""; document.getElementById("newApiUrl").value = "";
     });
 
-    // --- GitHub Connector ---
     async function githubRequest(endpoint, method = "GET", body = null, tokenOverride = null) {
       const token = tokenOverride || getGhToken();
-      if (!token) throw new Error("GitHub is not connected. Open the GitHub tab in Vault to add your token.");
+      if (!token) throw new Error("GitHub is not connected. Open the GitHub tab in Vault.");
       const res = await fetch(`https://api.github.com${endpoint}`, {
         method,
-        headers: {
-          "Authorization": `Bearer ${token}`,
-          "Accept": "application/vnd.github+json",
-          "Content-Type": "application/json"
-        },
+        headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
         body: body ? JSON.stringify(body) : null
       });
       const data = await res.json().catch(() => ({}));
@@ -1959,8 +2376,7 @@
       ghStatusBadge.textContent = "Testing GitHub link...";
       try {
         const user = await githubRequest("/user", "GET", null, token);
-        ghStatusBadge.textContent = `Connected as @${user.login}`;
-        ghStatusBadge.className = "status-badge ok";
+        ghStatusBadge.textContent = `Connected as @${user.login}`; ghStatusBadge.className = "status-badge ok";
       } catch (err) { ghStatusBadge.textContent = `Connection failed: ${err.message}`; ghStatusBadge.className = "status-badge"; }
     });
 
@@ -1998,20 +2414,16 @@
       if (!voices.length) return;
       const saved = getSavedVoiceName();
       voiceSelect.innerHTML = `<option value="">Auto (Best Female Command Voice)</option>`;
-      const sorted = [...voices].sort((a, b) => (/^(en|nb|no|sv|da|is)/i.test(a.lang) ? 0 : 1) - (/^(en|nb|no|sv|da|is)/i.test(b.lang) ? 0 : 1) || a.name.localeCompare(b.name));
-      sorted.forEach(v => {
-        const opt = document.createElement("option");
-        opt.value = v.name;
-        opt.textContent = `${v.name} (${v.lang})`;
-        if (v.name === saved) opt.selected = true;
-        voiceSelect.appendChild(opt);
-      });
+      [...voices].sort((a, b) => (/^(en|nb|no|sv|da|is)/i.test(a.lang) ? 0 : 1) - (/^(en|nb|no|sv|da|is)/i.test(b.lang) ? 0 : 1) || a.name.localeCompare(b.name))
+        .forEach(v => {
+          const opt = document.createElement("option");
+          opt.value = v.name; opt.textContent = `${v.name} (${v.lang})`;
+          if (v.name === saved) opt.selected = true;
+          voiceSelect.appendChild(opt);
+        });
     }
 
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = populateVoices;
-      populateVoices();
-    }
+    if ("speechSynthesis" in window) { window.speechSynthesis.onvoiceschanged = populateVoices; populateVoices(); }
 
     function stopSpeaking() {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -2027,17 +2439,12 @@
 
       const eKey = overrides ? overrides.elevenKey : getElevenKey();
       const eVoice = overrides ? overrides.elevenVoice : getElevenVoice();
-
       if (eKey && eVoice) {
         try {
           const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(eVoice)}`, {
             method: "POST",
             headers: { "xi-api-key": eKey, "Content-Type": "application/json", "Accept": "audio/mpeg" },
-            body: JSON.stringify({
-              text: cleanText,
-              model_id: "eleven_multilingual_v2",
-              voice_settings: { stability: 0.5, similarity_boost: 0.78 }
-            })
+            body: JSON.stringify({ text: cleanText, model_id: "eleven_multilingual_v2", voice_settings: { stability: 0.5, similarity_boost: 0.78 } })
           });
           if (!res.ok) throw new Error("ElevenLabs " + res.status);
           const url = URL.createObjectURL(await res.blob());
@@ -2056,9 +2463,7 @@
       const chosenName = overrides ? overrides.voiceName : getSavedVoiceName();
       let selectedVoice = chosenName ? voices.find(v => v.name === chosenName) : null;
       if (!selectedVoice) {
-        selectedVoice =
-          voices.find(v => /en-(GB|US)/i.test(v.lang) && /female|google uk english female|samantha|victoria|sonia|libby|zira/i.test(v.name)) ||
-          voices.find(v => /en/i.test(v.lang));
+        selectedVoice = voices.find(v => /en-(GB|US)/i.test(v.lang) && /female|google uk english female|samantha|victoria|sonia|libby|zira/i.test(v.name)) || voices.find(v => /en/i.test(v.lang));
       }
       if (selectedVoice) utter.voice = selectedVoice;
       utter.pitch = overrides ? overrides.pitch : getPitch();
@@ -2080,43 +2485,24 @@
       const rawCfg = getFirebaseRaw().trim();
       if (rawCfg) {
         try {
-          const cfg = JSON.parse(rawCfg);
-          const app = initializeApp(cfg, "valkyrie-" + Date.now());
+          const app = initializeApp(JSON.parse(rawCfg), "valkyrie-" + Date.now());
           db = getFirestore(app);
           const room = getRoomId();
           const onErr = (err) => fallbackToLocal(err.message);
-
-          unsubMsgs = onSnapshot(query(collection(db, "rooms", room, "messages"), orderBy("ts", "asc")), snap => {
-            messages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderMessages();
-          }, onErr);
-
-          unsubTasks = onSnapshot(query(collection(db, "rooms", room, "tasks"), orderBy("ts", "asc")), snap => {
-            tasks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderTasks();
-          }, onErr);
-
-          unsubMemories = onSnapshot(query(collection(db, "rooms", room, "memories"), orderBy("ts", "asc")), snap => {
-            memories = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderMemories();
-          }, onErr);
-
+          unsubMsgs = onSnapshot(query(collection(db, "rooms", room, "messages"), orderBy("ts", "asc")), snap => { messages = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderMessages(); }, onErr);
+          unsubTasks = onSnapshot(query(collection(db, "rooms", room, "tasks"), orderBy("ts", "asc")), snap => { tasks = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderTasks(); }, onErr);
+          unsubMemories = onSnapshot(query(collection(db, "rooms", room, "memories"), orderBy("ts", "asc")), snap => { memories = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderMemories(); }, onErr);
           syncDot.classList.add("online");
           syncDot.title = "Cloud sync active (" + room + ")";
           setStatus("Cloud synced — Standing by");
           return;
-        } catch (err) {
-          console.error("Firebase init failed:", err);
-          setStatus("Firebase config error — Using local mode");
-        }
+        } catch (err) { console.error("Firebase init failed:", err); setStatus("Firebase config error — Using local mode"); }
       }
 
       messages = JSON.parse(localStorage.getItem("valkyrie_local_msgs") || "[]");
       tasks = JSON.parse(localStorage.getItem("valkyrie_local_tasks") || "[]");
       memories = JSON.parse(localStorage.getItem("valkyrie_local_memories") || "[]");
-      renderMessages();
-      renderTasks();
-      renderMemories();
+      renderMessages(); renderTasks(); renderMemories();
     }
 
     taskListEl.addEventListener("click", async (e) => {
@@ -2125,17 +2511,11 @@
       if (toggleId) {
         const t = tasks.find(x => x.id === toggleId);
         if (!t) return;
-        if (db) {
-          try { await updateDoc(doc(db, "rooms", getRoomId(), "tasks", toggleId), { done: !t.done }); return; }
-          catch (err) { fallbackToLocal(err.message); }
-        }
+        if (db) { try { await updateDoc(doc(db, "rooms", getRoomId(), "tasks", toggleId), { done: !t.done }); return; } catch (err) { fallbackToLocal(err.message); } }
         t.done = !t.done; localStorage.setItem("valkyrie_local_tasks", JSON.stringify(tasks)); renderTasks();
       }
       if (delId) {
-        if (db) {
-          try { await deleteDoc(doc(db, "rooms", getRoomId(), "tasks", delId)); return; }
-          catch (err) { fallbackToLocal(err.message); }
-        }
+        if (db) { try { await deleteDoc(doc(db, "rooms", getRoomId(), "tasks", delId)); return; } catch (err) { fallbackToLocal(err.message); } }
         tasks = tasks.filter(x => x.id !== delId); localStorage.setItem("valkyrie_local_tasks", JSON.stringify(tasks)); renderTasks();
       }
     });
@@ -2145,43 +2525,27 @@
       const body = useSearch ? { ...payload, tools: [{ google_search: {} }] } : payload;
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`;
 
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body)
-      });
+      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
         const errMsg = errData.error?.message || `API HTTP ${res.status}`;
 
-        // 1. Automatic Free-Tier fallback if paid/retired model hits limit: 0 or quota error
-        if (
-          allowModelFallback &&
-          model !== "gemini-3.5-flash-lite" &&
-          (res.status === 429 || res.status === 404 || /quota|limit:\s*0|not found|not supported/i.test(errMsg))
-        ) {
-          console.warn(`Model ${model} unavailable (${errMsg}). Auto-switching to gemini-3.5-flash-lite.`);
+        if (allowModelFallback && model !== "gemini-3.5-flash-lite" && (res.status === 429 || res.status === 404 || /quota|limit:\s*0|not found|not supported/i.test(errMsg))) {
           setStatus(`Quota limit on ${model} — falling back to 3.5 Flash-Lite...`, "thinking");
           const fallbackRes = await streamGemini(key, "gemini-3.5-flash-lite", payload, useSearch, onChunk, false);
           return { ...fallbackRes, fellBackFrom: model };
         }
-
-        // 2. Retry without live Google Search if search grounding hits quota/400
         if (useSearch && (res.status === 400 || res.status === 429)) {
-          console.warn("Web search unavailable, retrying without search:", errMsg);
           return streamGemini(key, model, payload, false, onChunk, allowModelFallback);
         }
-
         throw new Error(errMsg);
       }
 
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
-      let buffer = "";
-      let fullText = "";
-      const seenUris = new Set();
-      const sources = [];
+      let buffer = "", fullText = "";
+      const seenUris = new Set(), sources = [];
 
       while (true) {
         const { done, value } = await reader.read();
@@ -2199,18 +2563,13 @@
             const candidate = parsed.candidates?.[0];
             const piece = candidate?.content?.parts?.map(p => p.text || "").join("") || "";
             if (piece) { fullText += piece; onChunk(fullText); }
-            const chunks = candidate?.groundingMetadata?.groundingChunks || [];
-            for (const c of chunks) {
+            for (const c of (candidate?.groundingMetadata?.groundingChunks || [])) {
               const uri = c?.web?.uri;
-              if (uri && !seenUris.has(uri) && sources.length < 5) {
-                seenUris.add(uri);
-                sources.push({ uri, title: c?.web?.title || uri });
-              }
+              if (uri && !seenUris.has(uri) && sources.length < 5) { seenUris.add(uri); sources.push({ uri, title: c?.web?.title || uri }); }
             }
           } catch {}
         }
       }
-
       return { fullText, sources, fellBackFrom: null };
     }
 
@@ -2227,12 +2586,8 @@
       sendBtn.disabled = true;
       stopSpeaking();
 
-      const priorHistory = messages.slice(-14).map(m => ({
-        role: m.role === "user" ? "user" : "model",
-        parts: [{ text: m.text }]
-      }));
+      const priorHistory = messages.slice(-14).map(m => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] }));
       priorHistory.push({ role: "user", parts: [{ text: userText }] });
-
       await saveMessage("user", userText);
 
       const searchOn = isWebSearchOn();
@@ -2250,6 +2605,8 @@
       const customApiNames = getCustomApis().map(a => `${a.name} (${a.baseUrl || "key-only"})`).join(", ") || "None";
       const savedZaps = getZaps().map(z => `${z.name}${z.desc ? ` (${z.desc})` : ""}`).join(", ") || "None";
       const mcpToolsSummary = getMcpTools().map(t => `${t.name}(${(t.params || []).join(", ")})`).join(", ") || "None synced";
+      const launchpadSummary = getLaunchpad().map(s => `${s.name} (${s.url})`).join(", ") || "None";
+      const oauthSummary = getOAuthProviders().map(p => `${p.name} [${p.accessToken ? "Connected" : "Disconnected"}]`).join(", ") || "None";
       const ghConnected = getGhToken() ? `Connected (default repo: ${getGhRepo() || "not set"})` : "Not connected";
       const bridgeRepo = getZapBridgeRepo() || "Not set";
 
@@ -2264,6 +2621,8 @@
         (searchOn ? `You have live Google Search enabled—use it whenever you need up-to-date information, news, prices, weather, or fact-checking.\n\n` : `\n\n`) +
         `KNOWN FACTS ABOUT THE USER (Memory Bank — use naturally without saying "according to my memory bank"):\n${memoryBank}\n\n` +
         `Current open tasks:\n${activeTasks}\n` +
+        `Smart Launchpad Sites: ${launchpadSummary}\n` +
+        `OAuth 2.0 Connected Accounts: ${oauthSummary}\n` +
         `Active Media Models: Image=${getImageModel()}, Music=${getMusicModel()}, Video=${getVideoEndpoint() ? "Connected" : "Not configured"}\n` +
         `Zapier MCP Tools: ${mcpToolsSummary}\n` +
         `Saved Zapier Webhooks: ${savedZaps}\n` +
@@ -2274,11 +2633,13 @@
         `${autoLearnRule}\n` +
         `- Forget a memory if asked: [FORGET: keyword]\n` +
         `- Add task: [ADD_TASK: short task description]\n` +
+        `- Launch a Smart Launchpad site (e.g. EveryGen, Dreamina) with an optimized prompt auto-copied to clipboard: [LAUNCH_SITE: SiteName | detailed optimized prompt]\n` +
+        `- Call a connected OAuth 2.0 API: [OAUTH_CALL: ProviderName | GET | https://api.url]\n` +
         `- Generate an image (Nano Banana): [GEN_IMAGE: detailed visual prompt]\n` +
         `- Generate music/song (Lyria 3.5): [GEN_MUSIC: genre, mood, tempo, instruments, vocals/lyrics prompt]\n` +
         `- Generate a video (Seedance): [GEN_VIDEO: detailed cinematic video prompt]\n` +
         `- Run a synced Zapier MCP Tool: [ZAPIER_MCP: exact_tool_name | {"instructions": "what to do"}]\n` +
-        `- Open Vault tab: [OPEN_VAULT: core] or [OPEN_VAULT: models] or [OPEN_VAULT: memory] or [OPEN_VAULT: zapier] or [OPEN_VAULT: github] or [OPEN_VAULT: apis]\n` +
+        `- Open Vault tab: [OPEN_VAULT: core|launchpad|oauth|models|memory|zapier|github|apis]\n` +
         `- Trigger a saved Zapier Webhook: [ZAPIER_HOOK: ZapName | message or post text | optional tag]\n` +
         `- Trigger Free Zapier Bridge (via GitHub Issue): [ZAPIER_FREE_POST: Platform | post text]\n` +
         `- List user's GitHub repos: [GH_LIST_REPOS]\n` +
@@ -2302,11 +2663,10 @@
         let reply = fullText || "Signal received, but the response came back empty.";
         const actionOutputs = [];
         const generatedMedia = [];
+        const launchCards = [];
         let vaultToOpen = null;
 
-        if (fellBackFrom) {
-          actionOutputs.push(`ℹ️ *Auto-switched from \`${fellBackFrom}\` (Free-Tier limit 0) to \`gemini-3.5-flash-lite\`.*`);
-        }
+        if (fellBackFrom) actionOutputs.push(`ℹ️ *Auto-switched from \`${fellBackFrom}\` (Free-Tier limit 0) to \`gemini-3.5-flash-lite\`.*`);
 
         for (const m of reply.matchAll(/\[REMEMBER:\s*(.+?)\]/gi)) {
           if (await saveMemory(m[1].trim())) actionOutputs.push(`🧠 Learned: ${m[1].trim()}`);
@@ -2317,8 +2677,20 @@
         }
         for (const m of reply.matchAll(/\[ADD_TASK:\s*(.+?)\]/gi)) await saveTask(m[1].trim());
 
-        const vaultMatch = reply.match(/\[OPEN_VAULT:\s*(core|models|memory|zapier|github|apis)\]/i);
+        const vaultMatch = reply.match(/\[OPEN_VAULT:\s*(core|launchpad|oauth|models|memory|zapier|github|apis)\]/i);
         if (vaultMatch) vaultToOpen = vaultMatch[1].toLowerCase();
+
+        // Smart Launchpad Handoff
+        for (const m of reply.matchAll(/\[LAUNCH_SITE:\s*(.+?)\s*\|\s*([\s\S]+?)\]/gi)) {
+          try { launchCards.push(await handleLaunchSite(m[1].trim(), m[2].trim())); }
+          catch (e) { actionOutputs.push("🚀 Launchpad error: " + e.message); }
+        }
+
+        // OAuth 2.0 API Call
+        for (const m of reply.matchAll(/\[OAUTH_CALL:\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\]/gi)) {
+          try { actionOutputs.push(await handleOAuthApiCall(m[1].trim(), m[2].trim(), m[3].trim())); }
+          catch (e) { actionOutputs.push("🔐 OAuth error: " + e.message); }
+        }
 
         // Media Generators
         for (const m of reply.matchAll(/\[GEN_IMAGE:\s*([\s\S]+?)\]/gi)) {
@@ -2334,14 +2706,11 @@
           catch (e) { actionOutputs.push("🎬 Video error: " + e.message); }
         }
 
-        // Zapier MCP Tool Execution
+        // Zapier MCP & Webhooks
         for (const m of reply.matchAll(/\[ZAPIER_MCP:\s*(.+?)\s*\|\s*([\s\S]+?)\]/gi)) {
-          try {
-            setStatus(`⚡ Running MCP tool: ${m[1].trim()}...`, "thinking");
-            actionOutputs.push(await callMcpTool(m[1].trim(), m[2].trim()));
-          } catch (e) { actionOutputs.push("⚡ Zapier MCP error: " + e.message); }
+          try { setStatus(`⚡ Running MCP tool: ${m[1].trim()}...`, "thinking"); actionOutputs.push(await callMcpTool(m[1].trim(), m[2].trim())); }
+          catch (e) { actionOutputs.push("⚡ Zapier MCP error: " + e.message); }
         }
-
         for (const m of reply.matchAll(/\[ZAPIER_HOOK:\s*(.+?)\s*\|\s*([\s\S]+?)(?:\s*\|\s*(.+?))?\]/gi)) {
           try { actionOutputs.push(await fireZapierWebhook(m[1].trim(), m[2].trim(), (m[3] || "").trim())); }
           catch (e) { actionOutputs.push("Zapier error: " + e.message); }
@@ -2350,6 +2719,8 @@
           try { actionOutputs.push(await fireZapierFreeBridge(m[1].trim(), m[2].trim())); }
           catch (e) { actionOutputs.push("Zapier Bridge error: " + e.message); }
         }
+
+        // GitHub & Custom APIs
         if (/\[GH_LIST_REPOS\]/i.test(reply)) {
           try {
             const repos = await githubRequest("/user/repos?sort=updated&per_page=8");
@@ -2377,7 +2748,7 @@
         const fullReply = actionOutputs.length ? `${cleanReply}\n\n${actionOutputs.join("\n")}`.trim() : cleanReply;
 
         streamDiv.remove();
-        await saveMessage("model", fullReply, sources, generatedMedia);
+        await saveMessage("model", fullReply, sources, generatedMedia, launchCards);
         setStatus(sources.length ? "Web verified — Standing by" : "Standing by");
         speak(cleanReply || "");
         if (vaultToOpen) openSettings(vaultToOpen);
@@ -2394,7 +2765,6 @@
     // --- Voice Input (STT) ---
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
-
     if (SpeechRecognition) {
       recognition = new SpeechRecognition();
       recognition.lang = "en-US";
@@ -2402,10 +2772,7 @@
       recognition.onstart = () => setStatus("Listening...", "listening");
       recognition.onend = () => { if (arcCore.classList.contains("listening")) setStatus("Standing by"); };
       recognition.onerror = (e) => setStatus("Mic error: " + e.error);
-      recognition.onresult = (e) => {
-        const transcript = e.results[0][0].transcript;
-        if (transcript) askValkyrie(transcript);
-      };
+      recognition.onresult = (e) => { const t = e.results[0][0].transcript; if (t) askValkyrie(t); };
     }
 
     arcCore.addEventListener("click", () => {
@@ -2443,9 +2810,7 @@
       if (!voiceEnabled) stopSpeaking();
     });
 
-    document.getElementById("tasksToggleBtn").addEventListener("click", () => {
-      tasksPanel.classList.toggle("mobile-open");
-    });
+    document.getElementById("tasksToggleBtn").addEventListener("click", () => tasksPanel.classList.toggle("mobile-open"));
 
     document.getElementById("clearBtn").addEventListener("click", async () => {
       if (!confirm("Clear conversation history? (Your Memory Bank stays safe.)")) return;
@@ -2466,18 +2831,18 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
       document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabName));
     }
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
     function openSettings(tab = "core") {
       populateVoices();
+      renderLaunchpad();
+      renderOAuthList();
       renderMemories();
       renderCustomModels();
       renderApiList();
       renderZapList();
       renderMcpTools();
+      document.getElementById("oauthRedirectDisplay").value = getRedirectUri();
       autoLearnToggle.checked = isAutoLearnOn();
       webSearchToggle.checked = isWebSearchOn();
       document.getElementById("geminiKeyInput").value = getGeminiKey();
@@ -2508,9 +2873,7 @@
 
     pitchInput.addEventListener("input", () => pitchVal.textContent = parseFloat(pitchInput.value).toFixed(2));
     rateInput.addEventListener("input", () => rateVal.textContent = parseFloat(rateInput.value).toFixed(2));
-    autoLearnToggle.addEventListener("change", () => {
-      localStorage.setItem("valkyrie_auto_learn", autoLearnToggle.checked ? "true" : "false");
-    });
+    autoLearnToggle.addEventListener("change", () => localStorage.setItem("valkyrie_auto_learn", autoLearnToggle.checked ? "true" : "false"));
 
     document.getElementById("testVoiceBtn").addEventListener("click", () => {
       speak("Valkyrie online. The shield wall holds. What are your orders?", {
@@ -2523,6 +2886,8 @@
     });
 
     document.getElementById("settingsBtn").addEventListener("click", () => openSettings("core"));
+    document.getElementById("launchpadBtn").addEventListener("click", () => openSettings("launchpad"));
+    document.getElementById("oauthBtn").addEventListener("click", () => openSettings("oauth"));
     document.getElementById("modelsBtn").addEventListener("click", () => openSettings("models"));
     document.getElementById("memoryBtn").addEventListener("click", () => openSettings("memory"));
     document.getElementById("zapBtn").addEventListener("click", () => openSettings("zapier"));
@@ -2559,6 +2924,7 @@
     // Boot
     updateWebSearchUI();
     initStorage();
+    processOAuthCallback();
   </script>
 </body>
 </html>
