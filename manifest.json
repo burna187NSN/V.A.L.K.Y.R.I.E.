@@ -1,0 +1,17 @@
+{
+  "name": "V.A.L.K.Y.R.I.E.",
+  "short_name": "Valkyrie",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090212",
+  "theme_color": "#090212",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
